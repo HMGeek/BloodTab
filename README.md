@@ -1,5 +1,7 @@
 # BloodTab
 
+[下载 Windows x64 版（ZIP，263 KiB）](https://raw.githubusercontent.com/aaa1223aaa/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) · [仓库内的构建包](https://github.com/aaa1223aaa/BloodTab/tree/downloads) · [原始数据](results)
+
 给 AI 用的轻量 Chrome MCP。Windows x64 单文件 **567 KiB**，有 Chrome 就能用。多个 AI 客户端共享一条浏览器连接，各自操作自己的标签页。
 
 在 250 行订单表里，AI 要找到输入框、填入订单号、点击两次、读回结果，再关掉页面。本机连续跑了 30 轮，BloodTab 和官方 Chrome DevTools MCP 都完成了 30 次。**10 步操作耗时中位数为 259 ms 和 1,785 ms。**
@@ -19,9 +21,21 @@
 
 [逐轮原始数据](results/trials.jsonl) · [测试环境与 SHA-256](results/environment.json) · [复现脚本](benchmark.cmd)
 
+## 内存实测
+
+同一浏览器完成 30 轮后关闭测试页，仅留一张空白页。每组完成首次调用再计时，连续 60 秒每秒记录一次，共 61 个样本。下表为进程树各时刻总和的最大值，单位为 MiB。工作集包含共享页，私有字节指进程独占的提交量。Chrome 单独列出。
+
+| 客户端数 | BloodTab 私有 / 工作集 | 官方私有 / 工作集 | Chrome 私有（BloodTab / 官方） |
+|---|---:|---:|---:|
+| 1 | 10.5 / 22.4 | 133.7 / 119.2 | 311.3 / 630.4 |
+| 5 | 20.4 / 38.6 | 666.2 / 592.6 | 327.4 / 307.7 |
+| 10 | 32.9 / 58.9 | 1,332.5 / 1,194.3 | 307.7 / 308.0 |
+
+[366 条采样记录](results/processes.jsonl)中 mcp 和 chrome 各自依次记录进程数、私有字节、工作集字节。每组所有客户端均完成首次调用。
+
 ## 快速开始
 
-1. 从 [Releases](https://github.com/aaa1223aaa/BloodTab/releases) 下载 Windows x64 压缩包并解压，或运行下文的构建命令。
+1. 下载顶部的 Windows x64 压缩包（未签名）并解压，或运行下文的构建命令。
 2. 启动一份独立的 Chrome。PowerShell 示例使用专用配置目录，修改 Chrome 路径即可。
 
 ```powershell
@@ -53,6 +67,8 @@ codex mcp add bloodtab -- C:\Tools\BloodTab\bloodtab.exe mcp
 > 用 BloodTab 后台打开 https://example.com ，读取页面标题，截图，然后关闭刚才打开的标签页。
 
 已有 Chrome 交互授权环境时，在 Chrome 的 chrome://inspect/#remote-debugging 页面启用远程调试，把 `BLOODTAB_ACTIVE_PORT` 设为该专用用户数据目录下 `DevToolsActivePort` 文件的绝对路径。该变量优先于端口。首次连接需要在 Chrome 中确认授权。不要把调试端口暴露到公网。
+
+下载包 SHA-256 为 `42cf081a2c3fe1f99c1af1b76db1eab9f498a6cec972e3ad9ccca6aa2ba0a081`。
 
 ## AI 能做什么
 
