@@ -1,0 +1,11 @@
+.blood/
+build/
+.playwright-mcp/
+__pycache__/
+*.exe
+*.lib
+*.obj
+*.pdb
+*.dll
+*.exp
+*.o

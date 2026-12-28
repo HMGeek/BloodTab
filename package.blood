@@ -1,0 +1,5 @@
+Package {
+ name: "bloodtab"
+ version: "0.1.0"
+ ffi: Ffi { symbols: ["bt_*"], windows: Link { lib_dirs: ["build"], libs: ["bridge", "winhttp", "advapi32"] } }
+}

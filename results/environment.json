@@ -1,0 +1,13 @@
+{
+  "chrome": "Chrome/159.0.8154.59",
+  "os": "Windows-10-10.0.19044-SP0",
+  "node": "v24.14.0",
+  "official": "1.15.0",
+  "official_bytes": 11575736,
+  "exe_bytes": 580608,
+  "exe_sha256": "929a6895a08f2a19b8febd55e8781a5a5e23d8bf3f209ae893d806ef55a79424",
+  "node_bytes": 91380224,
+  "tokenizer": "o200k_base",
+  "rounds": 30,
+  "fixture_rows": 250
+}
