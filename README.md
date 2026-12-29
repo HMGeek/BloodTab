@@ -13,13 +13,18 @@ A Windows MCP server for Chrome. One 568.5 KiB executable, built with Blood and 
 
 ## BloodTab vs. Google Chrome DevTools MCP
 
-| Task | Google | BloodTab | Saved |
+| Task | Chrome DevTools MCP | BloodTab | Saved |
 |---|---:|---:|---:|
 | Fill and confirm a form in 10 steps | 1.86 s | 0.28 s | **1.58 s (85.0%)** |
-| Order page snapshot (tokens) | 11,024 | 5,834 | **5,190 (47.1%)** |
-| Peak memory, 10 clients | 1395.5 MB | 34.3 MB | **1361.2 MB (97.5%)** |
+| 250-row form · snapshot tokens | 11,024 | 5,834 | **5,190 (47.1%)** |
+| Peak idle memory, 10 clients | 1,395.5 MB | 34.3 MB | **1,361.2 MB (97.5%)** |
+| [1,000 orders · 4 calls](bench/README.md#from-25-to-1000-orders) | 1,052.0 ms | 449.7 ms | **602.3 ms (57.3%)** |
+| [1,000 orders · snapshot tokens](bench/README.md#from-25-to-1000-orders) | 47,965 | 24,798 | **23,167 (48.3%)** |
+| [10 clients · one batch](bench/README.md#concurrent-clients) | 1,189.7 ms | 39.4 ms | **1,150.3 ms (96.7%)** |
 
 Both tools completed all 30 runs on the same 250-row test page. Times are averages. Memory excludes Chrome.
+
+Each tool ran 12 rounds on 1,000 orders. The four calls took a snapshot, captured a PNG, clicked the last row and read back the ID. The PNG had identical pixels and was **29.8% smaller**, but took **16.4 ms longer**. In 10 concurrent batches, all 100 reads per tool were correct. Three Google batches took over 2 s.
 
 | [Playwright · TodoMVC](bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | Saved |
 |---|---:|---:|---:|

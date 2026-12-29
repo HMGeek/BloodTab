@@ -13,13 +13,18 @@ Servidor MCP para Chrome en Windows, escrito en Blood y C++. Un ejecutable de 56
 
 ## Comparación con Chrome DevTools MCP de Google
 
-| Tarea | Google | BloodTab | Ahorro |
+| Tarea | Chrome DevTools MCP | BloodTab | Ahorro |
 |---|---:|---:|---:|
 | Rellenar y confirmar un formulario en 10 pasos | 1,86 s | 0,28 s | **1,58 s (85,0%)** |
 | Captura de la página de pedidos (tokens) | 11.024 | 5834 | **5190 (47,1%)** |
 | Memoria máxima con 10 clientes | 1395,5 MB | 34,3 MB | **1361,2 MB (97,5%)** |
+| [1.000 pedidos · 4 llamadas](../bench/README.md#from-25-to-1000-orders) | 1.052,0 ms | 449,7 ms | **602,3 ms (57,3%)** |
+| [1.000 pedidos · tokens de la instantánea](../bench/README.md#from-25-to-1000-orders) | 47.965 | 24.798 | **23.167 (48,3%)** |
+| [10 clientes en paralelo · tiempo por lote](../bench/README.md#concurrent-clients) | 1.189,7 ms | 39,4 ms | **1.150,3 ms (96,7%)** |
 
 Ambas herramientas completaron las 30 pruebas en la misma página con 250 pedidos. Los tiempos son promedios. La memoria no incluye Chrome.
+
+En cada una de las 12 pruebas se leyó la página, se capturó un PNG, se pulsó la última fila y se leyó el número de pedido. Con píxeles idénticos, el PNG ocupó **un 29,8 % menos** y tardó **16,4 ms más**. En 10 lotes en paralelo, cada herramienta acertó las 100 lecturas. En Google, 3 lotes tardaron más de 2 s.
 
 | [Playwright · TodoMVC](../bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | Ahorro |
 |---|---:|---:|---:|

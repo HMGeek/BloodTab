@@ -1,0 +1,989 @@
+{
+  "os": "Windows-10-10.0.19044-SP0",
+  "node": "v24.14.0",
+  "official": "1.15.0",
+  "exe_sha256": "d37ce249c4e87a1b8ea3d1013fe8e60ca711eeedaaa246293c68dde69beb4c4c",
+  "records": [
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 1,
+      "batch": 1,
+      "ms": 17.715,
+      "values": [
+        "Agent00=1"
+      ],
+      "ok": true,
+      "private_bytes": 10915840
+    },
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 1,
+      "batch": 2,
+      "ms": 6.294,
+      "values": [
+        "Agent00=2"
+      ],
+      "ok": true,
+      "private_bytes": 10915840
+    },
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 1,
+      "batch": 3,
+      "ms": 4.767,
+      "values": [
+        "Agent00=3"
+      ],
+      "ok": true,
+      "private_bytes": 10915840
+    },
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 1,
+      "batch": 4,
+      "ms": 5.394,
+      "values": [
+        "Agent00=4"
+      ],
+      "ok": true,
+      "private_bytes": 10915840
+    },
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 1,
+      "batch": 5,
+      "ms": 2.914,
+      "values": [
+        "Agent00=5"
+      ],
+      "ok": true,
+      "private_bytes": 10915840
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 1,
+      "batch": 1,
+      "ms": 479.939,
+      "values": [
+        "Agent00=1"
+      ],
+      "ok": true,
+      "private_bytes": 141541376
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 1,
+      "batch": 2,
+      "ms": 468.444,
+      "values": [
+        "Agent00=2"
+      ],
+      "ok": true,
+      "private_bytes": 142671872
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 1,
+      "batch": 3,
+      "ms": 464.612,
+      "values": [
+        "Agent00=3"
+      ],
+      "ok": true,
+      "private_bytes": 146743296
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 1,
+      "batch": 4,
+      "ms": 472.632,
+      "values": [
+        "Agent00=4"
+      ],
+      "ok": true,
+      "private_bytes": 145301504
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 1,
+      "batch": 5,
+      "ms": 477.583,
+      "values": [
+        "Agent00=5"
+      ],
+      "ok": true,
+      "private_bytes": 145301504
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 2,
+      "batch": 1,
+      "ms": 498.865,
+      "values": [
+        "Agent00=1"
+      ],
+      "ok": true,
+      "private_bytes": 141234176
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 2,
+      "batch": 2,
+      "ms": 479.667,
+      "values": [
+        "Agent00=2"
+      ],
+      "ok": true,
+      "private_bytes": 141881344
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 2,
+      "batch": 3,
+      "ms": 479.891,
+      "values": [
+        "Agent00=3"
+      ],
+      "ok": true,
+      "private_bytes": 145661952
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 2,
+      "batch": 4,
+      "ms": 464.166,
+      "values": [
+        "Agent00=4"
+      ],
+      "ok": true,
+      "private_bytes": 145850368
+    },
+    {
+      "app": "official",
+      "count": 1,
+      "series": 2,
+      "batch": 5,
+      "ms": 464.923,
+      "values": [
+        "Agent00=5"
+      ],
+      "ok": true,
+      "private_bytes": 145866752
+    },
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 2,
+      "batch": 1,
+      "ms": 23.124,
+      "values": [
+        "Agent00=1"
+      ],
+      "ok": true,
+      "private_bytes": 11067392
+    },
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 2,
+      "batch": 2,
+      "ms": 13.594,
+      "values": [
+        "Agent00=2"
+      ],
+      "ok": true,
+      "private_bytes": 11079680
+    },
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 2,
+      "batch": 3,
+      "ms": 5.748,
+      "values": [
+        "Agent00=3"
+      ],
+      "ok": true,
+      "private_bytes": 11079680
+    },
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 2,
+      "batch": 4,
+      "ms": 4.332,
+      "values": [
+        "Agent00=4"
+      ],
+      "ok": true,
+      "private_bytes": 11079680
+    },
+    {
+      "app": "bt",
+      "count": 1,
+      "series": 2,
+      "batch": 5,
+      "ms": 5.35,
+      "values": [
+        "Agent00=5"
+      ],
+      "ok": true,
+      "private_bytes": 11079680
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 1,
+      "batch": 1,
+      "ms": 32.099,
+      "values": [
+        "Agent00=1",
+        "Agent01=1",
+        "Agent02=1",
+        "Agent03=1",
+        "Agent04=1"
+      ],
+      "ok": true,
+      "private_bytes": 21475328
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 1,
+      "batch": 2,
+      "ms": 58.758,
+      "values": [
+        "Agent00=2",
+        "Agent01=2",
+        "Agent02=2",
+        "Agent03=2",
+        "Agent04=2"
+      ],
+      "ok": true,
+      "private_bytes": 21553152
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 1,
+      "batch": 3,
+      "ms": 26.884,
+      "values": [
+        "Agent00=3",
+        "Agent01=3",
+        "Agent02=3",
+        "Agent03=3",
+        "Agent04=3"
+      ],
+      "ok": true,
+      "private_bytes": 21557248
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 1,
+      "batch": 4,
+      "ms": 15.268,
+      "values": [
+        "Agent00=4",
+        "Agent01=4",
+        "Agent02=4",
+        "Agent03=4",
+        "Agent04=4"
+      ],
+      "ok": true,
+      "private_bytes": 21557248
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 1,
+      "batch": 5,
+      "ms": 15.487,
+      "values": [
+        "Agent00=5",
+        "Agent01=5",
+        "Agent02=5",
+        "Agent03=5",
+        "Agent04=5"
+      ],
+      "ok": true,
+      "private_bytes": 21569536
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 1,
+      "batch": 1,
+      "ms": 529.335,
+      "values": [
+        "Agent00=1",
+        "Agent01=1",
+        "Agent02=1",
+        "Agent03=1",
+        "Agent04=1"
+      ],
+      "ok": true,
+      "private_bytes": 702136320
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 1,
+      "batch": 2,
+      "ms": 502.86,
+      "values": [
+        "Agent00=2",
+        "Agent01=2",
+        "Agent02=2",
+        "Agent03=2",
+        "Agent04=2"
+      ],
+      "ok": true,
+      "private_bytes": 716226560
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 1,
+      "batch": 3,
+      "ms": 545.236,
+      "values": [
+        "Agent00=3",
+        "Agent01=3",
+        "Agent02=3",
+        "Agent03=3",
+        "Agent04=3"
+      ],
+      "ok": true,
+      "private_bytes": 722071552
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 1,
+      "batch": 4,
+      "ms": 499.661,
+      "values": [
+        "Agent00=4",
+        "Agent01=4",
+        "Agent02=4",
+        "Agent03=4",
+        "Agent04=4"
+      ],
+      "ok": true,
+      "private_bytes": 729165824
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 1,
+      "batch": 5,
+      "ms": 2546.031,
+      "values": [
+        "Agent00=5",
+        "Agent01=5",
+        "Agent02=5",
+        "Agent03=5",
+        "Agent04=5"
+      ],
+      "ok": true,
+      "private_bytes": 729288704
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 2,
+      "batch": 1,
+      "ms": 510.677,
+      "values": [
+        "Agent00=1",
+        "Agent01=1",
+        "Agent02=1",
+        "Agent03=1",
+        "Agent04=1"
+      ],
+      "ok": true,
+      "private_bytes": 695726080
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 2,
+      "batch": 2,
+      "ms": 495.866,
+      "values": [
+        "Agent00=2",
+        "Agent01=2",
+        "Agent02=2",
+        "Agent03=2",
+        "Agent04=2"
+      ],
+      "ok": true,
+      "private_bytes": 702803968
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 2,
+      "batch": 3,
+      "ms": 561.434,
+      "values": [
+        "Agent00=3",
+        "Agent01=3",
+        "Agent02=3",
+        "Agent03=3",
+        "Agent04=3"
+      ],
+      "ok": true,
+      "private_bytes": 720281600
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 2,
+      "batch": 4,
+      "ms": 493.552,
+      "values": [
+        "Agent00=4",
+        "Agent01=4",
+        "Agent02=4",
+        "Agent03=4",
+        "Agent04=4"
+      ],
+      "ok": true,
+      "private_bytes": 724754432
+    },
+    {
+      "app": "official",
+      "count": 5,
+      "series": 2,
+      "batch": 5,
+      "ms": 2976.41,
+      "values": [
+        "Agent00=5",
+        "Agent01=5",
+        "Agent02=5",
+        "Agent03=5",
+        "Agent04=5"
+      ],
+      "ok": true,
+      "private_bytes": 725962752
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 2,
+      "batch": 1,
+      "ms": 42.873,
+      "values": [
+        "Agent00=1",
+        "Agent01=1",
+        "Agent02=1",
+        "Agent03=1",
+        "Agent04=1"
+      ],
+      "ok": true,
+      "private_bytes": 21491712
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 2,
+      "batch": 2,
+      "ms": 33.311,
+      "values": [
+        "Agent00=2",
+        "Agent01=2",
+        "Agent02=2",
+        "Agent03=2",
+        "Agent04=2"
+      ],
+      "ok": true,
+      "private_bytes": 21532672
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 2,
+      "batch": 3,
+      "ms": 18.357,
+      "values": [
+        "Agent00=3",
+        "Agent01=3",
+        "Agent02=3",
+        "Agent03=3",
+        "Agent04=3"
+      ],
+      "ok": true,
+      "private_bytes": 21520384
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 2,
+      "batch": 4,
+      "ms": 16.365,
+      "values": [
+        "Agent00=4",
+        "Agent01=4",
+        "Agent02=4",
+        "Agent03=4",
+        "Agent04=4"
+      ],
+      "ok": true,
+      "private_bytes": 21553152
+    },
+    {
+      "app": "bt",
+      "count": 5,
+      "series": 2,
+      "batch": 5,
+      "ms": 15.963,
+      "values": [
+        "Agent00=5",
+        "Agent01=5",
+        "Agent02=5",
+        "Agent03=5",
+        "Agent04=5"
+      ],
+      "ok": true,
+      "private_bytes": 21565440
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 1,
+      "batch": 1,
+      "ms": 68.324,
+      "values": [
+        "Agent00=1",
+        "Agent01=1",
+        "Agent02=1",
+        "Agent03=1",
+        "Agent04=1",
+        "Agent05=1",
+        "Agent06=1",
+        "Agent07=1",
+        "Agent08=1",
+        "Agent09=1"
+      ],
+      "ok": true,
+      "private_bytes": 34603008
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 1,
+      "batch": 2,
+      "ms": 27.002,
+      "values": [
+        "Agent00=2",
+        "Agent01=2",
+        "Agent02=2",
+        "Agent03=2",
+        "Agent04=2",
+        "Agent05=2",
+        "Agent06=2",
+        "Agent07=2",
+        "Agent08=2",
+        "Agent09=2"
+      ],
+      "ok": true,
+      "private_bytes": 34689024
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 1,
+      "batch": 3,
+      "ms": 36.017,
+      "values": [
+        "Agent00=3",
+        "Agent01=3",
+        "Agent02=3",
+        "Agent03=3",
+        "Agent04=3",
+        "Agent05=3",
+        "Agent06=3",
+        "Agent07=3",
+        "Agent08=3",
+        "Agent09=3"
+      ],
+      "ok": true,
+      "private_bytes": 34635776
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 1,
+      "batch": 4,
+      "ms": 29.161,
+      "values": [
+        "Agent00=4",
+        "Agent01=4",
+        "Agent02=4",
+        "Agent03=4",
+        "Agent04=4",
+        "Agent05=4",
+        "Agent06=4",
+        "Agent07=4",
+        "Agent08=4",
+        "Agent09=4"
+      ],
+      "ok": true,
+      "private_bytes": 34672640
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 1,
+      "batch": 5,
+      "ms": 30.319,
+      "values": [
+        "Agent00=5",
+        "Agent01=5",
+        "Agent02=5",
+        "Agent03=5",
+        "Agent04=5",
+        "Agent05=5",
+        "Agent06=5",
+        "Agent07=5",
+        "Agent08=5",
+        "Agent09=5"
+      ],
+      "ok": true,
+      "private_bytes": 34697216
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 1,
+      "batch": 1,
+      "ms": 543.16,
+      "values": [
+        "Agent00=1",
+        "Agent01=1",
+        "Agent02=1",
+        "Agent03=1",
+        "Agent04=1",
+        "Agent05=1",
+        "Agent06=1",
+        "Agent07=1",
+        "Agent08=1",
+        "Agent09=1"
+      ],
+      "ok": true,
+      "private_bytes": 1362968576
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 1,
+      "batch": 2,
+      "ms": 627.982,
+      "values": [
+        "Agent00=2",
+        "Agent01=2",
+        "Agent02=2",
+        "Agent03=2",
+        "Agent04=2",
+        "Agent05=2",
+        "Agent06=2",
+        "Agent07=2",
+        "Agent08=2",
+        "Agent09=2"
+      ],
+      "ok": true,
+      "private_bytes": 1410461696
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 1,
+      "batch": 3,
+      "ms": 517.299,
+      "values": [
+        "Agent00=3",
+        "Agent01=3",
+        "Agent02=3",
+        "Agent03=3",
+        "Agent04=3",
+        "Agent05=3",
+        "Agent06=3",
+        "Agent07=3",
+        "Agent08=3",
+        "Agent09=3"
+      ],
+      "ok": true,
+      "private_bytes": 1416753152
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 1,
+      "batch": 4,
+      "ms": 526.437,
+      "values": [
+        "Agent00=4",
+        "Agent01=4",
+        "Agent02=4",
+        "Agent03=4",
+        "Agent04=4",
+        "Agent05=4",
+        "Agent06=4",
+        "Agent07=4",
+        "Agent08=4",
+        "Agent09=4"
+      ],
+      "ok": true,
+      "private_bytes": 1418792960
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 1,
+      "batch": 5,
+      "ms": 2568.537,
+      "values": [
+        "Agent00=5",
+        "Agent01=5",
+        "Agent02=5",
+        "Agent03=5",
+        "Agent04=5",
+        "Agent05=5",
+        "Agent06=5",
+        "Agent07=5",
+        "Agent08=5",
+        "Agent09=5"
+      ],
+      "ok": true,
+      "private_bytes": 1420333056
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 2,
+      "batch": 1,
+      "ms": 641.363,
+      "values": [
+        "Agent00=1",
+        "Agent01=1",
+        "Agent02=1",
+        "Agent03=1",
+        "Agent04=1",
+        "Agent05=1",
+        "Agent06=1",
+        "Agent07=1",
+        "Agent08=1",
+        "Agent09=1"
+      ],
+      "ok": true,
+      "private_bytes": 1379934208
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 2,
+      "batch": 2,
+      "ms": 579.425,
+      "values": [
+        "Agent00=2",
+        "Agent01=2",
+        "Agent02=2",
+        "Agent03=2",
+        "Agent04=2",
+        "Agent05=2",
+        "Agent06=2",
+        "Agent07=2",
+        "Agent08=2",
+        "Agent09=2"
+      ],
+      "ok": true,
+      "private_bytes": 1408749568
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 2,
+      "batch": 3,
+      "ms": 508.438,
+      "values": [
+        "Agent00=3",
+        "Agent01=3",
+        "Agent02=3",
+        "Agent03=3",
+        "Agent04=3",
+        "Agent05=3",
+        "Agent06=3",
+        "Agent07=3",
+        "Agent08=3",
+        "Agent09=3"
+      ],
+      "ok": true,
+      "private_bytes": 1412771840
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 2,
+      "batch": 4,
+      "ms": 2887.349,
+      "values": [
+        "Agent00=4",
+        "Agent01=4",
+        "Agent02=4",
+        "Agent03=4",
+        "Agent04=4",
+        "Agent05=4",
+        "Agent06=4",
+        "Agent07=4",
+        "Agent08=4",
+        "Agent09=4"
+      ],
+      "ok": true,
+      "private_bytes": 1415041024
+    },
+    {
+      "app": "official",
+      "count": 10,
+      "series": 2,
+      "batch": 5,
+      "ms": 2497.466,
+      "values": [
+        "Agent00=5",
+        "Agent01=5",
+        "Agent02=5",
+        "Agent03=5",
+        "Agent04=5",
+        "Agent05=5",
+        "Agent06=5",
+        "Agent07=5",
+        "Agent08=5",
+        "Agent09=5"
+      ],
+      "ok": true,
+      "private_bytes": 1414819840
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 2,
+      "batch": 1,
+      "ms": 87.32,
+      "values": [
+        "Agent00=1",
+        "Agent01=1",
+        "Agent02=1",
+        "Agent03=1",
+        "Agent04=1",
+        "Agent05=1",
+        "Agent06=1",
+        "Agent07=1",
+        "Agent08=1",
+        "Agent09=1"
+      ],
+      "ok": true,
+      "private_bytes": 34725888
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 2,
+      "batch": 2,
+      "ms": 29.677,
+      "values": [
+        "Agent00=2",
+        "Agent01=2",
+        "Agent02=2",
+        "Agent03=2",
+        "Agent04=2",
+        "Agent05=2",
+        "Agent06=2",
+        "Agent07=2",
+        "Agent08=2",
+        "Agent09=2"
+      ],
+      "ok": true,
+      "private_bytes": 34754560
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 2,
+      "batch": 3,
+      "ms": 28.012,
+      "values": [
+        "Agent00=3",
+        "Agent01=3",
+        "Agent02=3",
+        "Agent03=3",
+        "Agent04=3",
+        "Agent05=3",
+        "Agent06=3",
+        "Agent07=3",
+        "Agent08=3",
+        "Agent09=3"
+      ],
+      "ok": true,
+      "private_bytes": 34766848
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 2,
+      "batch": 4,
+      "ms": 30.256,
+      "values": [
+        "Agent00=4",
+        "Agent01=4",
+        "Agent02=4",
+        "Agent03=4",
+        "Agent04=4",
+        "Agent05=4",
+        "Agent06=4",
+        "Agent07=4",
+        "Agent08=4",
+        "Agent09=4"
+      ],
+      "ok": true,
+      "private_bytes": 34766848
+    },
+    {
+      "app": "bt",
+      "count": 10,
+      "series": 2,
+      "batch": 5,
+      "ms": 27.939,
+      "values": [
+        "Agent00=5",
+        "Agent01=5",
+        "Agent02=5",
+        "Agent03=5",
+        "Agent04=5",
+        "Agent05=5",
+        "Agent06=5",
+        "Agent07=5",
+        "Agent08=5",
+        "Agent09=5"
+      ],
+      "ok": true,
+      "private_bytes": 34746368
+    }
+  ],
+  "chrome": "Chrome/159.0.8154.59"
+}

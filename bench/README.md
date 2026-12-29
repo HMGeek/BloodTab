@@ -20,6 +20,59 @@ Both tools waited for full page load and completed all 30 form tasks. BloodTab w
 - **Memory**. Once 10 clients connected, we sampled their [process trees](../results/processes.jsonl) once a second for 60 seconds. We report peak combined private bytes, including the BloodTab daemon and excluding Chrome. One MB is 1,000,000 bytes.
 - **Savings**. We divided the difference by the Google baseline before rounding.
 
+## From 25 to 1,000 orders
+
+[Runner](scale.py) · [Raw measurements](../results/scale.json)
+
+After full load, each tool took a snapshot, captured a PNG, clicked the last row and read back the order ID. Each time below sums the four mean MCP round trips across 12 runs per size. Both tools found every button and returned the right order in all 36 runs each. Loading, token counting and PNG decoding are excluded.
+
+| Rows | Chrome DevTools MCP | BloodTab | Saved |
+|---:|---:|---:|---:|
+| 25 | 557.6 ms | 207.9 ms | 349.7 ms (62.7%) |
+| 250 | 689.5 ms | 274.8 ms | 414.6 ms (60.1%) |
+| 1,000 | 1,052.0 ms | 449.7 ms | 602.3 ms (57.3%) |
+
+Each cell shows **Google → BloodTab**. Times are in milliseconds and tokens cover the snapshot text only. This table has one button per row. The separate form test above also includes a text field, other buttons and an iframe.
+
+| Rows | Snapshot | Snapshot tokens | PNG | Click | Read back |
+|---:|---:|---:|---:|---:|---:|
+| 25 | 19.9 → 15.6 | 1,199 → 613 | 64.7 → 186.3 | 256.9 → 5.0 | 216.1 → 1.1 |
+| 250 | 129.7 → 100.5 | 11,214 → 6,048 | 60.0 → 163.5 | 280.2 → 9.7 | 219.5 → 1.2 |
+| 1,000 | 481.9 → 361.1 | 47,965 → 24,798 | 58.2 → 74.6 | 284.5 → 11.3 | 227.5 → 2.7 |
+
+**Smaller screenshots took longer.** All 36 pairs matched pixel for pixel at 1,264 × 805. At 1,000 rows the PNG shrank from 92,972 to 65,249 bytes (29.8%) and took 16.4 ms longer on average. BloodTab took longer to capture a PNG in all 36 pairs and returned a snapshot faster in 34.
+
+Each tool used a fresh headless Chrome profile per round. The tools alternated going first. Each size ran first four times. We hid scrollbars to equalize the capture area and took the screenshot before clicking. Timings include the first capture and each tool’s default waits.
+
+## Concurrent clients
+
+[Runner](parallel.py) · [Batch times, memory and returned values](../results/parallel.json)
+
+Each client took a snapshot, clicked its own counter and read the tab label and updated count. Each tool ran two sessions of five batches per client count, reversing tool order between sessions. Clients shared one fresh Chrome instance per session. Timing starts at dispatch and ends when the last result returns, excluding setup. Both tools returned all 160 expected values each.
+
+| Clients | Google mean (min–max) | BloodTab mean (min–max) | Time saved | Mean memory after each batch, Google → BloodTab |
+|---:|---:|---:|---:|---:|
+| 1 | 475.1 ms (464–499) | 8.9 ms (3–23) | 98.1% | 144.2 → 11.0 MB |
+| 5 | 966.1 ms (494–2,976) | 27.5 ms (15–59) | 97.1% | 716.8 → 21.5 MB |
+| 10 | 1,189.7 ms (508–2,887) | 39.4 ms (27–87) | 96.7% | 1,406.1 → 34.7 MB |
+
+With 10 clients, seven Google batches finished in 508–641 ms. Three took over two seconds, pulling the mean up. Memory here averages MCP process-tree private bytes after each batch, excluding Chrome. The front page also reports a separate 60-second idle peak.
+
+With dependencies installed, the first two commands summarize the published data offline. The last two run live and write to `.playwright-mcp/`, preserving the published files.
+
+```powershell
+python -X utf8 bench/scale.py
+python -X utf8 bench/parallel.py
+.\benchmark.cmd --scale
+.\benchmark.cmd --parallel
+```
+
+## Listing 45 tabs
+
+From process launch to the first default response, Google took 764.1 ms and BloodTab took 61.5 ms on average. Their default views differ. Google listed all 45 tabs, while the new BloodTab client owned none. The comparison below requests all 45 from both tools.
+
+Across [30 form runs](../results/trials.jsonl), listing the same 45 tabs after connecting took 4.32 ms on average with Google and 2.09 ms with BloodTab (51.8% less). Text output fell from 906 to 810 tokens. BloodTab used `all: true` to include other clients’ tabs as read-only entries.
+
 ## Slow image test
 
 [Script](slow_resource.py) · [Observed timings](../results/slow-resource.json)

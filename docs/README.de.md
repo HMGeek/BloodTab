@@ -13,13 +13,18 @@ MCP-Server für Chrome unter Windows. Eine 568,5 KiB große Datei, geschrieben i
 
 ## Vergleich mit Chrome DevTools MCP von Google
 
-| Aufgabe | Google | BloodTab | Ersparnis |
+| Aufgabe | Chrome DevTools MCP | BloodTab | Ersparnis |
 |---|---:|---:|---:|
 | Formular in 10 Schritten ausfüllen und bestätigen | 1,86 s | 0,28 s | **1,58 s (85,0%)** |
 | Momentaufnahme der Bestellseite (Token) | 11.024 | 5.834 | **5.190 (47,1%)** |
 | Speicherspitze bei 10 Clients | 1395,5 MB | 34,3 MB | **1361,2 MB (97,5%)** |
+| [1.000 Bestellungen · 4 Aufrufe](../bench/README.md#from-25-to-1000-orders) | 1.052,0 ms | 449,7 ms | **602,3 ms (57,3%)** |
+| [1.000 Bestellungen · Snapshot in Token](../bench/README.md#from-25-to-1000-orders) | 47.965 | 24.798 | **23.167 (48,3%)** |
+| [10 parallele Clients · Zeit pro Durchlauf](../bench/README.md#concurrent-clients) | 1.189,7 ms | 39,4 ms | **1.150,3 ms (96,7%)** |
 
 Beide Werkzeuge haben alle 30 Durchläufe auf derselben Testseite mit 250 Bestellungen abgeschlossen. Die Zeiten sind Mittelwerte. Der Speicherbedarf von Chrome ist ausgenommen.
+
+Je 12 Durchläufe mit Snapshot, PNG, Klick auf die letzte Zeile und Auslesen der Bestellnummer. Das pixelgleiche PNG war **29,8 % kleiner**, die Aufnahme dauerte **16,4 ms länger**. In 10 parallelen Durchläufen stimmten alle 100 Werte je Tool. Bei Google dauerten 3 Durchläufe über 2 s.
 
 | [Playwright · TodoMVC](../bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | Ersparnis |
 |---|---:|---:|---:|
