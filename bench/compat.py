@@ -1,5 +1,6 @@
 """用隔离配置记录点击命中、嵌入页、过滤快照和多客户端操作的真实结果。"""
 import base64
+from concurrent.futures import ThreadPoolExecutor
 from contextlib import closing
 import hashlib
 import io
@@ -8,6 +9,7 @@ import os
 import shutil
 import sys
 import threading
+import time
 from http.server import ThreadingHTTPServer
 import uuid
 
@@ -52,7 +54,7 @@ def observe(browser):
         a.call("evaluate_script", function="""()=>{
             window.events=[];
             document.body.innerHTML='<button id="go"><span>Confirm</span></button>'
-              +'<button disabled>Disabled</button><input aria-label="Query">'
+              +'<button disabled>Disabled</button><input aria-label="Query" value="old text">'
               +'<input readonly aria-label="Lock" value="untouched">'
               +'<div id="cover" style="position:fixed;inset:0;z-index:9">Cover</div>'
               +'<iframe></iframe><div id="host"></div><div style="height:3000px"></div>';
@@ -88,6 +90,18 @@ def observe(browser):
         ])
         rows["after_stop"] = a.call("evaluate_script", function="""()=>[
             ...Array.from(document.querySelectorAll('input'),x=>x.value),events]""")
+        rows["clear"] = attempt(a, "fill", uid=uid(snap, "Query"), value="")
+        rows["cleared_value"] = a.call("evaluate_script", function="()=>document.querySelector('input').value")
+        # 让第一个标签等待异步结果，同时读取第二个标签，记录实际返回顺序。
+        with ThreadPoolExecutor(max_workers=1) as executor:
+            slow = executor.submit(a.call, "evaluate_script", function="""()=>{
+                window.waiting=true;
+                return new Promise(resolve=>setTimeout(()=>resolve('first'),1200))
+            }""")
+            time.sleep(.15)
+            rows["second_result"] = b.call("evaluate_script", function="()=>window.waiting||'second'")
+            rows["first_still_pending"] = not slow.done()
+            rows["first_result"] = slow.result()
         rows["filtered"] = a.call("take_snapshot", interactiveOnly=True, contains="Query")
         rows["former_uid"] = attempt(a, "click", uid=go)
         rows["peer_events"] = b.call("evaluate_script", function="()=>window.events||[]")
