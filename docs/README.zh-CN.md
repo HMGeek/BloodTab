@@ -9,7 +9,7 @@ BloodTab 是用 [Blood](https://blood.so/) 和 C++ 写的 Windows MCP 服务，�
 
 [![BloodTab · 宣传片](agents.zh-CN.webp)](agents.zh-CN.mp4?raw=1)
 
-[宣传片 · 0:26](agents.zh-CN.mp4?raw=1) · [4 项原速实录 · 0:12](tasks.zh-CN.mp4?raw=1) · [8 项实测数据](../bench/README.zh-CN.md#浏览器任务)
+[宣传片 · 0:20](agents.zh-CN.mp4?raw=1) · [4 项原速实录 · 0:12](tasks.zh-CN.mp4?raw=1) · [8 项实测数据](../bench/README.zh-CN.md#浏览器任务)
 
 ## 与 Google 官方 Chrome DevTools MCP 对比
 

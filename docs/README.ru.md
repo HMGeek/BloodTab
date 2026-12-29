@@ -9,7 +9,7 @@ BloodTab — MCP-сервер для Windows размером 568,5 КиБ, на
 
 [![BloodTab · Смотреть демо](agents.webp)](agents.mp4?raw=1)
 
-[Смотреть демо · 0:26](agents.mp4?raw=1) · [4 задачи в реальном времени · 0:12](tasks.mp4?raw=1) · [Все 8 тестов](../bench/README.md#browser-tasks)
+[Смотреть демо · 0:20](agents.mp4?raw=1) · [4 задачи в реальном времени · 0:12](tasks.mp4?raw=1) · [Все 8 тестов](../bench/README.md#browser-tasks)
 
 ## Сравнение с Chrome DevTools MCP от Google
 

@@ -9,7 +9,7 @@ BloodTab ist ein 568,5 KiB großer MCP-Server für Windows, geschrieben in [Bloo
 
 [![BloodTab · Demo ansehen](agents.webp)](agents.mp4?raw=1)
 
-[Demo ansehen · 0:26](agents.mp4?raw=1) · [4 Aufgaben in Echtzeit · 0:12](tasks.mp4?raw=1) · [Alle 8 Tests](../bench/README.md#browser-tasks)
+[Demo ansehen · 0:20](agents.mp4?raw=1) · [4 Aufgaben in Echtzeit · 0:12](tasks.mp4?raw=1) · [Alle 8 Tests](../bench/README.md#browser-tasks)
 
 ## Vergleich mit Chrome DevTools MCP von Google
 
