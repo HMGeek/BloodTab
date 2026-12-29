@@ -5,7 +5,7 @@
 
 **多个 AI 共用一条 Chrome 连接，各自操作自己的标签页。**
 
-BloodTab 是让 AI 操作 Chrome 的 Windows MCP 服务。它用 Blood 和 C++ 编写，只有一个 567 KiB 的可执行文件，无需 Node.js。
+BloodTab 是让 AI 操作 Chrome 的 Windows MCP 服务。它用 Blood 和 C++ 编写，只有一个 568.5 KiB 的可执行文件，无需 Node.js。
 
 ![BloodTab · 与 Google 官方 Chrome DevTools MCP 对比](bloodtab.webp)
 
@@ -15,22 +15,22 @@ BloodTab 是让 AI 操作 Chrome 的 Windows MCP 服务。它用 Blood 和 C++ �
 
 | 测试项目 | Google | BloodTab | 节省 |
 |---|---:|---:|---:|
-| 填表并确认结果，共 10 步 | 1.80 s | 0.26 s | **1.54 s (85.5%)** |
+| 填表并确认结果，共 10 步 | 1.86 s | 0.28 s | **1.58 s (85.0%)** |
 | 订单页快照（Token） | 11,024 | 5,834 | **5,190 (47.1%)** |
-| 10 个客户端的峰值内存 | 1,397.3 MB | 34.5 MB | **1,362.8 MB (97.5%)** |
+| 10 个客户端的峰值内存 | 1395.5 MB | 34.3 MB | **1361.2 MB (97.5%)** |
 
 同一张 250 行订单测试页，双方各跑 30 次，全部成功。耗时取平均值，内存不含 Chrome。
 
-| [读取 4399 的 10 个游戏详情页](../bench/README.zh-CN.md#4399-公开网页复测) | Chrome DevTools MCP | BloodTab |
-|---|---:|---:|
-| 成功读取 | 100/100 | 98/100 |
-| 总耗时 | 87.27 s | 95.92 s |
+| [读取 4399 的 10 个游戏详情页](../bench/README.zh-CN.md#4399-公开网页复测) | Chrome DevTools MCP | BloodTab | 节省 |
+|---|---:|---:|---:|
+| 成功读取 | 100/100 | 100/100 | — |
+| 总耗时 | 79.27 s | 41.78 s | **37.49 s (47.3%)** |
 
-双方各用独立的 Chrome 配置，配对跑了 10 轮。总耗时包含网络等待和失败的尝试。两边成功次数不同，不计算提速比例。
+独立 Chrome 配置，双方各先跑 5 轮，等页面完整加载，不重试。100 对结果全部一致，公网耗时受网络影响。
 
-Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [测试方法](../bench/README.zh-CN.md) · [原始数据](../results/)
+Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [测试方法](../bench/README.zh-CN.md) · [原始数据](../results/)
 
-### 5 个 AI 同时连接，弹几次授权？
+### 5 个 AI 同时连接，弹几次授权？ · v0.1.0
 
 这次实测中，BloodTab 弹了 1 次，Google 官方弹了 5 次。人工点击耗时不计入速度对比。最后一个客户端断开约 10 秒后，后台进程会退出。下次连接可能再次要求授权。
 
@@ -39,12 +39,12 @@ Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [测试方法](../
 在 PowerShell 中运行以下命令，自动下载、校验并解压 BloodTab。接着在同一个窗口注册到 Codex，只需一次。
 
 ```powershell
-$dir = "$env:LOCALAPPDATA\BloodTab\0.1.0"
+$dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
 & {
     $ErrorActionPreference = "Stop"
-    $zip = "$env:TEMP\BloodTab-0.1.0.zip"
-    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip" -OutFile $zip
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "42cf081a2c3fe1f99c1af1b76db1eab9f498a6cec972e3ad9ccca6aa2ba0a081") { throw "SHA-256 mismatch" }
+    $zip = "$env:TEMP\BloodTab-0.1.1.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
     codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 }
@@ -76,7 +76,7 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 <details>
 <summary>手动下载 · 其他 MCP 客户端配置</summary>
 
-[下载 Windows x64 版](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
+[下载 Windows x64 版](https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -101,6 +101,8 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 | `take_snapshot` · `take_screenshot` | 读取文本和控件编号，截取可视区域，支持 WebP、JPEG 和 PNG。 |
 | `click` · `fill` · `press_key` | 用最新快照里的 UID 填表、点击，或发送按键和组合键。 |
 | `evaluate_script` | 执行无参 JavaScript 函数，返回 JSON 结果。 |
+
+`new_page` 和 `navigate_page` 默认等到 `DOMContentLoaded`。需要等图片加载时用 `waitUntil: "load"`，就绪等待时间 `timeout` 默认 15,000 毫秒。
 
 ## 连接设置
 

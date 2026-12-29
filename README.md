@@ -5,7 +5,7 @@
 
 **Share one Chrome connection across AI agents. Each agent controls its own tabs.**
 
-A Windows MCP server for Chrome. One 567 KiB executable, built with Blood and C++. No Node.js required.
+A Windows MCP server for Chrome. One 568.5 KiB executable, built with Blood and C++. No Node.js required.
 
 ![BloodTab vs. Google Chrome DevTools MCP](docs/bloodtab.webp)
 
@@ -15,22 +15,22 @@ A Windows MCP server for Chrome. One 567 KiB executable, built with Blood and C+
 
 | Task | Google | BloodTab | Saved |
 |---|---:|---:|---:|
-| Fill and confirm a form in 10 steps | 1.80 s | 0.26 s | **1.54 s (85.5%)** |
+| Fill and confirm a form in 10 steps | 1.86 s | 0.28 s | **1.58 s (85.0%)** |
 | Order page snapshot (tokens) | 11,024 | 5,834 | **5,190 (47.1%)** |
-| Peak memory, 10 clients | 1,397.3 MB | 34.5 MB | **1,362.8 MB (97.5%)** |
+| Peak memory, 10 clients | 1395.5 MB | 34.3 MB | **1361.2 MB (97.5%)** |
 
 Both tools completed all 30 runs on the same 250-row test page. Times are averages. Memory excludes Chrome.
 
-| [Read 10 live 4399 game pages](bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab |
-|---|---:|---:|
-| Successful reads | 100/100 | 98/100 |
-| Total time | 87.27 s | 95.92 s |
+| [Read 10 live 4399 game pages](bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab | Saved |
+|---|---:|---:|---:|
+| Successful reads | 100/100 | 100/100 | — |
+| Total time | 79.27 s | 41.78 s | **37.49 s (47.3%)** |
 
-10 paired rounds with separate Chrome profiles. Total time includes failed reads and network waits. The tools completed different numbers of reads, so no speedup is claimed.
+Each tool went first in 5 of 10 rounds. Separate Chrome profiles, full page load, no retries. All 100 pairs matched. Network conditions affect these times.
 
-Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [Benchmarks](bench/README.md) · [Raw data](results/)
+Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [Benchmarks](bench/README.md) · [Raw data](results/)
 
-### What happens with five agents?
+### What happens with five agents? · v0.1.0
 
 In one test, five clients triggered one Chrome approval prompt with BloodTab and five with Google. Approval time depends on the user. The last client disconnecting starts a 10-second idle timer. Chrome can ask again after the background process exits.
 
@@ -39,12 +39,12 @@ In one test, five clients triggered one Chrome approval prompt with BloodTab and
 Run this block once in PowerShell to download, verify and extract BloodTab. Register it with Codex in the same window.
 
 ```powershell
-$dir = "$env:LOCALAPPDATA\BloodTab\0.1.0"
+$dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
 & {
     $ErrorActionPreference = "Stop"
-    $zip = "$env:TEMP\BloodTab-0.1.0.zip"
-    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip" -OutFile $zip
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "42cf081a2c3fe1f99c1af1b76db1eab9f498a6cec972e3ad9ccca6aa2ba0a081") { throw "SHA-256 mismatch" }
+    $zip = "$env:TEMP\BloodTab-0.1.1.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
     codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 }
@@ -76,7 +76,7 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 <details>
 <summary>Manual download · Other MCP clients</summary>
 
-[Download for Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
+[Download for Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -101,6 +101,8 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 | `take_snapshot` · `take_screenshot` | Read text and control IDs. Capture the viewport as WebP, JPEG or PNG. |
 | `click` · `fill` · `press_key` | Use the latest snapshot’s UID to fill a field or click. Send a key or shortcut. |
 | `evaluate_script` | Run a JavaScript function with no arguments and return its JSON value. |
+
+`new_page` and `navigate_page` wait for `DOMContentLoaded` by default. For images, use `waitUntil: "load"`. The readiness timeout defaults to 15,000 ms.
 
 ## Connection settings
 

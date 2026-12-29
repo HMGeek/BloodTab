@@ -76,7 +76,7 @@ def flow(c, row, url):
         pid = page_id(call("new_page", url="about:blank"))
         if c.app == "official":
             target["pageId"] = pid
-        call("navigate_page", url=url, type="url")
+        call("navigate_page", url=url, type="url", **({"waitUntil": "load"} if c.app == "bt" else {}))
         snap = call("take_snapshot")
         available = controls(snap)
         row["covered"] = len(NAMES.intersection(available))

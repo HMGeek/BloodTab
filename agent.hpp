@@ -63,25 +63,32 @@ struct Agent {
         return url;
     }
 
-    // 等待旧文档离开后再检查目标文档的就绪状态。
-    void ready(string until,string loader=""){
+    // 提交新文档后只查询主页面。interactive 可能早于 defer 脚本执行结束。
+    void ready(const string& until,const string& loader,int timeout){
         tabs.at(selected).ids.clear();
         if(until=="none") return;
-        if(until!="load" && until!="domcontentloaded") throw runtime_error("Invalid waitUntil");
-        auto stop=Clock::now()+chrono::seconds(15);
+        auto stop=Clock::now()+chrono::milliseconds(timeout);
+        bool committed=loader.empty();
+        const char* probe=until=="load"
+            ? "document.readyState==='complete'"
+            : "document.readyState==='complete'||performance.getEntriesByType('navigation')[0]?.domContentLoadedEventEnd>0";
+        int delay=4;
         do{
-            if(loader.empty() || send("Page.getFrameTree").at("frameTree").at("frame").at("loaderId")!=loader){
-                auto state=eval("document.readyState");
-                if(state=="complete" || (until=="domcontentloaded" && state=="interactive")) return;
-            }
-            Sleep(20);
+            if(!committed) committed=send("Page.getFrameTree").at("frameTree").at("frame").at("loaderId")!=loader;
+            if(committed && eval(probe)==true) return;
+            Sleep(delay);
+            delay=min(delay*2,32);
         }while(Clock::now()<stop);
-        throw runtime_error("Navigation timeout");
+        throw runtime_error("Navigation timeout waiting for "+(committed?until:string("document commit"))+
+                            " ("+to_string(timeout)+" ms)");
     }
 
     // 使用浏览器历史进行前进、后退或刷新。
     void navigate(const J& a){
-        string type=a.value("type","url"), wait=a.value("waitUntil","load");
+        string type=a.value("type","url"), wait=a.value("waitUntil","domcontentloaded");
+        if(wait!="none" && wait!="load" && wait!="domcontentloaded") throw runtime_error("Invalid waitUntil");
+        int timeout=a.value("timeout",15000);
+        if(timeout<1 || timeout>60000) throw runtime_error("Expected timeout in 1..60000 ms");
         string prev=send("Page.getFrameTree").at("frameTree").at("frame").at("loaderId");
         if(type=="url"){
             auto r=send("Page.navigate",{{"url",urlOf(a)}});
@@ -97,7 +104,7 @@ struct Agent {
             if(x.substr(0,x.find('#'))==y.substr(0,y.find('#'))) prev.clear();
             send("Page.navigateToHistoryEntry",{{"entryId",dest.at("id")}});
         }else throw runtime_error("Invalid navigation");
-        ready(wait,prev);
+        ready(wait,prev,timeout);
     }
 
     // 保留辅助功能树中的名称、值和操作状态，跳过纯布局节点。

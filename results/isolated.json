@@ -5,7 +5,7 @@
     "pages": "1* about:blank\n2 about:blank\n",
     "readback": "[\"client0\",\"agent\"]",
     "format": "WEBP",
-    "bytes": 902,
+    "bytes": 910,
     "rejected": "[{'text': 'No leased page; use new_page', 'type': 'text'}]",
     "end": ""
   },
@@ -35,7 +35,7 @@
     "pages": "1* about:blank\n2 about:blank\n",
     "readback": "[\"client3\",\"agent\"]",
     "format": "WEBP",
-    "bytes": 898,
+    "bytes": 908,
     "rejected": "[{'text': 'No leased page; use new_page', 'type': 'text'}]",
     "end": ""
   },
@@ -45,7 +45,7 @@
     "pages": "1* about:blank\n2 about:blank\n",
     "readback": "[\"client4\",\"agent\"]",
     "format": "WEBP",
-    "bytes": 908,
+    "bytes": 900,
     "rejected": "[{'text': 'No leased page; use new_page', 'type': 'text'}]",
     "end": ""
   }

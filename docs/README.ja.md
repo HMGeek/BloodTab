@@ -5,7 +5,7 @@
 
 **複数の AI エージェントが Chrome への接続を共有し、それぞれ自分のタブを操作します。**
 
-Blood と C++ で開発した Windows 用 Chrome MCP サーバーです。実行ファイルは 567 KiB で、Node.js は不要です。
+Blood と C++ で開発した Windows 用 Chrome MCP サーバーです。実行ファイルは 568.5 KiB で、Node.js は不要です。
 
 ![BloodTab · Google 公式 Chrome DevTools MCP との比較](bloodtab.webp)
 
@@ -15,22 +15,22 @@ Blood と C++ で開発した Windows 用 Chrome MCP サーバーです。実行
 
 | 測定項目 | Google | BloodTab | 削減量 |
 |---|---:|---:|---:|
-| フォーム入力から確認までの 10 ステップ | 1.80 s | 0.26 s | **1.54 s (85.5%)** |
+| フォーム入力から確認までの 10 ステップ | 1.86 s | 0.28 s | **1.58 s (85.0%)** |
 | 注文ページのスナップショット（トークン数） | 11,024 | 5,834 | **5,190 (47.1%)** |
-| クライアント 10 台接続時の最大メモリ使用量 | 1,397.3 MB | 34.5 MB | **1,362.8 MB (97.5%)** |
+| クライアント 10 台接続時の最大メモリ使用量 | 1395.5 MB | 34.3 MB | **1361.2 MB (97.5%)** |
 
 250 行の注文表がある同じテストページで、両ツールとも 30 回すべて成功しました。所要時間は平均値で、メモリ使用量は Chrome を除きます。
 
-| [4399 のゲーム紹介 10 ページの読み取り](../bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab |
-|---|---:|---:|
-| 読み取り成功 | 100/100 | 98/100 |
-| 合計時間 | 87.27 s | 95.92 s |
+| [4399 のゲーム紹介 10 ページの読み取り](../bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab | 削減量 |
+|---|---:|---:|---:|
+| 読み取り成功 | 100/100 | 100/100 | — |
+| 合計時間 | 79.27 s | 41.78 s | **37.49 s (47.3%)** |
 
-別々の Chrome プロファイルで 10 回ずつペア測定。合計時間には通信待ちと失敗した試行を含みます。成功件数が違うため、速度向上率は示していません。
+別々の Chrome プロファイルで各ツールが 5 回ずつ先行。完全な読み込みを待ち、再試行なしで 100 組すべてが一致しました。所要時間は通信環境に依存します。
 
-Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [測定方法](../bench/README.md) · [測定データ](../results/)
+Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [測定方法](../bench/README.md) · [測定データ](../results/)
 
-### 5 クライアントの同時接続
+### 5 クライアントの同時接続 · v0.1.0
 
 今回の許可ダイアログは BloodTab が 1 回、Google が 5 回でした。手動操作の時間は速度比較から除外しています。最後の切断から約 10 秒後にプロセスが終了し、再接続時に再び許可を求められる場合があります。
 
@@ -39,12 +39,12 @@ Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [測定方法](../
 PowerShell で次のコマンドを実行し、ダウンロード、検証、展開します。同じウィンドウで Codex に一度だけ登録します。
 
 ```powershell
-$dir = "$env:LOCALAPPDATA\BloodTab\0.1.0"
+$dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
 & {
     $ErrorActionPreference = "Stop"
-    $zip = "$env:TEMP\BloodTab-0.1.0.zip"
-    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip" -OutFile $zip
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "42cf081a2c3fe1f99c1af1b76db1eab9f498a6cec972e3ad9ccca6aa2ba0a081") { throw "SHA-256 mismatch" }
+    $zip = "$env:TEMP\BloodTab-0.1.1.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
     codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 }
@@ -76,7 +76,7 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 <details>
 <summary>手動ダウンロード · その他の MCP クライアントの設定</summary>
 
-[Windows x64 版をダウンロード](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
+[Windows x64 版をダウンロード](https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -101,6 +101,8 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 | `take_snapshot` · `take_screenshot` | テキストと操作対象の ID を取得し、表示領域を WebP、JPEG、PNG で保存します。 |
 | `click` · `fill` · `press_key` | 最新の UID で入力やクリックを行い、キーやショートカットを送ります。 |
 | `evaluate_script` | 引数なしの JavaScript 関数を実行し、JSON で返します。 |
+
+`new_page` と `navigate_page` は既定で `DOMContentLoaded` を待ちます。画像も待つには `waitUntil: "load"` を指定します。待ち時間の既定値は 15,000 ミリ秒です。
 
 ## 接続設定
 

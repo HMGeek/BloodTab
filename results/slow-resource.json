@@ -1,0 +1,67 @@
+[
+  {
+    "version": "0.1.0",
+    "options": {},
+    "error": "Navigation timeout",
+    "ms": 15088.45,
+    "page": {
+      "dom": 440.39999997615814,
+      "load": 0,
+      "text": "order BT-42",
+      "title": "ready"
+    }
+  },
+  {
+    "version": "0.1.0",
+    "options": {
+      "waitUntil": "load"
+    },
+    "error": "Navigation timeout",
+    "ms": 15028.45,
+    "page": {
+      "dom": 363.7999999523163,
+      "load": 0,
+      "text": "order BT-42",
+      "title": "ready"
+    }
+  },
+  {
+    "version": "0.1.1",
+    "options": {},
+    "ms": 452.75,
+    "page": {
+      "dom": 406.7999999523163,
+      "load": 0,
+      "text": "order BT-42",
+      "title": "ready"
+    }
+  },
+  {
+    "version": "0.1.1",
+    "options": {
+      "waitUntil": "load"
+    },
+    "error": "[{'text': 'Navigation timeout waiting for load (15000 ms)', 'type': 'text'}]",
+    "ms": 15018.7,
+    "page": {
+      "dom": 379.10000002384186,
+      "load": 0,
+      "text": "order BT-42",
+      "title": "ready"
+    }
+  },
+  {
+    "version": "0.1.1",
+    "options": {
+      "waitUntil": "load",
+      "timeout": 22000
+    },
+    "ms": 17055.66,
+    "page": {
+      "dom": 360.39999997615814,
+      "load": 17012.5,
+      "text": "order BT-42",
+      "title": "ready"
+    }
+  }
+]

@@ -5,7 +5,7 @@
 
 **多個 AI 共用一條 Chrome 連線，各自操作自己的分頁。**
 
-讓 AI 操作 Chrome 的 Windows MCP 伺服器。以 Blood 和 C++ 編寫，執行檔僅 567 KiB，無需 Node.js。
+讓 AI 操作 Chrome 的 Windows MCP 伺服器。以 Blood 和 C++ 編寫，執行檔僅 568.5 KiB，無需 Node.js。
 
 ![BloodTab · 與 Google 官方 Chrome DevTools MCP 比較](bloodtab.webp)
 
@@ -15,22 +15,22 @@
 
 | 測試項目 | Google | BloodTab | 節省 |
 |---|---:|---:|---:|
-| 填寫表單並確認結果，共 10 步 | 1.80 s | 0.26 s | **1.54 s (85.5%)** |
+| 填寫表單並確認結果，共 10 步 | 1.86 s | 0.28 s | **1.58 s (85.0%)** |
 | 訂單頁面快照（Token） | 11,024 | 5,834 | **5,190 (47.1%)** |
-| 10 個用戶端的記憶體用量峰值 | 1,397.3 MB | 34.5 MB | **1,362.8 MB (97.5%)** |
+| 10 個用戶端的記憶體用量峰值 | 1395.5 MB | 34.3 MB | **1361.2 MB (97.5%)** |
 
 在同一個含 250 筆訂單的測試頁面上，雙方各執行 30 次，全數成功。耗時取平均值，記憶體用量不含 Chrome。
 
-| [讀取 4399 的 10 個遊戲介紹頁](../bench/README.zh-CN.md#4399-公开网页复测) | Chrome DevTools MCP | BloodTab |
-|---|---:|---:|
-| 成功讀取 | 100/100 | 98/100 |
-| 總耗時 | 87.27 s | 95.92 s |
+| [讀取 4399 的 10 個遊戲介紹頁](../bench/README.zh-CN.md#4399-公开网页复测) | Chrome DevTools MCP | BloodTab | 節省 |
+|---|---:|---:|---:|
+| 成功讀取 | 100/100 | 100/100 | — |
+| 總耗時 | 79.27 s | 41.78 s | **37.49 s (47.3%)** |
 
-雙方各用獨立的 Chrome 設定檔，配對測試 10 輪。總耗時包含網路等待及失敗的嘗試。成功次數不同，不計算加速比例。
+Chrome 設定檔各自獨立，雙方各先跑 5 輪，等頁面完整載入，不重試。100 對結果全部一致，網路狀況會影響耗時。
 
-Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [測試方法](../bench/README.zh-CN.md) · [原始資料](../results/)
+Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [測試方法](../bench/README.zh-CN.md) · [原始資料](../results/)
 
-### 5 個 AI 同時連線時要授權幾次？
+### 5 個 AI 同時連線時要授權幾次？ · v0.1.0
 
 本次測試中，BloodTab 顯示 1 次授權提示，Google 官方顯示 5 次。速度比較不含人工授權時間。最後一個用戶端中斷連線約 10 秒後，背景程式會結束，再次連線可能需要重新授權。
 
@@ -39,12 +39,12 @@ Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [測試方法](../
 在 PowerShell 執行下列命令，自動下載、驗證並解壓縮 BloodTab。接著在同一個視窗將它加入 Codex，只需一次。
 
 ```powershell
-$dir = "$env:LOCALAPPDATA\BloodTab\0.1.0"
+$dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
 & {
     $ErrorActionPreference = "Stop"
-    $zip = "$env:TEMP\BloodTab-0.1.0.zip"
-    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip" -OutFile $zip
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "42cf081a2c3fe1f99c1af1b76db1eab9f498a6cec972e3ad9ccca6aa2ba0a081") { throw "SHA-256 mismatch" }
+    $zip = "$env:TEMP\BloodTab-0.1.1.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
     codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 }
@@ -76,7 +76,7 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 <details>
 <summary>手動下載 · 其他 MCP 用戶端設定</summary>
 
-[下載 Windows x64 版](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
+[下載 Windows x64 版](https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -101,6 +101,8 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 | `take_snapshot` · `take_screenshot` | 讀取文字和控制項編號，擷取可視區域，支援 WebP、JPEG 和 PNG。 |
 | `click` · `fill` · `press_key` | 使用最新快照的 UID 填寫欄位、點擊或傳送按鍵組合。 |
 | `evaluate_script` | 執行無參數 JavaScript 函式並傳回 JSON 結果。 |
+
+`new_page` 和 `navigate_page` 預設等到 `DOMContentLoaded`。需等待圖片時用 `waitUntil: "load"`，預設等待 15,000 毫秒。
 
 ## 連線設定
 

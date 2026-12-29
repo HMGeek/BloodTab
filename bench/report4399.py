@@ -20,6 +20,7 @@ def matched(pair):
 def report(data):
     reads = data["reads"]
     rounds = []
+    page_diffs = []
     print("round  first     matched   official_s    bt_s    official_minus_bt_s")
     for n in range(1, 11):
         rows = [r for r in reads if r["round"] == n]
@@ -34,6 +35,9 @@ def report(data):
             print(f"     {google:10.3f} {bt:8.3f}    incomplete")
             continue
         rounds.append((first, google, bt, google-bt))
+        for pair in pairs:
+            times = {r["app"]: r["ms"] for r in pair}
+            page_diffs.append(times["official"] - times["bt"])
         print(f"     {google:10.3f} {bt:8.3f} {google-bt:+12.3f}")
     for app in APPS:
         sample = [r for r in reads if r["app"] == app]
@@ -59,6 +63,8 @@ def report(data):
     print("paired difference median/min/max (s)", median(diffs), min(diffs), max(diffs))
     print("bt faster / tied / official faster", sum(d > 0 for d in diffs),
           diffs.count(0), sum(d < 0 for d in diffs))
+    print("pages: bt faster / tied / official faster", sum(d > 0 for d in page_diffs),
+          page_diffs.count(0), sum(d < 0 for d in page_diffs))
 
 
 if __name__ == "__main__":

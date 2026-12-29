@@ -5,7 +5,7 @@
 
 **Varios agentes de IA comparten una conexión a Chrome. Cada uno controla sus propias pestañas.**
 
-Servidor MCP para Chrome en Windows, escrito en Blood y C++. Un ejecutable de 567 KiB sin Node.js.
+Servidor MCP para Chrome en Windows, escrito en Blood y C++. Un ejecutable de 568,5 KiB sin Node.js.
 
 ![BloodTab · Comparación con Chrome DevTools MCP de Google](bloodtab.webp)
 
@@ -15,22 +15,22 @@ Servidor MCP para Chrome en Windows, escrito en Blood y C++. Un ejecutable de 56
 
 | Tarea | Google | BloodTab | Ahorro |
 |---|---:|---:|---:|
-| Rellenar y confirmar un formulario en 10 pasos | 1,80 s | 0,26 s | **1,54 s (85,5%)** |
+| Rellenar y confirmar un formulario en 10 pasos | 1,86 s | 0,28 s | **1,58 s (85,0%)** |
 | Captura de la página de pedidos (tokens) | 11.024 | 5834 | **5190 (47,1%)** |
-| Memoria máxima con 10 clientes | 1397,3 MB | 34,5 MB | **1362,8 MB (97,5%)** |
+| Memoria máxima con 10 clientes | 1395,5 MB | 34,3 MB | **1361,2 MB (97,5%)** |
 
 Ambas herramientas completaron las 30 pruebas en la misma página con 250 pedidos. Los tiempos son promedios. La memoria no incluye Chrome.
 
-| [Leer 10 páginas de juegos de 4399](../bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab |
-|---|---:|---:|
-| Lecturas correctas | 100/100 | 98/100 |
-| Tiempo total | 87,27 s | 95,92 s |
+| [Leer 10 páginas de juegos de 4399](../bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab | Ahorro |
+|---|---:|---:|---:|
+| Lecturas correctas | 100/100 | 100/100 | — |
+| Tiempo total | 79,27 s | 41,78 s | **37,49 s (47,3%)** |
 
-10 rondas emparejadas con perfiles de Chrome independientes. El tiempo total incluye la espera de red y los intentos fallidos. El número de lecturas correctas difiere, por lo que no se calcula una mejora porcentual.
+Perfiles de Chrome independientes. Cada herramienta empezó 5 rondas. Carga completa sin reintentos. Los 100 pares coincidieron. El tiempo depende de la red.
 
-Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [Metodología](../bench/README.md) · [Datos originales](../results/)
+Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [Metodología](../bench/README.md) · [Datos originales](../results/)
 
-### Cinco clientes simultáneos
+### Cinco clientes simultáneos · v0.1.0
 
 En esta prueba BloodTab pidió permiso una vez y Google cinco. El tiempo de autorización se excluyó. El proceso termina unos 10 segundos después de la última desconexión y puede volver a pedir permiso.
 
@@ -39,12 +39,12 @@ En esta prueba BloodTab pidió permiso una vez y Google cinco. El tiempo de auto
 Ejecuta este bloque en PowerShell para descargar, verificar y extraer BloodTab. Regístralo una vez en Codex desde la misma ventana.
 
 ```powershell
-$dir = "$env:LOCALAPPDATA\BloodTab\0.1.0"
+$dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
 & {
     $ErrorActionPreference = "Stop"
-    $zip = "$env:TEMP\BloodTab-0.1.0.zip"
-    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip" -OutFile $zip
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "42cf081a2c3fe1f99c1af1b76db1eab9f498a6cec972e3ad9ccca6aa2ba0a081") { throw "SHA-256 mismatch" }
+    $zip = "$env:TEMP\BloodTab-0.1.1.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
     codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 }
@@ -76,7 +76,7 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 <details>
 <summary>Descarga manual · Otros clientes MCP</summary>
 
-[Descargar para Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
+[Descargar para Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -101,6 +101,8 @@ codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chro
 | `take_snapshot` · `take_screenshot` | Lee texto e identificadores y captura la zona visible en WebP, JPEG o PNG. |
 | `click` · `fill` · `press_key` | Usa el UID más reciente para escribir o hacer clic. Envía teclas o atajos. |
 | `evaluate_script` | Ejecuta una función JavaScript sin argumentos y devuelve JSON. |
+
+`new_page` y `navigate_page` esperan `DOMContentLoaded` por defecto. Para esperar imágenes, usa `waitUntil: "load"`. El límite de espera es de 15 000 ms por defecto.
 
 ## Conexión
 

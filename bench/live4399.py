@@ -52,6 +52,7 @@ def visit(client, tab, game):
     url = f"https://www.4399.com/flash/{game}.htm"
     options = {"waitUntil": "load"} if client.app == "bt" else {"timeout": 15000}
     row = dict(app=client.app, game=game, ok=False)
+    split = None
     start = NOW()
     try:
         client.call("navigate_page", pageId=tab, type="url", url=url, **options)
@@ -59,7 +60,14 @@ def visit(client, tab, game):
         text = client.call("evaluate_script", pageId=tab, function=READ)
         end = NOW()
     except Exception as exc:
-        row.update(ms=round((NOW()-start)*1000, 3), error=type(exc).__name__)
+        row.update(ms=round((NOW()-start)*1000, 3), error=type(exc).__name__,
+                   stage="navigate_page" if split is None else "evaluate_script")
+        # 仅记录可公开的超时类别，避免写入网页内容或本机路径。
+        for reason in ("Navigation timeout waiting for load", "Navigation timeout waiting for document commit",
+                       "Navigation timeout", "TimeoutError", "net::ERR_TIMED_OUT"):
+            if reason in str(exc):
+                row["reason"] = reason
+                break
         return row
     row.update(ms=round((end-start)*1000, 3), nav_ms=round((split-start)*1000, 3),
                read_ms=round((end-split)*1000, 3))
