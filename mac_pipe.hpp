@@ -73,7 +73,7 @@ static void daemonMain(){
     struct stat info{};
     if(lstat(endpoint.sun_path,&info)==0 && S_ISSOCK(info.st_mode) && info.st_uid==geteuid())
         unlink(endpoint.sun_path);
-    if(bind(listener,(sockaddr*)&endpoint,sizeof endpoint)<0 || listen(listener,64)<0) _exit(1);
+    if(::bind(listener,(sockaddr*)&endpoint,sizeof endpoint)<0 || listen(listener,64)<0) _exit(1);
     auto last=Clock::now();
     for(;;){
         pollfd event{listener,POLLIN,0};
