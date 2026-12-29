@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Order queue</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #152338; background: #f7f9fc; font: 22px 'Segoe UI', sans-serif }
+  main { padding: 22px 30px }
+  header, form, li { display: flex; align-items: center; gap: 14px }
+  header { justify-content: space-between }
+  h1 { margin: 0; font-size: 31px; letter-spacing: -.7px }
+  output { font-size: 26px; font-weight: 700; color: #126844 }
+  progress { appearance: none; display: block; width: 100%; height: 9px; margin: 15px 0 20px }
+  progress::-webkit-progress-bar { background: #dce3ea; border-radius: 10px }
+  progress::-webkit-progress-value { background: #129364; border-radius: 10px }
+  input, button { font: inherit; padding: 8px 18px; height: 52px; border-radius: 9px }
+  input { flex: 1; border: 1px solid #a2afc4; font-family: Consolas, monospace }
+  button { background: #1b3f79; color: white; border: 0; font-weight: 600; width: 184px }
+  input:focus { outline: 2px solid #426ab0 }
+  ol { padding: 0; margin: 20px 0 0; border: 1px solid #d6deeb; border-radius: 12px; overflow: hidden }
+  li { height: 49px; background: white; padding: 0 20px; border-bottom: 1px solid #e5ebf2 }
+  li:last-child { border: 0 }
+  li b { font: 600 22px Consolas, monospace; width: 145px }
+  li span { margin-left: auto; color: #58667e; font-weight: 500 }
+  .saved { background: #e1f6ec }
+  .saved span { color: #076842; font-weight: 700 }
+</style>
+<main>
+  <header><h1>Order queue</h1><output>0 / 10 saved</output></header>
+  <progress max="10" value="0"></progress>
+  <form>
+    <input aria-label="Order ID" placeholder="Enter order ID" autocomplete="off">
+    <button>Save</button>
+  </form>
+  <ol></ol>
+</main>
+<script>
+  const list = document.querySelector('ol')
+  const input = document.querySelector('input')
+  const products = ['Desk lamp', 'Notebook', 'Headphones', 'Coffee mug', 'Keyboard',
+                    'Backpack', 'Phone stand', 'USB cable', 'Mouse pad', 'Pen set']
+  for (const [i, product] of products.entries()) {
+    const row = document.createElement('li')
+    row.id = 'BT-' + (101 + i)
+    row.innerHTML = '<b>' + row.id + '</b>' + product + '<span>Pending</span>'
+    list.append(row)
+  }
+
+  // 只更新实际提交的订单，每个订单最多计数一次。
+  function saveOrder(event) {
+    event.preventDefault()
+    const row = document.getElementById(input.value)
+    if (!row || row.parentNode !== list || row.classList.contains('saved')) return
+    row.classList.add('saved')
+    row.querySelector('span').textContent = '✓ Saved'
+    const count = list.querySelectorAll('.saved').length
+    document.querySelector('progress').value = count
+    document.querySelector('output').textContent = count + ' / 10 saved'
+  }
+
+  document.querySelector('form').addEventListener('submit', saveOrder)
+</script>
+</html>

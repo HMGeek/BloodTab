@@ -11,6 +11,29 @@ Windows x64 需要 Blood 0.0.25、VS 2022 C++ Build Tools 和 Windows SDK。复�
 
 Chrome 安装在非默认目录时，先将环境变量 `CHROME` 设为程序的完整路径。复测会更新 [results](../results)。
 
+## 订单实录
+
+[视频](../docs/orders.zh-CN.mp4?raw=1)按原速播放第 1 轮。双方各核对了 50 笔订单，全部正确。每处理 10 笔，BloodTab 平均**节省 7.15 秒（89.9%）**。
+
+| 轮次 | Chrome DevTools MCP 1.15.0（秒） | BloodTab 0.1.1（秒） |
+|---|---:|---:|
+| 1 | 7.396 | 0.517 |
+| 2 | 7.397 | 0.776 |
+| 3 | 7.783 | 1.062 |
+| 4 | 7.557 | 0.786 |
+| 5 | 9.620 | 0.879 |
+| **平均** | **7.951** | **0.804** |
+
+两个独立的无头 Chrome 159 实例加载同一份[本地订单页](orders.html)，就绪后同时开始计时。每笔订单都要读取页面、填单号、点保存、读回订单状态和累计数量。每边调用 40 次 MCP，收到第 10 笔的核对结果时停表。计时包含录屏开销，不含浏览器启动、页面加载和 AI 推理。
+
+[录制脚本](record.py)采集 Chrome 画面，[合成脚本](render.py)按原始时间戳回放，计时器取自 [MCP 实测记录](../results/recordings.json)。完成上方环境配置后，安装 FFmpeg，将最后一行的 `orders-XXXXXXXXXX` 换成录制脚本输出的目录名。
+
+```powershell
+$py = '.\build\venv\Scripts\python.exe'
+& $py -X utf8 bench\record.py
+& $py -X utf8 bench\render.py .playwright-mcp\orders-XXXXXXXXXX --zh
+```
+
 ## 首页数据怎么算
 
 表单实测 30 轮，双方全部成功。每轮都等页面完整加载，BloodTab 30 轮耗时均更短。

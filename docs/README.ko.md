@@ -3,13 +3,15 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어**<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-**여러 AI 에이전트가 Chrome 연결 하나를 공유하고 각자 자신의 탭을 제어합니다.**
+**평소 쓰는 Chrome 그대로, 작은 도구 하나로 AI의 브라우저 작업을 더 빠르게.**
 
-Blood와 C++로 만든 Windows용 Chrome MCP 서버입니다. 실행 파일은 568.5 KiB이며 Node.js가 필요 없습니다.
+BloodTab은 [Blood](https://blood.so/)와 C++로 만든 568.5 KiB 크기의 Windows용 MCP 서버입니다. 연결을 허용하면 여러 AI가 기존 로그인 상태를 공유하며 각자의 백그라운드 탭에서 작업합니다. Node.js는 필요 없습니다.
 
-![BloodTab · Google 공식 Chrome DevTools MCP와 비교](bloodtab.webp)
+![화면 비교 영상 · Chrome DevTools MCP vs BloodTab](orders.webp)
 
-[소리가 있는 영상 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+주문 10건을 저장하는 데 각 도구가 MCP를 40회 호출했습니다. 영상은 첫 번째 실행을 원래 속도로 보여 줍니다. 5회 평균 소요 시간은 **7.95초에서 0.80초로** 89.9% 줄었습니다.
+
+[화면 비교 영상 · 0:12](orders.mp4?raw=1) · [5회 측정 결과](../bench/README.md#order-recording) · [소리가 있는 영상 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
 
 ## Google 공식 Chrome DevTools MCP와 비교
 
@@ -41,7 +43,7 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [측정 방법](..
 
 ## 시작하기 · Windows x64
 
-PowerShell에서 다음 명령으로 다운로드, 검증, 압축 해제를 진행하세요. 같은 창에서 Codex에 한 번만 등록하면 됩니다.
+PowerShell에서 BloodTab을 다운로드하고 검증한 뒤 압축을 풉니다. 같은 창에서 아래 연결 방법 중 하나를 선택하세요.
 
 ```powershell
 $dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
@@ -51,32 +53,34 @@ $dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
     Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
     if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
-    codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 }
 ```
+
+### 실행 중인 Chrome 연결
+
+Chrome에서 `chrome://inspect/#remote-debugging`을 열고 원격 디버깅을 켜세요. 필요하면 사용자 데이터 경로를 바꾸고 연결 시 Chrome의 요청을 승인하세요.
+
+```powershell
+codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort" -- "$dir\bloodtab.exe" mcp
+```
+
+<details>
+<summary>별도의 Chrome 프로필 사용</summary>
 
 전용 Chrome을 시작할 때 실행하세요. 필요한 경우 경로를 변경하세요.
 
 ```powershell
+codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 "--user-data-dir=$env:LOCALAPPDATA\BloodTab-Chrome"
 ```
+
+</details>
 
 Codex를 다시 시작하세요. 쿠키와 로그인 상태를 공유하므로 신뢰하는 에이전트만 연결하세요.
 
 **사용 예시**
 
 > 백그라운드에서 example.com을 열고 제목을 읽은 뒤 WebP 스크린샷을 찍고 방금 연 탭만 닫아 줘.
-
-<details>
-<summary>실행 중인 Chrome 연결</summary>
-
-`chrome://inspect/#remote-debugging`에서 원격 디버깅을 켜세요. 기본 등록 명령 대신 실제 DevToolsActivePort 경로를 지정한 아래 명령을 실행하고 Chrome에서 승인하세요.
-
-```powershell
-codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort" -- "$dir\bloodtab.exe" mcp
-```
-
-</details>
 
 <details>
 <summary>직접 다운로드 · 다른 MCP 클라이언트 설정</summary>

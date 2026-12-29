@@ -3,13 +3,15 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · **Deutsch** · [Русский](README.ru.md)
 
-**Mehrere KI-Agenten teilen sich eine Verbindung zu Chrome. Jeder Agent steuert seine eigenen Tabs.**
+**Dein Chrome bleibt. Ein kleines Tool beschleunigt die Browserarbeit deiner KI.**
 
-MCP-Server für Chrome unter Windows. Eine 568,5 KiB große Datei, geschrieben in Blood und C++. Kein Node.js erforderlich.
+BloodTab ist ein 568,5 KiB großer MCP-Server für Windows, geschrieben in [Blood](https://blood.so/) und C++. Nach deiner Freigabe nutzen mehrere Agenten deine bestehenden Anmeldungen in eigenen Hintergrundtabs. Node.js ist nicht nötig.
 
-![BloodTab · Vergleich mit Chrome DevTools MCP von Google](bloodtab.webp)
+![Direktvergleich · Chrome DevTools MCP vs BloodTab](orders.webp)
 
-[Video mit Ton · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+10 Bestellungen, je 40 MCP-Aufrufe. Das Video zeigt den ersten Lauf in Echtzeit. Im Mittel über fünf Läufe sank die Dauer von **7,95 s auf 0,80 s** (89,9 % weniger).
+
+[Direktvergleich · 0:12](orders.mp4?raw=1) · [Alle 5 Läufe](../bench/README.md#order-recording) · [Video mit Ton · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
 
 ## Vergleich mit Chrome DevTools MCP von Google
 
@@ -41,7 +43,7 @@ Im Test fragte Chrome bei BloodTab einmal und bei Google fünfmal nach. Die Reak
 
 ## Schnellstart · Windows x64
 
-BloodTab in PowerShell herunterladen, prüfen und entpacken. Danach im selben Fenster einmalig bei Codex registrieren.
+Lade BloodTab in PowerShell herunter, prüfe und entpacke es. Wähle im selben Fenster eine der beiden Verbindungsarten.
 
 ```powershell
 $dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
@@ -51,32 +53,34 @@ $dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
     Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
     if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
-    codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 }
 ```
+
+### Laufendes Chrome verwenden
+
+Aktiviere Remote-Debugging unter `chrome://inspect/#remote-debugging`. Passe bei Bedarf den Pfad an und bestätige die Verbindungsanfrage in Chrome.
+
+```powershell
+codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort" -- "$dir\bloodtab.exe" mcp
+```
+
+<details>
+<summary>Separates Chrome-Profil verwenden</summary>
 
 Chrome mit eigenem Profil starten. Bei Bedarf den Pfad anpassen.
 
 ```powershell
+codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 "--user-data-dir=$env:LOCALAPPDATA\BloodTab-Chrome"
 ```
+
+</details>
 
 Starte Codex neu. Alle Clients teilen sich Cookies und Anmeldungen. Verbinde nur vertrauenswürdige Agenten.
 
 **Ausprobieren**
 
 > Öffne example.com im Hintergrund, lies die Überschrift, erstelle einen WebP-Screenshot und schließe nur diesen Tab.
-
-<details>
-<summary>Laufendes Chrome verwenden</summary>
-
-Remote-Debugging unter `chrome://inspect/#remote-debugging` aktivieren. Zur Registrierung stattdessen diesen Befehl verwenden, den Pfad zu DevToolsActivePort anpassen und die Anfrage in Chrome bestätigen.
-
-```powershell
-codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort" -- "$dir\bloodtab.exe" mcp
-```
-
-</details>
 
 <details>
 <summary>Manueller Download · Weitere MCP-Clients</summary>

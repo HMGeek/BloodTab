@@ -11,6 +11,29 @@ Use Windows x64, Blood 0.0.25, VS 2022 C++ Build Tools and the Windows SDK. The 
 
 Set `CHROME` to the full executable path if Chrome is installed elsewhere. Running the benchmark updates [results](../results/).
 
+## Order recording
+
+The [video](../docs/orders.mp4?raw=1) shows run 1 at normal speed. Both tools verified all 50 orders. BloodTab took **7.15 seconds less per batch of 10** on average (89.9%).
+
+| Run | Chrome DevTools MCP 1.15.0 (s) | BloodTab 0.1.1 (s) |
+|---|---:|---:|
+| 1 | 7.396 | 0.517 |
+| 2 | 7.397 | 0.776 |
+| 3 | 7.783 | 1.062 |
+| 4 | 7.557 | 0.786 |
+| 5 | 9.620 | 0.879 |
+| **Mean** | **7.951** | **0.804** |
+
+Two fresh headless Chrome 159 instances loaded the same [local order form](orders.html). Both timers started together after loading. For each order, the script read the page, filled in the ID, clicked Save and read back the row and count. Each timer stopped on the tenth readback. The 40 calls per side include recording overhead and exclude startup, page loads and model inference.
+
+[Chrome frames](record.py) are [played back](render.py) using their capture timestamps. The timers use [recorded MCP response times](../results/recordings.json). To reproduce after setup, install FFmpeg and replace `orders-XXXXXXXXXX` with the folder printed by the recorder.
+
+```powershell
+$py = '.\build\venv\Scripts\python.exe'
+& $py -X utf8 bench\record.py
+& $py -X utf8 bench\render.py .playwright-mcp\orders-XXXXXXXXXX
+```
+
 ## Reading the numbers
 
 Both tools waited for full page load and completed all 30 form tasks. BloodTab was faster in every pair.

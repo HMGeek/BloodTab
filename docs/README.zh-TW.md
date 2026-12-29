@@ -3,13 +3,15 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-**多個 AI 共用一條 Chrome 連線，各自操作自己的分頁。**
+**不用換瀏覽器。一個小工具，就能讓 AI 更快地操作你每天用的 Chrome。**
 
-讓 AI 操作 Chrome 的 Windows MCP 伺服器。以 Blood 和 C++ 編寫，執行檔僅 568.5 KiB，無需 Node.js。
+BloodTab 是以 [Blood](https://blood.so/) 和 C++ 開發的 Windows MCP 伺服器，只有 568.5 KiB，不需要 Node.js。授權後，多個 AI 可以沿用你的登入狀態，各自在背景分頁中工作。
 
-![BloodTab · 與 Google 官方 Chrome DevTools MCP 比較](bloodtab.webp)
+![並排錄影 · Chrome DevTools MCP vs BloodTab](orders.webp)
 
-[有聲影片 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+儲存 10 筆訂單，雙方各呼叫 MCP 40 次。影片為首輪原速錄影。5 輪平均耗時從 **7.95 秒降至 0.80 秒**，減少 **89.9%**。
+
+[並排錄影 · 0:12](orders.mp4?raw=1) · [查看 5 輪結果](../bench/README.md#order-recording) · [有聲影片 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
 
 ## 與 Google 官方 Chrome DevTools MCP 比較
 
@@ -41,7 +43,7 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [測試方法](../
 
 ## 快速開始 · Windows x64
 
-在 PowerShell 執行下列命令，自動下載、驗證並解壓縮 BloodTab。接著在同一個視窗將它加入 Codex，只需一次。
+在 PowerShell 下載、驗證並解壓縮 BloodTab。接著在同一個視窗中選擇以下一種連線方式。
 
 ```powershell
 $dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
@@ -51,32 +53,34 @@ $dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
     Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
     if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
-    codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 }
 ```
+
+### 連線至已開啟的 Chrome
+
+開啟 Chrome 的 `chrome://inspect/#remote-debugging` 並啟用遠端偵錯。若使用自訂使用者資料夾，請調整路徑。連線時依 Chrome 提示授權。
+
+```powershell
+codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort" -- "$dir\bloodtab.exe" mcp
+```
+
+<details>
+<summary>使用獨立的 Chrome 設定檔</summary>
 
 需要啟動專用 Chrome 時執行此命令，請依安裝位置調整路徑。
 
 ```powershell
+codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 "--user-data-dir=$env:LOCALAPPDATA\BloodTab-Chrome"
 ```
+
+</details>
 
 重新啟動 Codex。各用戶端共用 Cookie 和登入狀態，請只連接受信任的 AI。
 
 **試試這句話**
 
 > 在背景開啟 example.com，讀出標題，擷取 WebP 畫面，最後只關閉剛開啟的分頁。
-
-<details>
-<summary>連線至已開啟的 Chrome</summary>
-
-在 `chrome://inspect/#remote-debugging` 開啟遠端偵錯。將路徑改為實際的 DevToolsActivePort 檔案，改用下方命令註冊，首次連線時在 Chrome 中確認授權。
-
-```powershell
-codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort" -- "$dir\bloodtab.exe" mcp
-```
-
-</details>
 
 <details>
 <summary>手動下載 · 其他 MCP 用戶端設定</summary>
