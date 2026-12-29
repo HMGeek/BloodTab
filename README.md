@@ -1,32 +1,35 @@
 # BloodTab
 
-让多个 AI 共用一条 Chrome 连接，各自操作自己的标签页。Windows 单文件，567 KiB。
+**English** · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)<br>
+[Español](docs/README.es.md) · [Português](docs/README.pt-BR.md) · [Français](docs/README.fr.md) · [Deutsch](docs/README.de.md) · [Русский](docs/README.ru.md)
 
-[下载 Windows x64 版（ZIP）](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) · [测试方法](bench/README.md) · [原始数据](results)
+Share one Chrome connection across AI agents. Each agent controls its own tabs.
 
-## 比 Google 官方 Chrome DevTools MCP 省多少？
+**[Download for Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip)** · 567 KiB EXE · [Benchmarks](bench/README.md) · [Raw data](results/)
 
-| 测试项目 | Google 官方 | BloodTab | 节省 |
+## BloodTab vs. Google Chrome DevTools MCP
+
+| Task | Google | BloodTab | Saved |
 |---|---:|---:|---:|
-| 填表并确认结果，10 步 | 1.80 秒 | 0.26 秒 | **1.54 秒（85.5%）** |
-| 读取订单页快照 | 11,024 Token | 5,834 Token | **5,190 Token（47.1%）** |
-| 10 个 AI 同时连接时的峰值内存 | 1,397.3 MB | 34.5 MB | **1,362.8 MB（97.5%）** |
+| Fill and confirm a form in 10 steps | 1.80 s | 0.26 s | **1.54 s (85.5%)** |
+| Order page snapshot (tokens) | 11,024 | 5,834 | **5,190 (47.1%)** |
+| Peak memory, 10 clients | 1,397.3 MB | 34.5 MB | **1,362.8 MB (97.5%)** |
 
-同一台电脑、同一张 250 行订单表，双方各跑 30 次，全部成功。耗时取平均值，内存不含 Chrome。
+Both tools completed all 30 runs on the same 250-row test page. Times are averages. Memory excludes Chrome.
 
-## 快速开始
+## Quick start
 
-解压后，在 PowerShell 中启动独立的 Chrome，再按实际路径注册到 Codex。
+Unzip the download to `C:\Tools\BloodTab`. In PowerShell, launch Chrome with a separate profile and register BloodTab with Codex. Adjust the paths if needed.
 
 ```powershell
 & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 "--user-data-dir=$env:LOCALAPPDATA\BloodTab-Chrome"
 codex mcp add bloodtab -- C:\Tools\BloodTab\bloodtab.exe mcp
 ```
 
-重启 Codex 即可使用。各客户端共享登录状态，请只连接受信任的 AI。
+Restart Codex. All clients share cookies and sign-ins. Connect only agents you trust.
 
 <details>
-<summary>其他 MCP 客户端配置</summary>
+<summary>Other MCP clients</summary>
 
 ```json
 {
@@ -42,4 +45,4 @@ codex mcp add bloodtab -- C:\Tools\BloodTab\bloodtab.exe mcp
 
 </details>
 
-[MIT](LICENSE) · [第三方许可](THIRD_PARTY.md)
+[MIT](LICENSE) · [Third-party licenses](THIRD_PARTY.md)
