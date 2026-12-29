@@ -7,13 +7,27 @@
 
 BloodTab is a 568.5 KiB Windows MCP server built with [Blood](https://blood.so/) and C++. Once you approve the connection, agents can use your existing sign-ins and work in their own background tabs. No Node.js required.
 
-[![BloodTab vs. Google Chrome DevTools MCP](docs/bloodtab.webp)](docs/bloodtab.mp4?raw=1)
+[![BloodTab · Watch 5 tasks](docs/agents.webp)](docs/agents.mp4?raw=1)
 
-[Watch the full demo · 1080p · 0:36](docs/bloodtab.mp4?raw=1) · [10 orders side by side · 0:18](docs/sprint.mp4?raw=1) · [All 5 runs](bench/README.md#order-recording)
-
-10 orders, 40 MCP calls per tool. The short clip shows the first run at normal speed. Across five runs, the average fell from **7.95 s to 0.80 s** (89.9% less time).
+[Watch 5 tasks · 0:28](docs/agents.mp4?raw=1) · [All 8 benchmarks](bench/README.md#browser-tasks) · [Watch the full demo · 1080p · 0:36](docs/bloodtab.mp4?raw=1)
 
 ## BloodTab vs. Google Chrome DevTools MCP
+
+Each tool completed all 80 tasks correctly. Times are averages of 10 runs per task on local pages, after initial load. Model inference is excluded.
+
+| Task | Chrome DevTools MCP | BloodTab | Saved |
+|---|---:|---:|---:|
+| Search docs and open a guide | 832.9 ms | 81.8 ms | **751.0 ms (90.2%)** |
+| Filter and rank issues | 561.8 ms | 18.1 ms | **543.7 ms (96.8%)** |
+| Total 12 receipts across 3 pages | 577.7 ms | 22.2 ms | **555.6 ms (96.2%)** |
+| Compare fares in 3 tabs | 34.4 ms | 23.9 ms | **10.6 ms (30.7%)** |
+| Wait for a report (600 ms delay) | 679.0 ms | 629.0 ms | **50.0 ms (7.4%)** |
+| Add items and check shipping | 1202.9 ms | 20.9 ms | **1182.0 ms (98.3%)** |
+| Extract 9 links from 60 entries | 221.9 ms | 1.6 ms | **220.3 ms (99.3%)** |
+| Switch to dark mode and save a PNG | 571.7 ms | 97.4 ms | **474.3 ms (83.0%)** |
+
+<details>
+<summary>More tests · forms, tokens, memory, concurrency and TodoMVC</summary>
 
 | Task | Chrome DevTools MCP | BloodTab | Saved |
 |---|---:|---:|---:|
@@ -34,6 +48,8 @@ Each tool ran 12 rounds on 1,000 orders. The four calls took a snapshot, capture
 | Load + 12 calls | 2.65 s | 0.56 s | **2.09 s (78.9%)** |
 
 On the Playwright demo, each tool added three tasks, marked the third as done and cleared it. Both returned the correct two tasks in all 10 runs. Times are averages.
+
+</details>
 
 Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [Benchmarks](bench/README.md) · [Raw data](results/)
 

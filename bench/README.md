@@ -11,9 +11,36 @@ Use Windows x64, Blood 0.0.25, VS 2022 C++ Build Tools and the Windows SDK. The 
 
 Set `CHROME` to the full executable path if Chrome is installed elsewhere. Running the benchmark updates [results](../results/).
 
+## Browser tasks
+
+[Mean times](../README.md#bloodtab-vs-google-chrome-devtools-mcp) · [All 160 runs and per-call timings](../results/workflows.json) · [Local pages](workflows.html) · [Runner](workflows.py)
+
+Each tool returned 80 correct results with no retries. BloodTab finished first in 79 of 80 pairs. In round 3, comparing fares took Google 25.6 ms and BloodTab 64.0 ms. The cart mean includes Google's 2.76 s run in round 8.
+
+| Task | Calls | Verified result | Faster rounds, Google / BloodTab |
+|---|---:|---|---:|
+| Search docs, press Enter, follow a link | 7 | Export shortcut Ctrl + Shift + E | 0 / 10 |
+| Filter and rank open issues | 5 | #211, #209, #212, #207 in order | 0 / 10 |
+| Read three expense pages | 7 | All 12 amounts, total $640 | 0 / 10 |
+| Switch among three open tabs | 7 | Three fares with fees, Coast cheapest at $129 | 1 / 9 |
+| Start a report and wait for the result | 4 | 1,284 visits after a 600 ms page delay | 0 / 10 |
+| Add a bag and two mugs | 7 | Correct quantities, free shipping, $54 total | 0 / 10 |
+| Extract stable releases | 1 | All 9 titles and paths out of 60 entries | 0 / 10 |
+| Switch to dark mode and capture a PNG | 4 | Dark mode active, identical decoded RGB pixels | 0 / 10 |
+
+**Method**
+
+Run `.\benchmark.cmd --workflows` from the repository root. Each tool gets a fresh headless Chrome 159 profile per round. The tools run one at a time, alternating which starts first. Task order rotates each round. Initial tabs load locally and settle for 500 ms before timing. The timer runs from the first MCP call through the last response, including any navigation and waits within the task. PNG decoding, initial setup, public network latency and model inference are excluded.
+
+Both tools use the same call sequence per task. The first five tasks use page snapshots. The other three use the same read-only JavaScript for each tool. Link extraction measures a single script call. The table reports means over pairs where both results were correct. Savings use unrounded times.
+
+[Video](../docs/agents.mp4?raw=1) · [Recording data](../results/workflow-clips.json) · [Recorder](film_workflows.py)
+
+The video shows five separate demonstrations aligned at the first command and played at normal speed. Their timers include capture overhead. The two closing tables use the ten unrecorded rounds. To capture another demo after setup, run `.\build\venv\Scripts\python.exe -X utf8 bench\film_workflows.py`.
+
 ## Order recording
 
-The [video](../docs/orders.mp4?raw=1) shows run 1 at normal speed. Both tools verified all 50 orders. BloodTab took **7.15 seconds less per batch of 10** on average (89.9%).
+The [raw comparison](../docs/orders.mp4?raw=1) and [18-second cut](../docs/sprint.mp4?raw=1) show run 1 at normal speed. Both tools verified all 50 orders. BloodTab took **7.15 seconds less per batch of 10** on average (89.9%).
 
 | Run | Chrome DevTools MCP 1.15.0 (s) | BloodTab 0.1.1 (s) |
 |---|---:|---:|

@@ -1,0 +1,115 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<title>Workflows</title>
+<style>
+  * { box-sizing:border-box }
+  body { margin:0; background:#faf8f4; color:#211722; font:22px 'Segoe UI',sans-serif }
+  main { max-width:930px; margin:auto; padding:36px }
+  h1 { margin:18px 0 25px; font-size:42px; line-height:1.1 }
+  h2 { font-size:28px }
+  small { font:bold 18px Consolas; letter-spacing:.07em; color:#b32b46 }
+  input,button { font:600 21px 'Segoe UI'; padding:12px 19px; border:1px solid #b7adab; border-radius:8px }
+  input { width:100%; margin:0 0 18px }
+  button { background:#291c26; color:white; margin:0 6px 8px 0; cursor:pointer }
+  button[aria-pressed=true],button:hover { background:#be123b }
+  button:disabled { opacity:.5 }
+  section,article { padding:17px 0; margin:10px 0; border-top:1px solid #cfc6bf }
+  article { display:flex; justify-content:space-between; align-items:center }
+  strong,output { display:block; font-size:34px; margin-top:22px; color:#ad1835; font-weight:700 }
+  a { color:#962e45 }
+  .night { background:#16111d; color:#fff5e5 }
+  .night strong,.night small { color:#ff9baf }
+  progress { display:block; width:100%; height:30px; accent-color:#be123b }
+</style>
+<main><small id="brand"></small><h1></h1><div id="app"></div></main>
+<script>
+  const route = location.pathname.slice(1)
+  const app = document.querySelector('#app')
+  // 为各项任务提供固定且互不共享状态的起点。
+  function show(brand, title, content) {
+    document.title = title
+    document.querySelector('#brand').textContent = brand
+    document.querySelector('h1').textContent = title
+    app.innerHTML = content
+  }
+
+  if (route === 'docs') {
+    const docs = ['Getting started', 'Profile settings', 'Export a workspace', 'Import a workspace', 'Keyboard shortcuts']
+    show('HELP CENTER', 'Search the docs', '<form><input aria-label="Search docs" placeholder="Find a guide"></form><section></section>')
+    // 仅在按回车提交之后显示与检索词匹配的文章。
+    app.querySelector('form').onsubmit = event => {
+      event.preventDefault()
+      const query = app.querySelector('input').value.toLowerCase()
+      app.querySelector('section').innerHTML = docs.filter(x => x.toLowerCase().includes(query))
+        .map(x => '<article><a href="/guide?title=' + encodeURIComponent(x) + '">' + x + '</a></article>').join('')
+    }
+  } else if (route === 'guide') {
+    const title = new URLSearchParams(location.search).get('title')
+    show('HELP CENTER   /   GUIDE', title, title === 'Export a workspace'
+      ? '<section>Choose Settings, then Export.</section><strong>Ctrl + Shift + E</strong>' : '<section>Overview</section>')
+  } else if (route === 'issues') {
+    const items = [[207,'Open',4,'Keyboard focus'],[208,'Closed',13,'Broken link'],[209,'Open',8,'Offline sync'],
+      [210,'Closed',2,'Menu labels'],[211,'Open',11,'Export timeout'],[212,'Open',6,'Text clipping']]
+    show('ISSUE TRACKER', 'Team inbox', '<button>Open only</button><button>Most votes</button><div></div>')
+    const [filter, sort] = app.querySelectorAll('button')
+    // 按状态和投票数更新可见列表。
+    function refresh() {
+      const rows = items.filter(x => !filter.ariaPressed || x[1] === 'Open')
+      if (sort.ariaPressed) rows.sort((a,b) => b[2] - a[2])
+      app.querySelector('div').innerHTML = rows.map(([id,state,n,title]) =>
+        '<article><b>#' + id + ' ' + title + '</b><span>' + state + ' · ' + n + ' votes</span></article>').join('')
+    }
+    // 两个按钮独立设置过滤与排序。
+    for (const button of [filter,sort]) button.onclick = () => { button.ariaPressed = 'true'; refresh() }
+    refresh()
+  } else if (route === 'pages') {
+    const amounts = [62,25,90,81,39,17,46,84,21,79,31,65]
+    show('FINANCE', 'Travel expenses', '<small></small><div></div><button>Next page</button>')
+    let current = 0
+    // 每页只把四笔真实可见的记录放入文档。
+    function page() {
+      app.querySelector('small').textContent = 'Page ' + (current + 1) + ' of 3'
+      app.querySelector('div').innerHTML = amounts.slice(current*4,current*4+4).map((n,i) =>
+        '<article><b>Receipt ' + (101+current*4+i) + '</b><span>$' + n + '</span></article>').join('')
+      app.querySelector('button').disabled = current === 2
+    }
+    // 翻到下一页。
+    app.querySelector('button').onclick = () => { current++; page() }
+    page()
+  } else if (route === 'fare') {
+    const offers = [['North',119,16],['Coast',129,0],['West',112,29]]
+    const [name,price,fee] = offers[Number(location.search.slice(1))]
+    show('RAIL   /   SAME ROUTE', name, '<article>Fare <b>$' + price + '</b></article><article>Booking fee <b>$' + fee + '</b></article>')
+  } else if (route === 'report') {
+    show('ANALYTICS', 'Weekly report', '<button>Run report</button><section>Ready to run</section>')
+    // 固定等待期间显示处理中，完成后再插入报表结果。
+    app.querySelector('button').onclick = event => {
+      event.target.disabled = true
+      const status = app.querySelector('section')
+      status.innerHTML = '<progress></progress><p>Generating report…</p>'
+      setTimeout(() => { status.innerHTML = '<h2>Report complete</h2><strong>1,284 visits</strong>' },600)
+    }
+  } else if (route === 'cart') {
+    show('SUPPLY SHOP', 'Travel kit', '<article>Canvas bag · $24<button>Add bag</button></article><article>Travel mug · $15<button>Add mug</button></article><section></section><output>$0</output>')
+    const quantities = [0,0]
+    // 按商品单价、数量和免邮门槛重新计算购物车。
+    app.querySelectorAll('button').forEach((button,i) => {
+      button.onclick = () => {
+        quantities[i]++
+        const subtotal = quantities[0]*24 + quantities[1]*15
+        const fee = subtotal >= 50 ? 0 : 5
+        app.querySelector('section').textContent = quantities[0] + ' bag · ' + quantities[1] + ' mugs · Shipping $' + fee
+        app.querySelector('output').textContent = '$' + (subtotal+fee)
+      }
+    })
+  } else if (route === 'extract') {
+    show('LIBRARY', 'Release notes', Array.from({length:60},(_,i) =>
+      '<article><a href="/release/' + (i+1) + '">Release ' + (i+1) + '</a><span>' + (i%7 === 0 ? 'Stable' : 'Beta') + '</span></article>').join(''))
+  } else if (route === 'theme') {
+    show('DASHBOARD', 'Workspace overview', '<button>Dark mode</button><article>Open projects <b>24</b></article><article>Active members <b>12</b></article><strong>84% complete</strong><progress value="84" max="100"></progress>')
+    // 切换主题后截取相同的首屏。
+    app.querySelector('button').onclick = () => { document.body.className = 'night' }
+  }
+</script>
+</html>

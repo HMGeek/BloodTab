@@ -7,13 +7,27 @@
 
 BloodTab es un servidor MCP para Windows de 568,5 KiB escrito en [Blood](https://blood.so/) y C++. Una vez que autorizas la conexión, los agentes pueden usar tus sesiones abiertas en sus propias pestañas en segundo plano. No requiere Node.js.
 
-[![BloodTab · Comparación con Chrome DevTools MCP de Google](bloodtab.webp)](bloodtab.mp4?raw=1)
+[![BloodTab · 5 tareas en vídeo](agents.webp)](agents.mp4?raw=1)
 
-[Vídeo con sonido · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1) · [Comparación con 10 pedidos · 0:18](sprint.mp4?raw=1) · [Las 5 pruebas](../bench/README.md#order-recording)
-
-10 pedidos y 40 llamadas MCP por herramienta. El vídeo de 18 segundos muestra la primera prueba en tiempo real. El tiempo medio de cinco pruebas bajó de **7,95 s a 0,80 s** (un 89,9 % menos).
+[5 tareas en vídeo · 0:28](agents.mp4?raw=1) · [8 pruebas en detalle](../bench/README.md#browser-tasks) · [Vídeo con sonido · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
 
 ## Comparación con Chrome DevTools MCP de Google
+
+Cada herramienta completó correctamente las 80 tareas. Media de 10 ejecuciones por tarea tras la carga inicial de páginas locales, sin inferencia del modelo.
+
+| Tarea | Chrome DevTools MCP | BloodTab | Ahorro |
+|---|---:|---:|---:|
+| Buscar un atajo en la documentación | 832,9 ms | 81,8 ms | **751,0 ms (90,2%)** |
+| Filtrar y ordenar incidencias por votos | 561,8 ms | 18,1 ms | **543,7 ms (96,8%)** |
+| Sumar 12 gastos en 3 páginas | 577,7 ms | 22,2 ms | **555,6 ms (96,2%)** |
+| Comparar tarifas con comisión en 3 pestañas | 34,4 ms | 23,9 ms | **10,6 ms (30,7%)** |
+| Esperar un informe (600 ms de demora) | 679,0 ms | 629,0 ms | **50,0 ms (7,4%)** |
+| Añadir productos y comprobar el envío | 1202,9 ms | 20,9 ms | **1182,0 ms (98,3%)** |
+| Extraer 9 enlaces de 60 entradas | 221,9 ms | 1,6 ms | **220,3 ms (99,3%)** |
+| Activar el modo oscuro y guardar una captura PNG | 571,7 ms | 97,4 ms | **474,3 ms (83,0%)** |
+
+<details>
+<summary>Más pruebas · formularios, tokens, memoria, concurrencia y TodoMVC</summary>
 
 | Tarea | Chrome DevTools MCP | BloodTab | Ahorro |
 |---|---:|---:|---:|
@@ -34,6 +48,8 @@ En cada una de las 12 pruebas se leyó la página, se capturó un PNG, se pulsó
 | Carga + 12 llamadas | 2,65 s | 0,56 s | **2,09 s (78,9%)** |
 
 En la demo de Playwright, cada herramienta añadió tres tareas, completó la tercera y la eliminó. Ambas leyeron correctamente las dos restantes en las 10 rondas. Se muestran los tiempos medios.
+
+</details>
 
 Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [Metodología](../bench/README.md) · [Datos originales](../results/)
 

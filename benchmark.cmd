@@ -6,6 +6,10 @@ if not exist build\bloodtab.exe exit /b 1
 call npm install --prefix build/baseline --ignore-scripts --no-audit --no-fund chrome-devtools-mcp@1.15.0 || exit /b 1
 python -m venv build\venv || exit /b 1
 build\venv\Scripts\python -m pip install -r bench\requirements.txt || exit /b 1
+if /i "%~1"=="--workflows" (
+    build\venv\Scripts\python -X utf8 -u bench\workflows.py || exit /b 1
+    exit /b 0
+)
 if /i "%~1"=="--parallel" (
     build\venv\Scripts\python -X utf8 -u bench\parallel.py --live || exit /b 1
     exit /b 0

@@ -7,13 +7,27 @@
 
 BloodTab 是以 [Blood](https://blood.so/) 和 C++ 開發的 Windows MCP 伺服器，只有 568.5 KiB，不需要 Node.js。授權後，多個 AI 可以沿用你的登入狀態，各自在背景分頁中工作。
 
-[![BloodTab · 與 Google 官方 Chrome DevTools MCP 比較](bloodtab.webp)](bloodtab.mp4?raw=1)
+[![BloodTab · 5 項操作實錄](agents.webp)](agents.mp4?raw=1)
 
-[有聲影片 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1) · [10 筆訂單原速比較 · 18 秒](sprint.mp4?raw=1) · [查看 5 輪結果](../bench/README.md#order-recording)
-
-儲存 10 筆訂單，雙方各呼叫 MCP 40 次。18 秒短片為首輪原速錄影。5 輪平均耗時從 **7.95 秒降至 0.80 秒**，減少 **89.9%**。
+[5 項操作實錄 · 0:28](agents.mp4?raw=1) · [8 項實測數據](../bench/README.md#browser-tasks) · [有聲影片 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
 
 ## 與 Google 官方 Chrome DevTools MCP 比較
+
+雙方各完成 80 次任務，結果全部正確。下表為本機網頁載入後每項 10 輪的平均耗時，不含 AI 推理。
+
+| 測試項目 | Chrome DevTools MCP | BloodTab | 節省 |
+|---|---:|---:|---:|
+| 搜尋文件並查詢快捷鍵 | 832.9 毫秒 | 81.8 毫秒 | **751.0 毫秒 (90.2%)** |
+| 篩選未解決的問題並依票數排序 | 561.8 毫秒 | 18.1 毫秒 | **543.7 毫秒 (96.8%)** |
+| 翻 3 頁，加總 12 筆費用 | 577.7 毫秒 | 22.2 毫秒 | **555.6 毫秒 (96.2%)** |
+| 切換 3 個分頁比較含手續費的票價 | 34.4 毫秒 | 23.9 毫秒 | **10.6 毫秒 (30.7%)** |
+| 等待報表生成（延遲 600 毫秒） | 679.0 毫秒 | 629.0 毫秒 | **50.0 毫秒 (7.4%)** |
+| 加入購物車並確認運費與總價 | 1202.9 毫秒 | 20.9 毫秒 | **1182.0 毫秒 (98.3%)** |
+| 從 60 筆記錄擷取 9 個連結 | 221.9 毫秒 | 1.6 毫秒 | **220.3 毫秒 (99.3%)** |
+| 切換深色模式並擷取 PNG | 571.7 毫秒 | 97.4 毫秒 | **474.3 毫秒 (83.0%)** |
+
+<details>
+<summary>更多測試 · 表單、Token、記憶體、並行與待辦清單</summary>
 
 | 測試項目 | Chrome DevTools MCP | BloodTab | 節省 |
 |---|---:|---:|---:|
@@ -34,6 +48,8 @@ BloodTab 是以 [Blood](https://blood.so/) 和 C++ 開發的 Windows MCP 伺服�
 | 載入頁面 + 12 步 | 2.65 s | 0.56 s | **2.09 s (78.9%)** |
 
 在 Playwright 示範頁新增 3 項待辦，勾選並清除第 3 項，再讀取剩下的 2 項。雙方各跑 10 輪，結果全對，表中為平均耗時。
+
+</details>
 
 Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [測試方法](../bench/README.zh-CN.md) · [原始資料](../results/)
 

@@ -1,0 +1,469 @@
+{
+  "official": {
+    "docs": {
+      "task": "docs",
+      "app": "official",
+      "steps": [
+        [
+          "take_snapshot",
+          18.924
+        ],
+        [
+          "fill",
+          405.199
+        ],
+        [
+          "press_key",
+          240.282
+        ],
+        [
+          "take_snapshot",
+          14.921
+        ],
+        [
+          "click",
+          280.709
+        ],
+        [
+          "wait_for",
+          79.751
+        ],
+        [
+          "take_snapshot",
+          19.436
+        ]
+      ],
+      "ok": true,
+      "value": "Ctrl + Shift + E",
+      "ms": 1060.323,
+      "frame_ms": [
+        -626.953,
+        -540.195,
+        110.394,
+        127.116,
+        143.833,
+        160.383,
+        177.135,
+        193.962,
+        210.569,
+        460.624,
+        744.288,
+        760.931,
+        861.181,
+        2018.196
+      ]
+    },
+    "issues": {
+      "task": "issues",
+      "app": "official",
+      "steps": [
+        [
+          "take_snapshot",
+          16.285
+        ],
+        [
+          "click",
+          276.563
+        ],
+        [
+          "take_snapshot",
+          9.059
+        ],
+        [
+          "click",
+          283.367
+        ],
+        [
+          "take_snapshot",
+          5.617
+        ]
+      ],
+      "ok": true,
+      "value": [
+        "#211 Export timeout",
+        "#209 Offline sync",
+        "#212 Text clipping",
+        "#207 Keyboard focus"
+      ],
+      "ms": 591.795,
+      "frame_ms": [
+        -546.545,
+        87.177,
+        387.469,
+        1551.637
+      ]
+    },
+    "pages": {
+      "task": "pages",
+      "app": "official",
+      "steps": [
+        [
+          "take_snapshot",
+          15.315
+        ],
+        [
+          "take_snapshot",
+          11.797
+        ],
+        [
+          "click",
+          297.365
+        ],
+        [
+          "take_snapshot",
+          6.994
+        ],
+        [
+          "take_snapshot",
+          10.06
+        ],
+        [
+          "click",
+          279.992
+        ],
+        [
+          "take_snapshot",
+          7.696
+        ]
+      ],
+      "ok": true,
+      "value": [
+        62,
+        25,
+        90,
+        81,
+        39,
+        17,
+        46,
+        84,
+        21,
+        79,
+        31,
+        65
+      ],
+      "total": 640,
+      "ms": 629.928,
+      "frame_ms": [
+        -568.599,
+        115.118,
+        415.357,
+        1609.876
+      ]
+    },
+    "cart": {
+      "task": "cart",
+      "app": "official",
+      "steps": [
+        [
+          "take_snapshot",
+          15.982
+        ],
+        [
+          "click",
+          311.422
+        ],
+        [
+          "take_snapshot",
+          19.329
+        ],
+        [
+          "click",
+          308.864
+        ],
+        [
+          "take_snapshot",
+          5.704
+        ],
+        [
+          "click",
+          281.616
+        ],
+        [
+          "evaluate_script",
+          226.745
+        ]
+      ],
+      "ok": true,
+      "value": [
+        "1 bag \u00b7 2 mugs \u00b7 Shipping $0",
+        "$54"
+      ],
+      "ms": 1170.217,
+      "frame_ms": [
+        -624.591,
+        92.719,
+        442.871,
+        743.189,
+        1873.002
+      ]
+    },
+    "report": {
+      "task": "report",
+      "app": "official",
+      "steps": [
+        [
+          "take_snapshot",
+          14.833
+        ],
+        [
+          "click",
+          284.693
+        ],
+        [
+          "wait_for",
+          458.485
+        ],
+        [
+          "take_snapshot",
+          17.138
+        ]
+      ],
+      "ok": true,
+      "value": "1,284 visits",
+      "ms": 775.749,
+      "frame_ms": [
+        -533.161,
+        100.651,
+        234.142,
+        367.536,
+        500.857,
+        617.655,
+        717.971,
+        1364.816
+      ]
+    }
+  },
+  "bt": {
+    "docs": {
+      "task": "docs",
+      "app": "bt",
+      "steps": [
+        [
+          "take_snapshot",
+          12.244
+        ],
+        [
+          "fill",
+          22.699
+        ],
+        [
+          "press_key",
+          24.061
+        ],
+        [
+          "take_snapshot",
+          13.89
+        ],
+        [
+          "click",
+          35.845
+        ],
+        [
+          "wait_for",
+          60.745
+        ],
+        [
+          "take_snapshot",
+          15.014
+        ]
+      ],
+      "ok": true,
+      "value": "Ctrl + Shift + E",
+      "ms": 185.243,
+      "frame_ms": [
+        -610.638,
+        23.243,
+        39.979,
+        56.958,
+        106.607,
+        190.144,
+        1011.036
+      ]
+    },
+    "issues": {
+      "task": "issues",
+      "app": "bt",
+      "steps": [
+        [
+          "take_snapshot",
+          16.612
+        ],
+        [
+          "click",
+          10.951
+        ],
+        [
+          "take_snapshot",
+          16.797
+        ],
+        [
+          "click",
+          9.916
+        ],
+        [
+          "take_snapshot",
+          34.108
+        ]
+      ],
+      "ok": true,
+      "value": [
+        "#211 Export timeout",
+        "#209 Offline sync",
+        "#212 Text clipping",
+        "#207 Keyboard focus"
+      ],
+      "ms": 88.66,
+      "frame_ms": [
+        -614.86,
+        35.491,
+        52.265,
+        68.87,
+        761.794
+      ]
+    },
+    "pages": {
+      "task": "pages",
+      "app": "bt",
+      "steps": [
+        [
+          "take_snapshot",
+          17.865
+        ],
+        [
+          "take_snapshot",
+          12.587
+        ],
+        [
+          "click",
+          41.69
+        ],
+        [
+          "take_snapshot",
+          6.79
+        ],
+        [
+          "take_snapshot",
+          11.847
+        ],
+        [
+          "click",
+          20.783
+        ],
+        [
+          "take_snapshot",
+          13.283
+        ]
+      ],
+      "ok": true,
+      "value": [
+        62,
+        25,
+        90,
+        81,
+        39,
+        17,
+        46,
+        84,
+        21,
+        79,
+        31,
+        65
+      ],
+      "total": 640,
+      "ms": 125.287,
+      "frame_ms": [
+        -651.163,
+        -615.231,
+        68.691,
+        85.253,
+        118.651,
+        823.333
+      ]
+    },
+    "cart": {
+      "task": "cart",
+      "app": "bt",
+      "steps": [
+        [
+          "take_snapshot",
+          12.92
+        ],
+        [
+          "click",
+          22.121
+        ],
+        [
+          "take_snapshot",
+          6.636
+        ],
+        [
+          "click",
+          8.251
+        ],
+        [
+          "take_snapshot",
+          9.266
+        ],
+        [
+          "click",
+          22.371
+        ],
+        [
+          "evaluate_script",
+          14.668
+        ]
+      ],
+      "ok": true,
+      "value": [
+        "1 bag \u00b7 2 mugs \u00b7 Shipping $0",
+        "$54"
+      ],
+      "ms": 96.575,
+      "frame_ms": [
+        -542.567,
+        24.556,
+        41.277,
+        57.899,
+        74.558,
+        107.962,
+        754.303
+      ]
+    },
+    "report": {
+      "task": "report",
+      "app": "bt",
+      "steps": [
+        [
+          "take_snapshot",
+          11.824
+        ],
+        [
+          "click",
+          9.185
+        ],
+        [
+          "wait_for",
+          647.126
+        ],
+        [
+          "take_snapshot",
+          7.023
+        ]
+      ],
+      "ok": true,
+      "value": "1,284 visits",
+      "ms": 675.276,
+      "frame_ms": [
+        -594.42,
+        22.749,
+        39.418,
+        156.147,
+        289.601,
+        422.994,
+        556.598,
+        639.821,
+        1277.039
+      ]
+    }
+  }
+}

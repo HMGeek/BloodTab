@@ -7,13 +7,27 @@
 
 BloodTab は [Blood](https://blood.so/) と C++ で開発した 568.5 KiB の Windows 用 MCP サーバーです。接続を許可すると、複数の AI がログイン状態を共有し、それぞれのバックグラウンドタブで作業できます。Node.js は不要です。
 
-[![BloodTab · Google 公式 Chrome DevTools MCP との比較](bloodtab.webp)](bloodtab.mp4?raw=1)
+[![BloodTab · 5つの操作を録画](agents.webp)](agents.mp4?raw=1)
 
-[音声付き動画 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1) · [注文10件の速度比較 · 0:18](sprint.mp4?raw=1) · [全5回の結果](../bench/README.md#order-recording)
-
-注文10件の保存に各ツールが MCP を40回呼び出しました。18秒の動画は初回の等速録画です。5回の平均所要時間は **7.95秒から0.80秒** に短縮しました（89.9%減）。
+[5つの操作を録画 · 0:28](agents.mp4?raw=1) · [8項目の測定結果](../bench/README.md#browser-tasks) · [音声付き動画 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
 
 ## Google 公式 Chrome DevTools MCP との比較
+
+両ツールとも80回すべて正しい結果を返しました。ローカルページの読み込み後に各項目を10回測定した平均です。AIの推論時間は含みません。
+
+| 測定項目 | Chrome DevTools MCP | BloodTab | 削減量 |
+|---|---:|---:|---:|
+| ドキュメントを検索してショートカットを確認 | 832.9 ms | 81.8 ms | **751.0 ms (90.2%)** |
+| 未解決の課題を投票順に並べ替え | 561.8 ms | 18.1 ms | **543.7 ms (96.8%)** |
+| 3ページの経費12件を合計 | 577.7 ms | 22.2 ms | **555.6 ms (96.2%)** |
+| 3タブで手数料込みの運賃を比較 | 34.4 ms | 23.9 ms | **10.6 ms (30.7%)** |
+| レポートの生成を待つ（600 ms） | 679.0 ms | 629.0 ms | **50.0 ms (7.4%)** |
+| 商品を追加して送料と合計を確認 | 1202.9 ms | 20.9 ms | **1182.0 ms (98.3%)** |
+| 60件から9つのリンクを抽出 | 221.9 ms | 1.6 ms | **220.3 ms (99.3%)** |
+| ダークモードに切り替えてPNGを撮影 | 571.7 ms | 97.4 ms | **474.3 ms (83.0%)** |
+
+<details>
+<summary>その他の測定 · フォーム、トークン、メモリ、並列実行、TodoMVC</summary>
 
 | 測定項目 | Chrome DevTools MCP | BloodTab | 削減量 |
 |---|---:|---:|---:|
@@ -34,6 +48,8 @@ BloodTab は [Blood](https://blood.so/) と C++ で開発した 568.5 KiB の Wi
 | 読み込み＋12 操作 | 2.65 s | 0.56 s | **2.09 s (78.9%)** |
 
 Playwright のデモでタスクを 3 件追加し、3 件目を完了にして削除。両ツールとも 10 回すべてで残りの 2 件を正しく取得しました。表は平均時間です。
+
+</details>
 
 Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [測定方法](../bench/README.md) · [測定データ](../results/)
 

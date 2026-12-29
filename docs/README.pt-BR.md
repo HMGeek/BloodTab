@@ -7,13 +7,27 @@
 
 BloodTab é um servidor MCP de 568,5 KiB para Windows, escrito em [Blood](https://blood.so/) e C++. Com sua autorização, cada agente usa as sessões já abertas em suas próprias abas em segundo plano. Não exige Node.js.
 
-[![BloodTab · Comparação com o Chrome DevTools MCP do Google](bloodtab.webp)](bloodtab.mp4?raw=1)
+[![BloodTab · 5 tarefas em vídeo](agents.webp)](agents.mp4?raw=1)
 
-[Vídeo com áudio · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1) · [Comparação com 10 pedidos · 0:18](sprint.mp4?raw=1) · [As 5 rodadas](../bench/README.md#order-recording)
-
-10 pedidos e 40 chamadas MCP por ferramenta. O vídeo de 18 segundos mostra a primeira rodada em tempo real. Em cinco rodadas, o tempo médio caiu de **7,95 s para 0,80 s** (89,9% a menos).
+[5 tarefas em vídeo · 0:28](agents.mp4?raw=1) · [8 testes detalhados](../bench/README.md#browser-tasks) · [Vídeo com áudio · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
 
 ## Comparação com o Chrome DevTools MCP do Google
+
+As duas ferramentas acertaram todas as 80 execuções. Média de 10 rodadas por tarefa após a carga inicial das páginas locais, sem inferência do modelo.
+
+| Tarefa | Chrome DevTools MCP | BloodTab | Economia |
+|---|---:|---:|---:|
+| Buscar um atalho na documentação | 832,9 ms | 81,8 ms | **751,0 ms (90,2%)** |
+| Filtrar e ordenar chamados por votos | 561,8 ms | 18,1 ms | **543,7 ms (96,8%)** |
+| Somar 12 despesas em 3 páginas | 577,7 ms | 22,2 ms | **555,6 ms (96,2%)** |
+| Comparar tarifas com taxas em 3 abas | 34,4 ms | 23,9 ms | **10,6 ms (30,7%)** |
+| Aguardar um relatório (atraso de 600 ms) | 679,0 ms | 629,0 ms | **50,0 ms (7,4%)** |
+| Adicionar produtos e conferir o frete | 1202,9 ms | 20,9 ms | **1182,0 ms (98,3%)** |
+| Extrair 9 links de 60 registros | 221,9 ms | 1,6 ms | **220,3 ms (99,3%)** |
+| Ativar o modo escuro e capturar um PNG | 571,7 ms | 97,4 ms | **474,3 ms (83,0%)** |
+
+<details>
+<summary>Mais testes · formulários, tokens, memória, concorrência e TodoMVC</summary>
 
 | Tarefa | Chrome DevTools MCP | BloodTab | Economia |
 |---|---:|---:|---:|
@@ -34,6 +48,8 @@ Em cada um dos 12 testes, cada ferramenta leu a página, capturou um PNG, clicou
 | Carga + 12 chamadas | 2,65 s | 0,56 s | **2,09 s (78,9%)** |
 
 Na demonstração do Playwright, cada ferramenta adicionou três tarefas, concluiu a terceira e a removeu. Ambas leram corretamente as duas restantes nas 10 rodadas. A tabela mostra os tempos médios.
+
+</details>
 
 Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [Metodologia](../bench/README.md) · [Dados brutos](../results/)
 
