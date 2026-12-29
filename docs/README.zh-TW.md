@@ -21,12 +21,12 @@
 
 在同一個含 250 筆訂單的測試頁面上，雙方各執行 30 次，全數成功。耗時取平均值，記憶體用量不含 Chrome。
 
-| [讀取 4399 的 10 個遊戲介紹頁](../bench/README.zh-CN.md#4399-公开网页复测) | Chrome DevTools MCP | BloodTab | 節省 |
+| [Playwright · TodoMVC](../bench/README.zh-CN.md#todomvc) | Chrome DevTools MCP | BloodTab | 節省 |
 |---|---:|---:|---:|
-| 成功讀取 | 100/100 | 100/100 | — |
-| 總耗時 | 79.27 s | 41.78 s | **37.49 s (47.3%)** |
+| 載入後操作 12 步 | 2.34 s | 0.27 s | **2.07 s (88.4%)** |
+| 載入頁面 + 12 步 | 2.65 s | 0.56 s | **2.09 s (78.9%)** |
 
-Chrome 設定檔各自獨立，雙方各先跑 5 輪，等頁面完整載入，不重試。100 對結果全部一致，網路狀況會影響耗時。
+在 Playwright 示範頁新增 3 項待辦，勾選並清除第 3 項，再讀取剩下的 2 項。雙方各跑 10 輪，結果全對，表中為平均耗時。
 
 Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [測試方法](../bench/README.zh-CN.md) · [原始資料](../results/)
 

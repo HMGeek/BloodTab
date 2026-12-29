@@ -26,39 +26,35 @@ Both tools waited for full page load and completed all 30 form tasks. BloodTab w
 
 Run `.\build\venv\Scripts\python.exe bench\slow_resource.py` after setup. The local page delays a deferred script by 350 ms and an image by 17 seconds. On the default settings, 0.1.0 reported a timeout after 15.09 s. In 0.1.1, the text and the title set by the script were available after 0.45 s while the image was still loading.
 
-This measures when the page becomes readable. For a full load, `waitUntil: "load"` still timed out at 15 s and succeeded at 17.06 s with `timeout: 22000`. The timeout applies to the readiness check after Chrome accepts the navigation. Both speed comparisons below use full loads. The original live errors did not record the blocking resource, so the local test demonstrates a failure mode without identifying the cause of those two errors.
+This measures when the page becomes readable. For a full load, `waitUntil: "load"` still timed out at 15 s and succeeded at 17.06 s with `timeout: 22000`. The timeout applies to the readiness check after Chrome accepts the navigation. The form and TodoMVC tests both wait for full load.
 
-## 4399 live pages
+## TodoMVC
 
-[Raw reads](../results/4399.json) · [Runner and page IDs](live4399.py) · [Offline report](report4399.py)
+[Playwright demo](https://demo.playwright.dev/todomvc/) · [Runner](todomvc.py) · [Raw data](../results/todomvc.json) · [Offline report](report_todomvc.py)
+
+Each tool starts with a fresh Chrome profile in every round. The order alternates, so each goes first five times. Both wait for the page to load. The 12 MCP calls include three snapshots, three fills, three Enter presses, two clicks and a read-only JavaScript call. The browser adds Plan, Build and Ship. The tool checks Ship, clicks Clear completed and reads back Plan and Build, both unchecked.
+
+All 20 runs returned the expected list. No retries or discarded runs. BloodTab took less time in all ten pairs, both with and without navigation. The table shows milliseconds per run. The README uses arithmetic means, with savings calculated before rounding. Browser startup, MCP connection, blank-tab creation and model inference are excluded. The public demo and network conditions can change.
+
+| Round | First | Official actions | BloodTab actions | Official load | BloodTab load |
+|---:|---|---:|---:|---:|---:|
+| 1 | BloodTab | 2242.6 | 215.1 | 255.7 | 392.2 |
+| 2 | Official | 2270.8 | 219.8 | 290.9 | 249.1 |
+| 3 | BloodTab | 2284.5 | 93.8 | 280.4 | 233.0 |
+| 4 | Official | 2257.4 | 67.1 | 275.2 | 222.2 |
+| 5 | BloodTab | 2390.8 | 276.2 | 282.4 | 258.9 |
+| 6 | Official | 2410.5 | 184.2 | 307.3 | 312.6 |
+| 7 | BloodTab | 2388.4 | 692.1 | 458.3 | 369.1 |
+| 8 | Official | 2323.4 | 174.9 | 279.4 | 244.6 |
+| 9 | BloodTab | 2421.5 | 412.0 | 313.2 | 255.0 |
+| 10 | Official | 2439.3 | 389.1 | 278.7 | 328.8 |
+
+From the repository root, run the first command to recompute the published results offline. The second runs the live demo and writes `.playwright-mcp/todomvc.json`.
 
 ```powershell
-python -X utf8 bench/report4399.py
-.\benchmark.cmd --live4399
+python -X utf8 bench/report_todomvc.py
+.\benchmark.cmd --todomvc
 ```
-
-The first command recomputes the published results offline with Python 3.12. The second makes 200 live page visits and writes `.playwright-mcp/live4399.json`. It leaves the published sample intact.
-
-Each round starts two separate Chrome profiles. After an untimed MCP handshake and blank-tab warmup, the clients visit the same URL back to back before moving on. Each tool goes first in five rounds. A seeded rotation puts each of the ten fixed pages in each position once. Caches can warm within a round. DNS, network and server conditions can still vary.
-
-Time runs from the navigation request through the MCP response to the same JavaScript read. Both tools wait for page load with a 15 s navigation limit. A valid read requires a completed load, exact URL, expected title prefix and nonempty intro. Each pair compares SHA-256 over the title, URL and first 94 characters after the intro marker. The task excludes search, game launch and AI inference.
-
-| Round | First | Matches | Official (s) | BloodTab (s) | Official − BloodTab (s) |
-|---:|---|---:|---:|---:|---:|
-| 1 | BloodTab | 10/10 | 7.450 | 3.531 | +3.919 |
-| 2 | Official | 10/10 | 7.041 | 4.238 | +2.803 |
-| 3 | BloodTab | 10/10 | 8.249 | 4.202 | +4.047 |
-| 4 | Official | 10/10 | 6.990 | 3.162 | +3.828 |
-| 5 | BloodTab | 10/10 | 8.149 | 4.249 | +3.900 |
-| 6 | Official | 10/10 | 7.639 | 3.198 | +4.440 |
-| 7 | BloodTab | 10/10 | 9.456 | 5.127 | +4.329 |
-| 8 | Official | 10/10 | 8.239 | 4.167 | +4.071 |
-| 9 | BloodTab | 10/10 | 8.171 | 3.968 | +4.203 |
-| 10 | Official | 10/10 | 7.891 | 5.938 | +1.954 |
-
-Times in seconds sum all attempts, including failures. No retries or outlier removal. Positive differences favor BloodTab. We withhold an overall speedup when any pair fails or differs. These ten pages on one site do not represent the wider web.
-
-Both tools completed all 100 reads. The 100 paired results matched. BloodTab finished first on 93 individual pages and in all 10 rounds. The average time for ten pages fell from 7.93 s to 4.18 s (47.3%). In the [0.1.0 run](https://github.com/HMGeek/BloodTab/blob/3e30d2fd194bff06d865f6901c494aee2b65b01b/results/4399.json), two reads failed. Network conditions varied between runs, so this comparison cannot isolate the effect of the patch.
 
 ## Chrome permission prompts · 0.1.0
 

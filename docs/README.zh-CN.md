@@ -21,12 +21,12 @@ BloodTab 是让 AI 操作 Chrome 的 Windows MCP 服务。它用 Blood 和 C++ �
 
 同一张 250 行订单测试页，双方各跑 30 次，全部成功。耗时取平均值，内存不含 Chrome。
 
-| [读取 4399 的 10 个游戏详情页](../bench/README.zh-CN.md#4399-公开网页复测) | Chrome DevTools MCP | BloodTab | 节省 |
+| [Playwright · TodoMVC](../bench/README.zh-CN.md#todomvc) | Chrome DevTools MCP | BloodTab | 节省 |
 |---|---:|---:|---:|
-| 成功读取 | 100/100 | 100/100 | — |
-| 总耗时 | 79.27 s | 41.78 s | **37.49 s (47.3%)** |
+| 加载后操作 12 步 | 2.34 s | 0.27 s | **2.07 s (88.4%)** |
+| 加载页面 + 12 步 | 2.65 s | 0.56 s | **2.09 s (78.9%)** |
 
-独立 Chrome 配置，双方各先跑 5 轮，等页面完整加载，不重试。100 对结果全部一致，公网耗时受网络影响。
+在 Playwright 演示页新增 3 条待办，勾选并清除第 3 条，读回剩余 2 条。双方各跑 10 轮，结果全部正确，表中为平均耗时。
 
 Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [测试方法](../bench/README.zh-CN.md) · [原始数据](../results/)
 

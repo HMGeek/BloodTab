@@ -21,12 +21,12 @@ Serveur MCP pour Chrome sous Windows. Un exécutable de 568,5 KiB écrit en Bloo
 
 Les deux outils ont réussi les 30 essais sur la même page de 250 commandes. Les temps indiqués sont des moyennes. La mémoire utilisée par Chrome est exclue.
 
-| [Lecture de 10 pages de jeux sur 4399](../bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab | Gain |
+| [Playwright · TodoMVC](../bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | Gain |
 |---|---:|---:|---:|
-| Lectures réussies | 100/100 | 100/100 | — |
-| Durée totale | 79,27 s | 41,78 s | **37,49 s (47,3%)** |
+| 12 appels après chargement | 2,34 s | 0,27 s | **2,07 s (88,4%)** |
+| Chargement + 12 appels | 2,65 s | 0,56 s | **2,09 s (78,9%)** |
 
-Profils Chrome distincts. Chaque outil a commencé 5 séries. Chargement complet sans nouvel essai. Les 100 paires concordent. Les temps dépendent du réseau.
+Sur la démo Playwright, chaque outil a ajouté trois tâches, coché la troisième puis supprimé les tâches terminées. Les deux ont retrouvé les deux tâches restantes lors des 10 essais. Durées moyennes.
 
 Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [Méthode de test](../bench/README.md) · [Données brutes](../results/)
 

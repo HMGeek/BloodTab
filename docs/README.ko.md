@@ -21,12 +21,12 @@ Blood와 C++로 만든 Windows용 Chrome MCP 서버입니다. 실행 파일은 5
 
 주문 250건이 있는 동일한 테스트 페이지에서 두 도구 모두 30회 전부 성공했습니다. 시간은 평균값이며 메모리 사용량에서 Chrome은 제외했습니다.
 
-| [4399 게임 소개 페이지 10개 읽기](../bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab | 절감량 |
+| [Playwright · TodoMVC](../bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | 절감량 |
 |---|---:|---:|---:|
-| 읽기 성공 | 100/100 | 100/100 | — |
-| 총시간 | 79.27 s | 41.78 s | **37.49 s (47.3%)** |
+| 로드 후 12단계 | 2.34 s | 0.27 s | **2.07 s (88.4%)** |
+| 로드 포함 12단계 | 2.65 s | 0.56 s | **2.09 s (78.9%)** |
 
-별도 Chrome 프로필로 각각 5회씩 먼저 실행했습니다. 페이지 로드가 끝날 때까지 기다렸고 재시도 없이 100쌍 모두 일치했습니다. 네트워크 상태에 따라 시간은 달라집니다.
+Playwright 데모에서 할 일 3개를 추가한 뒤 세 번째를 완료하고 삭제했습니다. 두 도구 모두 10회 내내 남은 2개를 정확히 읽었습니다. 표는 평균 시간입니다.
 
 Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [측정 방법](../bench/README.md) · [원본 데이터](../results/)
 
