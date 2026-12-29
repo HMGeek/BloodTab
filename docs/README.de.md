@@ -3,25 +3,23 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · **Deutsch** · [Русский](README.ru.md)
 
-**Dein Chrome bleibt. Ein kleines Tool beschleunigt die Browserarbeit deiner KI.**
+**Mit BloodTab erledigt deine KI Aufgaben in Google Chrome schneller, ohne Wechsel zu Blood Browser.**
 
 BloodTab ist ein 568,5 KiB großer MCP-Server für Windows, geschrieben in [Blood](https://blood.so/) und C++. Nach deiner Freigabe nutzen mehrere Agenten deine bestehenden Anmeldungen in eigenen Hintergrundtabs. Node.js ist nicht nötig.
 
-[![BloodTab · 5 Aufgaben im Video](agents.webp)](agents.mp4?raw=1)
+[![BloodTab · Demo ansehen](agents.webp)](agents.mp4?raw=1)
 
-[5 Aufgaben im Video · 0:28](agents.mp4?raw=1) · [Alle 8 Tests](../bench/README.md#browser-tasks) · [Video mit Ton · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+[Demo ansehen · 0:36](agents.mp4?raw=1) · [4 Aufgaben in Echtzeit · 0:12](tasks.mp4?raw=1) · [Alle 8 Tests](../bench/README.md#browser-tasks)
 
 ## Vergleich mit Chrome DevTools MCP von Google
 
-Beide Tools lieferten bei allen 80 Durchläufen korrekte Ergebnisse. Mittelwerte aus je 10 Läufen nach dem Laden der lokalen Startseite, ohne Modellinferenz.
+Bei diesen 6 von 8 Aufgaben sparte BloodTab mindestens 80 % der Zeit. Mittelwerte aus je 10 Läufen nach dem Laden der lokalen Seiten, ohne Modellinferenz.
 
 | Aufgabe | Chrome DevTools MCP | BloodTab | Ersparnis |
 |---|---:|---:|---:|
 | Tastenkürzel in der Dokumentation finden | 832,9 ms | 81,8 ms | **751,0 ms (90,2%)** |
 | Offene Tickets nach Stimmen sortieren | 561,8 ms | 18,1 ms | **543,7 ms (96,8%)** |
 | 12 Belege auf 3 Seiten summieren | 577,7 ms | 22,2 ms | **555,6 ms (96,2%)** |
-| Preise mit Gebühren in 3 Tabs vergleichen | 34,4 ms | 23,9 ms | **10,6 ms (30,7%)** |
-| Auf einen Bericht warten (600 ms Verzögerung) | 679,0 ms | 629,0 ms | **50,0 ms (7,4%)** |
 | Warenkorb und Versandkosten prüfen | 1202,9 ms | 20,9 ms | **1182,0 ms (98,3%)** |
 | 9 Links aus 60 Einträgen extrahieren | 221,9 ms | 1,6 ms | **220,3 ms (99,3%)** |
 | Dunkelmodus aktivieren und PNG aufnehmen | 571,7 ms | 97,4 ms | **474,3 ms (83,0%)** |
@@ -39,8 +37,6 @@ Beide Tools lieferten bei allen 80 Durchläufen korrekte Ergebnisse. Mittelwerte
 | [10 parallele Clients · Zeit pro Durchlauf](../bench/README.md#concurrent-clients) | 1.189,7 ms | 39,4 ms | **1.150,3 ms (96,7%)** |
 
 Beide Werkzeuge haben alle 30 Durchläufe auf derselben Testseite mit 250 Bestellungen abgeschlossen. Die Zeiten sind Mittelwerte. Der Speicherbedarf von Chrome ist ausgenommen.
-
-Je 12 Durchläufe mit Snapshot, PNG, Klick auf die letzte Zeile und Auslesen der Bestellnummer. Das pixelgleiche PNG war **29,8 % kleiner**, die Aufnahme dauerte **16,4 ms länger**. In 10 parallelen Durchläufen stimmten alle 100 Werte je Tool. Bei Google dauerten 3 Durchläufe über 2 s.
 
 | [Playwright · TodoMVC](../bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | Ersparnis |
 |---|---:|---:|---:|

@@ -13,9 +13,21 @@ Set `CHROME` to the full executable path if Chrome is installed elsewhere. Runni
 
 ## Browser tasks
 
-[Mean times](../README.md#bloodtab-vs-google-chrome-devtools-mcp) · [All 160 runs and per-call timings](../results/workflows.json) · [Local pages](workflows.html) · [Runner](workflows.py)
+[Highlights](../README.md#bloodtab-vs-google-chrome-devtools-mcp) · [All 160 runs and per-call timings](../results/workflows.json) · [Local pages](workflows.html) · [Runner](workflows.py)
 
 Each tool returned 80 correct results with no retries. BloodTab finished first in 79 of 80 pairs. In round 3, comparing fares took Google 25.6 ms and BloodTab 64.0 ms. The cart mean includes Google's 2.76 s run in round 8.
+
+| Task | Chrome DevTools MCP | BloodTab | Saved |
+|---|---:|---:|---:|
+| Search docs and open a guide | 832.9 ms | 81.8 ms | **751.0 ms (90.2%)** |
+| Filter and rank issues | 561.8 ms | 18.1 ms | **543.7 ms (96.8%)** |
+| Total 12 receipts across 3 pages | 577.7 ms | 22.2 ms | **555.6 ms (96.2%)** |
+| Compare fares in 3 tabs | 34.4 ms | 23.9 ms | **10.6 ms (30.7%)** |
+| Wait for a report (600 ms delay) | 679.0 ms | 629.0 ms | **50.0 ms (7.4%)** |
+| Add items and check shipping | 1202.9 ms | 20.9 ms | **1182.0 ms (98.3%)** |
+| Extract 9 links from 60 entries | 221.9 ms | 1.6 ms | **220.3 ms (99.3%)** |
+| Switch to dark mode and save a PNG | 571.7 ms | 97.4 ms | **474.3 ms (83.0%)** |
+
 
 | Task | Calls | Verified result | Faster rounds, Google / BloodTab |
 |---|---:|---|---:|
@@ -34,9 +46,9 @@ Run `.\benchmark.cmd --workflows` from the repository root. Each tool gets a fre
 
 Both tools use the same call sequence per task. The first five tasks use page snapshots. The other three use the same read-only JavaScript for each tool. Link extraction measures a single script call. The table reports means over pairs where both results were correct. Savings use unrounded times.
 
-[Video](../docs/agents.mp4?raw=1) · [Recording data](../results/workflow-clips.json) · [Recorder](film_workflows.py)
+[4 tasks at real speed](../docs/tasks.mp4?raw=1) · [Recording data](../results/workflow-clips.json) · [Recorder](film_workflows.py) · [Earlier demo](../docs/bloodtab.mp4?raw=1)
 
-The video shows five separate demonstrations aligned at the first command and played at normal speed. Their timers include capture overhead. The two closing tables use the ten unrecorded rounds. To capture another demo after setup, run `.\build\venv\Scripts\python.exe -X utf8 bench\film_workflows.py`.
+The animated demo uses ten-run averages for the six tasks that saved over 80% of the time. The separate 12-second recording shows four of five recorded tasks, aligned at the first command and played at normal speed. Those timers include capture overhead. To record again, run `.\build\venv\Scripts\python.exe -X utf8 bench\film_workflows.py`.
 
 ## Order recording
 

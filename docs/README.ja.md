@@ -3,25 +3,23 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · **日本語** · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-**いつもの Chrome のまま、小さなツールで AI のブラウザ操作を高速化。**
+**Blood Browser に乗り換えなくても、いつもの Google Chrome で BloodTab を使えば AI の操作が速くなります。**
 
 BloodTab は [Blood](https://blood.so/) と C++ で開発した 568.5 KiB の Windows 用 MCP サーバーです。接続を許可すると、複数の AI がログイン状態を共有し、それぞれのバックグラウンドタブで作業できます。Node.js は不要です。
 
-[![BloodTab · 5つの操作を録画](agents.webp)](agents.mp4?raw=1)
+[![BloodTab · 紹介動画](agents.webp)](agents.mp4?raw=1)
 
-[5つの操作を録画 · 0:28](agents.mp4?raw=1) · [8項目の測定結果](../bench/README.md#browser-tasks) · [音声付き動画 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+[紹介動画 · 0:36](agents.mp4?raw=1) · [4つの操作を等速で比較 · 0:12](tasks.mp4?raw=1) · [8項目の測定結果](../bench/README.md#browser-tasks)
 
 ## Google 公式 Chrome DevTools MCP との比較
 
-両ツールとも80回すべて正しい結果を返しました。ローカルページの読み込み後に各項目を10回測定した平均です。AIの推論時間は含みません。
+8項目のうち、BloodTab で平均所要時間が80%以上短縮された6項目を掲載しています。ローカルページの読み込み後に各ツールで10回測定し、AIの推論時間は除きました。
 
 | 測定項目 | Chrome DevTools MCP | BloodTab | 削減量 |
 |---|---:|---:|---:|
 | ドキュメントを検索してショートカットを確認 | 832.9 ms | 81.8 ms | **751.0 ms (90.2%)** |
 | 未解決の課題を投票順に並べ替え | 561.8 ms | 18.1 ms | **543.7 ms (96.8%)** |
 | 3ページの経費12件を合計 | 577.7 ms | 22.2 ms | **555.6 ms (96.2%)** |
-| 3タブで手数料込みの運賃を比較 | 34.4 ms | 23.9 ms | **10.6 ms (30.7%)** |
-| レポートの生成を待つ（600 ms） | 679.0 ms | 629.0 ms | **50.0 ms (7.4%)** |
 | 商品を追加して送料と合計を確認 | 1202.9 ms | 20.9 ms | **1182.0 ms (98.3%)** |
 | 60件から9つのリンクを抽出 | 221.9 ms | 1.6 ms | **220.3 ms (99.3%)** |
 | ダークモードに切り替えてPNGを撮影 | 571.7 ms | 97.4 ms | **474.3 ms (83.0%)** |
@@ -39,8 +37,6 @@ BloodTab は [Blood](https://blood.so/) と C++ で開発した 568.5 KiB の Wi
 | [10クライアント同時実行・1バッチ](../bench/README.md#concurrent-clients) | 1,189.7 ms | 39.4 ms | **1,150.3 ms (96.7%)** |
 
 250 行の注文表がある同じテストページで、両ツールとも 30 回すべて成功しました。所要時間は平均値で、メモリ使用量は Chrome を除きます。
-
-各ツールで12回ずつ、スナップショットと画像を取得し、最終行をクリックして注文番号を読み取りました。PNG は全画素が一致し、容量は **29.8% 減**、取得時間は平均 **16.4 ms 増**。並列テストは各10バッチで、双方とも100回すべて正しく読み取れました。Google では3バッチが2秒を超えました。
 
 | [Playwright · TodoMVC](../bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | 削減量 |
 |---|---:|---:|---:|

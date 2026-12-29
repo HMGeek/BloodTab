@@ -3,25 +3,23 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-**不用換瀏覽器。一個小工具，就能讓 AI 更快地操作你每天用的 Chrome。**
+**不用換成 Blood Browser，繼續用 Google Chrome，讓 BloodTab 加快 AI 操作。**
 
 BloodTab 是以 [Blood](https://blood.so/) 和 C++ 開發的 Windows MCP 伺服器，只有 568.5 KiB，不需要 Node.js。授權後，多個 AI 可以沿用你的登入狀態，各自在背景分頁中工作。
 
-[![BloodTab · 5 項操作實錄](agents.webp)](agents.mp4?raw=1)
+[![BloodTab · 宣傳片](agents.webp)](agents.mp4?raw=1)
 
-[5 項操作實錄 · 0:28](agents.mp4?raw=1) · [8 項實測數據](../bench/README.md#browser-tasks) · [有聲影片 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+[宣傳片 · 0:36](agents.mp4?raw=1) · [4 項原速實錄 · 0:12](tasks.mp4?raw=1) · [8 項實測數據](../bench/README.md#browser-tasks)
 
 ## 與 Google 官方 Chrome DevTools MCP 比較
 
-雙方各完成 80 次任務，結果全部正確。下表為本機網頁載入後每項 10 輪的平均耗時，不含 AI 推理。
+8 項任務中，以下 6 項使用 BloodTab 平均省時 80% 以上。雙方在本機網頁載入後各跑 10 輪，不含 AI 推理時間。
 
 | 測試項目 | Chrome DevTools MCP | BloodTab | 節省 |
 |---|---:|---:|---:|
 | 搜尋文件並查詢快捷鍵 | 832.9 毫秒 | 81.8 毫秒 | **751.0 毫秒 (90.2%)** |
 | 篩選未解決的問題並依票數排序 | 561.8 毫秒 | 18.1 毫秒 | **543.7 毫秒 (96.8%)** |
 | 翻 3 頁，加總 12 筆費用 | 577.7 毫秒 | 22.2 毫秒 | **555.6 毫秒 (96.2%)** |
-| 切換 3 個分頁比較含手續費的票價 | 34.4 毫秒 | 23.9 毫秒 | **10.6 毫秒 (30.7%)** |
-| 等待報表生成（延遲 600 毫秒） | 679.0 毫秒 | 629.0 毫秒 | **50.0 毫秒 (7.4%)** |
 | 加入購物車並確認運費與總價 | 1202.9 毫秒 | 20.9 毫秒 | **1182.0 毫秒 (98.3%)** |
 | 從 60 筆記錄擷取 9 個連結 | 221.9 毫秒 | 1.6 毫秒 | **220.3 毫秒 (99.3%)** |
 | 切換深色模式並擷取 PNG | 571.7 毫秒 | 97.4 毫秒 | **474.3 毫秒 (83.0%)** |
@@ -39,8 +37,6 @@ BloodTab 是以 [Blood](https://blood.so/) 和 C++ 開發的 Windows MCP 伺服�
 | [10 個用戶端同時操作，整批耗時](../bench/README.md#concurrent-clients) | 1,189.7 ms | 39.4 ms | **1,150.3 ms (96.7%)** |
 
 在同一個含 250 筆訂單的測試頁面上，雙方各執行 30 次，全數成功。耗時取平均值，記憶體用量不含 Chrome。
-
-1,000 筆訂單各測 12 輪，依序讀取快照、截圖、點選最後一列並讀回訂單編號。截圖像素相同，檔案**縮小 29.8%**，但平均**多花 16.4 毫秒**。並行測試各跑 10 批，雙方各 100 次讀取都正確，官方有 3 批超過 2 秒。
 
 | [Playwright · TodoMVC](../bench/README.zh-CN.md#todomvc) | Chrome DevTools MCP | BloodTab | 節省 |
 |---|---:|---:|---:|

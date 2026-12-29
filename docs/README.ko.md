@@ -3,25 +3,23 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어**<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-**평소 쓰는 Chrome 그대로, 작은 도구 하나로 AI의 브라우저 작업을 더 빠르게.**
+**Blood Browser로 바꿀 필요 없이 Google Chrome에서 BloodTab으로 AI 작업 속도를 높이세요.**
 
 BloodTab은 [Blood](https://blood.so/)와 C++로 만든 568.5 KiB 크기의 Windows용 MCP 서버입니다. 연결을 허용하면 여러 AI가 기존 로그인 상태를 공유하며 각자의 백그라운드 탭에서 작업합니다. Node.js는 필요 없습니다.
 
-[![BloodTab · 작업 5개 녹화](agents.webp)](agents.mp4?raw=1)
+[![BloodTab · 소개 영상](agents.webp)](agents.mp4?raw=1)
 
-[작업 5개 녹화 · 0:28](agents.mp4?raw=1) · [8개 작업 측정 결과](../bench/README.md#browser-tasks) · [소리가 있는 영상 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+[소개 영상 · 0:36](agents.mp4?raw=1) · [4가지 작업 실시간 비교 · 0:12](tasks.mp4?raw=1) · [8개 작업 측정 결과](../bench/README.md#browser-tasks)
 
 ## Google 공식 Chrome DevTools MCP와 비교
 
-두 도구 모두 80회 작업을 정확히 완료했습니다. 로컬 페이지 로드 후 작업별 10회 평균이며 AI 추론 시간은 제외했습니다.
+8개 작업 중 BloodTab으로 평균 시간이 80% 이상 줄어든 6개 작업입니다. 로컬 페이지를 불러온 후 도구별로 10회 측정했으며 AI 추론 시간은 제외했습니다.
 
 | 측정 항목 | Chrome DevTools MCP | BloodTab | 절감량 |
 |---|---:|---:|---:|
 | 문서에서 단축키 검색 | 832.9 ms | 81.8 ms | **751.0 ms (90.2%)** |
 | 미해결 이슈를 투표순으로 정렬 | 561.8 ms | 18.1 ms | **543.7 ms (96.8%)** |
 | 3페이지의 비용 12건 합산 | 577.7 ms | 22.2 ms | **555.6 ms (96.2%)** |
-| 탭 3개에서 수수료 포함 요금 비교 | 34.4 ms | 23.9 ms | **10.6 ms (30.7%)** |
-| 보고서 생성 대기(600 ms) | 679.0 ms | 629.0 ms | **50.0 ms (7.4%)** |
 | 상품을 담고 배송비와 총액 확인 | 1202.9 ms | 20.9 ms | **1182.0 ms (98.3%)** |
 | 60개 항목에서 링크 9개 추출 | 221.9 ms | 1.6 ms | **220.3 ms (99.3%)** |
 | 다크 모드로 전환하고 PNG 캡처 | 571.7 ms | 97.4 ms | **474.3 ms (83.0%)** |
@@ -39,8 +37,6 @@ BloodTab은 [Blood](https://blood.so/)와 C++로 만든 568.5 KiB 크기의 Wind
 | [클라이언트 10개 동시 실행 · 배치당 시간](../bench/README.md#concurrent-clients) | 1,189.7 ms | 39.4 ms | **1,150.3 ms (96.7%)** |
 
 주문 250건이 있는 동일한 테스트 페이지에서 두 도구 모두 30회 전부 성공했습니다. 시간은 평균값이며 메모리 사용량에서 Chrome은 제외했습니다.
-
-각 도구로 12회씩 스냅샷과 스크린샷을 찍고 마지막 행을 클릭한 뒤 주문 번호를 읽었습니다. PNG는 픽셀이 같고 용량은 **29.8% 작았지만** 캡처는 평균 **16.4 ms 더 걸렸습니다**. 10개 배치에서 두 도구 모두 100번의 값을 정확하게 읽었습니다. Google은 3개 배치에서 2초를 넘겼습니다.
 
 | [Playwright · TodoMVC](../bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | 절감량 |
 |---|---:|---:|---:|

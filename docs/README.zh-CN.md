@@ -3,25 +3,23 @@
 [English](../README.md) · **简体中文** · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-**不用换浏览器。一个小工具，就能让 AI 更快地操作你每天用的 Chrome。**
+**不用换 Blood Browser，保留谷歌浏览器，用 BloodTab 就能提速。**
 
 BloodTab 是用 [Blood](https://blood.so/) 和 C++ 写的 Windows MCP 服务，只有 568.5 KiB，无需 Node.js。授权后，多个 AI 可以沿用你的登录状态，各自在后台标签页里工作。
 
-[![BloodTab · 5 项操作实录](agents.zh-CN.webp)](agents.zh-CN.mp4?raw=1)
+[![BloodTab · 宣传片](agents.zh-CN.webp)](agents.zh-CN.mp4?raw=1)
 
-[5 项操作实录 · 0:28](agents.zh-CN.mp4?raw=1) · [8 项实测数据](../bench/README.zh-CN.md#浏览器任务) · [中文宣传片 · 1080p · 36 秒](bloodtab.zh-CN.mp4?raw=1)
+[宣传片 · 0:36](agents.zh-CN.mp4?raw=1) · [4 项原速实录 · 0:12](tasks.zh-CN.mp4?raw=1) · [8 项实测数据](../bench/README.zh-CN.md#浏览器任务)
 
 ## 与 Google 官方 Chrome DevTools MCP 对比
 
-双方各完成 80 次任务，结果全部正确。下表是本地网页加载完成后，每项跑 10 轮的平均耗时，不含 AI 推理。
+8 项任务中，以下 6 项用 BloodTab 平均省时 80% 以上。双方在本地网页加载后各跑 10 轮，不含 AI 推理时间。
 
 | 测试项目 | Chrome DevTools MCP | BloodTab | 节省 |
 |---|---:|---:|---:|
 | 搜索文档，打开指南查快捷键 | 832.9 毫秒 | 81.8 毫秒 | **751.0 毫秒 (90.2%)** |
 | 筛选未解决的问题，按票数排序 | 561.8 毫秒 | 18.1 毫秒 | **543.7 毫秒 (96.8%)** |
 | 翻 3 页，合计 12 笔费用 | 577.7 毫秒 | 22.2 毫秒 | **555.6 毫秒 (96.2%)** |
-| 切换 3 个标签页，比较含手续费的票价 | 34.4 毫秒 | 23.9 毫秒 | **10.6 毫秒 (30.7%)** |
-| 等报表生成，读取访问量（页面延迟 600 毫秒） | 679.0 毫秒 | 629.0 毫秒 | **50.0 毫秒 (7.4%)** |
 | 加购两种商品，核对运费和总价 | 1202.9 毫秒 | 20.9 毫秒 | **1182.0 毫秒 (98.3%)** |
 | 从 60 条记录中提取 9 个链接 | 221.9 毫秒 | 1.6 毫秒 | **220.3 毫秒 (99.3%)** |
 | 切换深色模式，截取 PNG | 571.7 毫秒 | 97.4 毫秒 | **474.3 毫秒 (83.0%)** |
@@ -39,8 +37,6 @@ BloodTab 是用 [Blood](https://blood.so/) 和 C++ 写的 Windows MCP 服务，�
 | [10 个客户端并发，整批耗时](../bench/README.zh-CN.md#多个客户端同时操作) | 1,189.7 ms | 39.4 ms | **1,150.3 ms (96.7%)** |
 
 同一张 250 行订单测试页，双方各跑 30 次，全部成功。耗时取平均值，内存不含 Chrome。
-
-1,000 行订单表各跑 12 轮，依次读取快照、截图、点击末行、读回订单号。截图像素一致，文件**小了 29.8%**，但平均**多等 16.4 毫秒**。并发各跑 10 批，双方各 100 次读数全部正确，官方有 3 批超过 2 秒。
 
 | [Playwright · TodoMVC](../bench/README.zh-CN.md#todomvc) | Chrome DevTools MCP | BloodTab | 节省 |
 |---|---:|---:|---:|

@@ -3,25 +3,23 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · **Français** · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-**Gardez votre Chrome. Un petit outil accélère le travail de vos agents IA.**
+**Avec BloodTab, accélérez les tâches de votre agent IA dans Google Chrome sans passer à Blood Browser.**
 
 BloodTab est un serveur MCP pour Windows de 568,5 Kio écrit en [Blood](https://blood.so/) et C++. Une fois la connexion autorisée, chaque agent utilise vos sessions ouvertes dans ses propres onglets en arrière-plan. Aucun besoin de Node.js.
 
-[![BloodTab · 5 tâches en vidéo](agents.webp)](agents.mp4?raw=1)
+[![BloodTab · Voir la démo](agents.webp)](agents.mp4?raw=1)
 
-[5 tâches en vidéo · 0:28](agents.mp4?raw=1) · [8 tests détaillés](../bench/README.md#browser-tasks) · [Vidéo avec son · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+[Voir la démo · 0:36](agents.mp4?raw=1) · [4 tâches en temps réel · 0:12](tasks.mp4?raw=1) · [8 tests détaillés](../bench/README.md#browser-tasks)
 
 ## Comparaison avec Chrome DevTools MCP de Google
 
-Chaque outil a réussi les 80 essais. Moyennes de 10 essais par tâche après le chargement initial des pages locales, hors inférence du modèle.
+Sur 8 tâches, voici les 6 pour lesquelles BloodTab a réduit le temps de 80 % ou plus. Moyennes de 10 essais par outil après chargement des pages locales, hors inférence du modèle.
 
 | Tâche | Chrome DevTools MCP | BloodTab | Gain |
 |---|---:|---:|---:|
 | Chercher un raccourci dans la documentation | 832,9 ms | 81,8 ms | **751,0 ms (90,2%)** |
 | Filtrer et classer les tickets ouverts | 561,8 ms | 18,1 ms | **543,7 ms (96,8%)** |
 | Additionner 12 dépenses sur 3 pages | 577,7 ms | 22,2 ms | **555,6 ms (96,2%)** |
-| Comparer les tarifs de 3 onglets, frais inclus | 34,4 ms | 23,9 ms | **10,6 ms (30,7%)** |
-| Attendre un rapport (délai de 600 ms) | 679,0 ms | 629,0 ms | **50,0 ms (7,4%)** |
 | Vérifier le panier et les frais de port | 1202,9 ms | 20,9 ms | **1182,0 ms (98,3%)** |
 | Extraire 9 liens parmi 60 entrées | 221,9 ms | 1,6 ms | **220,3 ms (99,3%)** |
 | Activer le mode sombre et capturer un PNG | 571,7 ms | 97,4 ms | **474,3 ms (83,0%)** |
@@ -39,8 +37,6 @@ Chaque outil a réussi les 80 essais. Moyennes de 10 essais par tâche après le
 | [10 clients simultanés · durée du lot](../bench/README.md#concurrent-clients) | 1 189,7 ms | 39,4 ms | **1 150,3 ms (96,7%)** |
 
 Les deux outils ont réussi les 30 essais sur la même page de 250 commandes. Les temps indiqués sont des moyennes. La mémoire utilisée par Chrome est exclue.
-
-Chaque outil a effectué 12 essais avec lecture de la page, capture PNG, clic sur la dernière ligne et lecture du numéro de commande. À pixels identiques, le PNG pesait **29,8 % de moins** et prenait **16,4 ms de plus** à produire. Sur 10 lots en parallèle, les 100 lectures par outil étaient correctes. Chez Google, 3 lots ont dépassé 2 s.
 
 | [Playwright · TodoMVC](../bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | Gain |
 |---|---:|---:|---:|

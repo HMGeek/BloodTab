@@ -3,25 +3,23 @@
 **English** · [简体中文](docs/README.zh-CN.md) · [繁體中文](docs/README.zh-TW.md) · [日本語](docs/README.ja.md) · [한국어](docs/README.ko.md)<br>
 [Español](docs/README.es.md) · [Português](docs/README.pt-BR.md) · [Français](docs/README.fr.md) · [Deutsch](docs/README.de.md) · [Русский](docs/README.ru.md)
 
-**Keep using Chrome. Speed up your AI workflow with one small tool.**
+**Keep Google Chrome and speed up AI tasks with BloodTab. No need to switch to Blood Browser.**
 
 BloodTab is a 568.5 KiB Windows MCP server built with [Blood](https://blood.so/) and C++. Once you approve the connection, agents can use your existing sign-ins and work in their own background tabs. No Node.js required.
 
-[![BloodTab · Watch 5 tasks](docs/agents.webp)](docs/agents.mp4?raw=1)
+[![BloodTab · Watch the demo](docs/agents.webp)](docs/agents.mp4?raw=1)
 
-[Watch 5 tasks · 0:28](docs/agents.mp4?raw=1) · [All 8 benchmarks](bench/README.md#browser-tasks) · [Watch the full demo · 1080p · 0:36](docs/bloodtab.mp4?raw=1)
+[Watch the demo · 0:36](docs/agents.mp4?raw=1) · [4 tasks at real speed · 0:12](docs/tasks.mp4?raw=1) · [All 8 benchmarks](bench/README.md#browser-tasks)
 
 ## BloodTab vs. Google Chrome DevTools MCP
 
-Each tool completed all 80 tasks correctly. Times are averages of 10 runs per task on local pages, after initial load. Model inference is excluded.
+These 6 of 8 tasks took at least 80% less time with BloodTab. Times are averages of 10 runs per tool on local pages after loading, excluding model inference.
 
 | Task | Chrome DevTools MCP | BloodTab | Saved |
 |---|---:|---:|---:|
 | Search docs and open a guide | 832.9 ms | 81.8 ms | **751.0 ms (90.2%)** |
 | Filter and rank issues | 561.8 ms | 18.1 ms | **543.7 ms (96.8%)** |
 | Total 12 receipts across 3 pages | 577.7 ms | 22.2 ms | **555.6 ms (96.2%)** |
-| Compare fares in 3 tabs | 34.4 ms | 23.9 ms | **10.6 ms (30.7%)** |
-| Wait for a report (600 ms delay) | 679.0 ms | 629.0 ms | **50.0 ms (7.4%)** |
 | Add items and check shipping | 1202.9 ms | 20.9 ms | **1182.0 ms (98.3%)** |
 | Extract 9 links from 60 entries | 221.9 ms | 1.6 ms | **220.3 ms (99.3%)** |
 | Switch to dark mode and save a PNG | 571.7 ms | 97.4 ms | **474.3 ms (83.0%)** |
@@ -39,8 +37,6 @@ Each tool completed all 80 tasks correctly. Times are averages of 10 runs per ta
 | [10 clients · one batch](bench/README.md#concurrent-clients) | 1,189.7 ms | 39.4 ms | **1,150.3 ms (96.7%)** |
 
 Both tools completed all 30 runs on the same 250-row test page. Times are averages. Memory excludes Chrome.
-
-Each tool ran 12 rounds on 1,000 orders. The four calls took a snapshot, captured a PNG, clicked the last row and read back the ID. The PNG had identical pixels and was **29.8% smaller**, but took **16.4 ms longer**. In 10 concurrent batches, all 100 reads per tool were correct. Three Google batches took over 2 s.
 
 | [Playwright · TodoMVC](bench/README.md#todomvc) | Chrome DevTools MCP | BloodTab | Saved |
 |---|---:|---:|---:|
