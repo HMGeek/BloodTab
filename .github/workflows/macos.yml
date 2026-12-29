@@ -15,7 +15,11 @@ permissions:
 
 jobs:
   mac:
-    runs-on: macos-15
+    strategy:
+      fail-fast: false
+      matrix:
+        runner: [macos-15, macos-26]
+    runs-on: ${{ matrix.runner }}
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -49,7 +53,7 @@ jobs:
           shasum -a 256 BloodTab-v0.2.0-macos-arm64.tar.gz
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: BloodTab-macos-arm64
+          name: BloodTab-${{ matrix.runner }}-arm64
           path: |
             BloodTab-v0.2.0-macos-arm64.tar.gz
             .playwright-mcp/compat-*-v02.json

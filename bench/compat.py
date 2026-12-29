@@ -7,6 +7,8 @@ import json
 import os
 import shutil
 import sys
+import threading
+from http.server import ThreadingHTTPServer
 import uuid
 
 from PIL import Image
@@ -14,6 +16,7 @@ import tiktoken
 
 from client import Browser, Client, EXE, ROOT
 from scale import orders
+from workflows import EXPECTED, Site, trial
 
 
 # 仅复制本次临时浏览器的端点文件，不读取个人配置。
@@ -135,6 +138,14 @@ def run():
             shutil.copyfile(browser.file, folder / browser.file.name)
             result["auto" if label == kind else "ambiguous"] = discover(browser, root, "auto")
         result["selected"] = discover(browser, root, kind)
+    # 只跑 BloodTab 自己的本地工作流，不改动历史速度对比结果。
+    result["tasks"] = []
+    with ThreadingHTTPServer(("127.0.0.1", 0), Site) as server:
+        threading.Thread(target=server.serve_forever, daemon=True).start()
+        try:
+            trial(f"http://127.0.0.1:{server.server_port}/", "bt", 1, list(EXPECTED), result["tasks"])
+        finally:
+            server.shutdown()
     data = json.dumps(result, indent=2, ensure_ascii=False)
     print(data)
     (ROOT / ".playwright-mcp" / f"compat-{kind}-v02.json").write_text(data + "\n", encoding="utf8")
