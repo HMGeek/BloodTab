@@ -61,6 +61,8 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [测试方法](../
 
 [BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · 使用临时签名，未经 Apple 公证。
 
+[macOS 15 & 26 · Chrome + Edge · 32 次任务全部通过](https://github.com/HMGeek/BloodTab/actions/runs/52477622312)
+
 在 Chrome 打开 `chrome://inspect/#remote-debugging`，启用远程调试。在终端运行以下命令，重启 Codex，在 Chrome 中允许连接。
 
 ```bash

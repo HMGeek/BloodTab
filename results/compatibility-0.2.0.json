@@ -503,6 +503,184 @@
           {"round":1,"task":"theme","value":"night","ok":true,"ms":125.765}
         ]
       }
+    },
+    "26": {
+      "source": "https://github.com/HMGeek/BloodTab/actions/runs/52477622312/job/162345688590",
+      "archive_sha256": "a056a2834377bc3d1734b3f19622cc8717aebb829fc911071065d2077c988eac",
+      "Chrome": {
+        "compat": {
+          "browser": "Chrome/159.0.8154.59",
+          "exe": "1dbb49cbc3b75cd11a77ca528c8a72dd25b869a26ac3d5249e51eed098536483",
+          "tools": [
+            "list_pages",
+            "new_page",
+            "select_page",
+            "close_page",
+            "navigate_page",
+            "take_snapshot",
+            "take_screenshot",
+            "click",
+            "fill",
+            "press_key",
+            "wait_for",
+            "evaluate_script",
+            "hover",
+            "scroll",
+            "batch"
+          ],
+          "server": {
+            "name": "bloodtab",
+            "version": "0.2.0"
+          },
+          "peer_pages": "",
+          "peer_close": "[{'text': 'No leased page; use new_page', 'type': 'text'}]",
+          "background_fill": [
+            {
+              "action": "OK",
+              "state": "[\"hidden\",\"中文替换\"]"
+            },
+            {
+              "action": "OK",
+              "state": "[\"hidden\",\"\"]"
+            }
+          ],
+          "blocked": "[{'text': 'Target is disabled or covered', 'type': 'text'}]",
+          "events_while_covered": "[]",
+          "hover": "OK",
+          "nested_icon": "OK",
+          "disabled": "[{'text': 'Target is disabled or covered', 'type': 'text'}]",
+          "frame": "Inside",
+          "frame_click": "OK",
+          "shadow": "Shadow",
+          "shadow_click": "OK",
+          "events": "[\"button\",\"inside\",\"shadow\"]",
+          "readonly": "[{'text': 'Target is not focused and editable', 'type': 'text'}]",
+          "steps": "[{'text': 'Stopped at step 2 after 1 completed: Target is disabled or covered', 'type': 'text'}]",
+          "after_stop": "[\"中文输入\",\"untouched\",[\"button\",\"inside\",\"shadow\"]]",
+          "clear": "OK",
+          "cleared_value": "\"\"",
+          "second_result": "\"second\"",
+          "first_still_pending": true,
+          "first_result": "\"first\"",
+          "filtered": "1_1 textbox \"Query\"\n",
+          "former_uid": "[{'text': 'Unknown uid; take a fresh snapshot', 'type': 'text'}]",
+          "peer_events": "[]",
+          "delayed": "异步加载完成",
+          "scroll": "OK",
+          "offset": "540",
+          "crop": [
+            310,
+            121
+          ],
+          "tokens": {
+            "full": 24801,
+            "controls": 9914,
+            "target": 10
+          },
+          "order": "OK: 2 steps",
+          "receipt": "\"ORDER-1000\"",
+          "auto": "1* about:blank",
+          "ambiguous": "[{'text': 'Multiple debug profiles; set BLOODTAB_BROWSER=chrome or edge', 'type': 'text'}]",
+          "selected": "1* about:blank"
+        },
+        "rows": [
+          {"round":1,"task":"docs","value":"Ctrl + Shift + E","ok":true,"ms":509.473},
+          {"round":1,"task":"issues","value":["#211 Export timeout","#209 Offline sync","#212 Text clipping","#207 Keyboard focus"],"ok":true,"ms":40.713},
+          {"round":1,"task":"pages","value":[62,25,90,81,39,17,46,84,21,79,31,65],"ok":true,"ms":73.731},
+          {"round":1,"task":"fare","value":[["North",135],["Coast",129],["West",141]],"ok":true,"ms":16.132},
+          {"round":1,"task":"report","value":"1,284 visits","ok":true,"ms":705.225},
+          {"round":1,"task":"cart","value":["1 bag · 2 mugs · Shipping $0","$54"],"ok":true,"ms":170.842},
+          {"round":1,"task":"extract","value":[["Release 1","/release/1"],["Release 8","/release/8"],["Release 15","/release/15"],["Release 22","/release/22"],["Release 29","/release/29"],["Release 36","/release/36"],["Release 43","/release/43"],["Release 50","/release/50"],["Release 57","/release/57"]],"ok":true,"ms":2.633},
+          {"round":1,"task":"theme","value":"night","ok":true,"ms":115.074}
+        ]
+      },
+      "Edge": {
+        "compat": {
+          "browser": "Edg/159.0.4402.55",
+          "exe": "1dbb49cbc3b75cd11a77ca528c8a72dd25b869a26ac3d5249e51eed098536483",
+          "tools": [
+            "list_pages",
+            "new_page",
+            "select_page",
+            "close_page",
+            "navigate_page",
+            "take_snapshot",
+            "take_screenshot",
+            "click",
+            "fill",
+            "press_key",
+            "wait_for",
+            "evaluate_script",
+            "hover",
+            "scroll",
+            "batch"
+          ],
+          "server": {
+            "name": "bloodtab",
+            "version": "0.2.0"
+          },
+          "peer_pages": "",
+          "peer_close": "[{'text': 'No leased page; use new_page', 'type': 'text'}]",
+          "background_fill": [
+            {
+              "action": "OK",
+              "state": "[\"hidden\",\"中文替换\"]"
+            },
+            {
+              "action": "OK",
+              "state": "[\"hidden\",\"\"]"
+            }
+          ],
+          "blocked": "[{'text': 'Target is disabled or covered', 'type': 'text'}]",
+          "events_while_covered": "[]",
+          "hover": "OK",
+          "nested_icon": "OK",
+          "disabled": "[{'text': 'Target is disabled or covered', 'type': 'text'}]",
+          "frame": "Inside",
+          "frame_click": "OK",
+          "shadow": "Shadow",
+          "shadow_click": "OK",
+          "events": "[\"button\",\"inside\",\"shadow\"]",
+          "readonly": "[{'text': 'Target is not focused and editable', 'type': 'text'}]",
+          "steps": "[{'text': 'Stopped at step 2 after 1 completed: Target is disabled or covered', 'type': 'text'}]",
+          "after_stop": "[\"中文输入\",\"untouched\",[\"button\",\"inside\",\"shadow\"]]",
+          "clear": "OK",
+          "cleared_value": "\"\"",
+          "second_result": "\"second\"",
+          "first_still_pending": true,
+          "first_result": "\"first\"",
+          "filtered": "1_1 textbox \"Query\"\n",
+          "former_uid": "[{'text': 'Unknown uid; take a fresh snapshot', 'type': 'text'}]",
+          "peer_events": "[]",
+          "delayed": "异步加载完成",
+          "scroll": "OK",
+          "offset": "540",
+          "crop": [
+            310,
+            121
+          ],
+          "tokens": {
+            "full": 24801,
+            "controls": 9914,
+            "target": 10
+          },
+          "order": "OK: 2 steps",
+          "receipt": "\"ORDER-1000\"",
+          "auto": "1* about:blank",
+          "ambiguous": "[{'text': 'Multiple debug profiles; set BLOODTAB_BROWSER=chrome or edge', 'type': 'text'}]",
+          "selected": "1* about:blank"
+        },
+        "rows": [
+          {"round":1,"task":"docs","value":"Ctrl + Shift + E","ok":true,"ms":151.017},
+          {"round":1,"task":"issues","value":["#211 Export timeout","#209 Offline sync","#212 Text clipping","#207 Keyboard focus"],"ok":true,"ms":29.734},
+          {"round":1,"task":"pages","value":[62,25,90,81,39,17,46,84,21,79,31,65],"ok":true,"ms":22.228},
+          {"round":1,"task":"fare","value":[["North",135],["Coast",129],["West",141]],"ok":true,"ms":92.125},
+          {"round":1,"task":"report","value":"1,284 visits","ok":true,"ms":720.789},
+          {"round":1,"task":"cart","value":["1 bag · 2 mugs · Shipping $0","$54"],"ok":true,"ms":21.857},
+          {"round":1,"task":"extract","value":[["Release 1","/release/1"],["Release 8","/release/8"],["Release 15","/release/15"],["Release 22","/release/22"],["Release 29","/release/29"],["Release 36","/release/36"],["Release 43","/release/43"],["Release 50","/release/50"],["Release 57","/release/57"]],"ok":true,"ms":5.818},
+          {"round":1,"task":"theme","value":"night","ok":true,"ms":69.433}
+        ]
+      }
     }
   }
 }

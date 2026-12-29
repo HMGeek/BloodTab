@@ -61,6 +61,8 @@ Lors du test, Chrome a demandé une confirmation avec BloodTab et cinq avec Goog
 
 [BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · Signature ad hoc, sans notarisation Apple.
 
+[macOS 15 & 26 · Chrome + Edge · 32 tâches sur 32 réussies](https://github.com/HMGeek/BloodTab/actions/runs/52477622312)
+
 Activez le débogage à distance dans `chrome://inspect/#remote-debugging`. Exécutez les commandes dans Terminal, redémarrez Codex et autorisez la connexion dans Chrome.
 
 ```bash

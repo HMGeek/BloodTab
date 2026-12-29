@@ -61,6 +61,8 @@ Im Test fragte Chrome bei BloodTab einmal und bei Google fünfmal nach. Die Reak
 
 [BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · Ad-hoc-Signatur, ohne Apple-Notarisierung.
 
+[macOS 15 & 26 · Chrome + Edge · 32 von 32 Aufgaben erfolgreich](https://github.com/HMGeek/BloodTab/actions/runs/52477622312)
+
 Aktiviere das Remote-Debugging unter `chrome://inspect/#remote-debugging`. Führe die Befehle im Terminal aus, starte Codex neu und erlaube die Verbindung in Chrome.
 
 ```bash

@@ -61,6 +61,8 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [測定方法](../
 
 [BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · アドホック署名済み。Apple の公証は未取得です。
 
+[macOS 15 & 26 · Chrome + Edge · 全 32 件成功](https://github.com/HMGeek/BloodTab/actions/runs/52477622312)
+
 Chrome で `chrome://inspect/#remote-debugging` を開き、リモートデバッグを有効にします。ターミナルで以下を実行し、Codex を再起動して Chrome で接続を許可します。
 
 ```bash

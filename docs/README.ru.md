@@ -61,6 +61,8 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [Методика]
 
 [BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · Локальная подпись без нотариального заверения Apple.
 
+[macOS 15 & 26 · Chrome + Edge · 32 из 32 заданий выполнены](https://github.com/HMGeek/BloodTab/actions/runs/52477622312)
+
 Включите удалённую отладку на `chrome://inspect/#remote-debugging`. Выполните команды в Терминале, перезапустите Codex и разрешите подключение в Chrome.
 
 ```bash

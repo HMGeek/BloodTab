@@ -61,6 +61,8 @@ Neste teste, o BloodTab pediu autorização uma vez e o Google cinco. O tempo de
 
 [BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · Assinatura ad hoc, sem notarização da Apple.
 
+[macOS 15 & 26 · Chrome + Edge · 32 de 32 tarefas concluídas](https://github.com/HMGeek/BloodTab/actions/runs/52477622312)
+
 Ative a depuração remota em `chrome://inspect/#remote-debugging`. Execute os comandos no Terminal, reinicie o Codex e autorize a conexão no Chrome.
 
 ```bash

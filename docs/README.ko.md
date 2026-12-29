@@ -61,6 +61,8 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [측정 방법](..
 
 [BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · 임시 서명을 사용하며 Apple 공증을 받지 않았습니다.
 
+[macOS 15 & 26 · Chrome + Edge · 32건 모두 성공](https://github.com/HMGeek/BloodTab/actions/runs/52477622312)
+
 Chrome에서 `chrome://inspect/#remote-debugging`을 열고 원격 디버깅을 켜세요. 터미널에서 아래 명령을 실행하고 Codex를 다시 시작한 뒤 Chrome에서 연결을 허용하세요.
 
 ```bash

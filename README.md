@@ -61,6 +61,8 @@ In one test, five clients triggered one Chrome approval prompt with BloodTab and
 
 [BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · Ad hoc signed, without Apple notarization.
 
+[macOS 15 & 26 · Chrome + Edge · 32/32 tasks passed](https://github.com/HMGeek/BloodTab/actions/runs/52477622312)
+
 Enable remote debugging in Chrome at `chrome://inspect/#remote-debugging`. Run these commands in Terminal, restart Codex and approve the connection in Chrome.
 
 ```bash
