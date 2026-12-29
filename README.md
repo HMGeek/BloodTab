@@ -2,7 +2,7 @@
 
 让多个 AI 共用一条 Chrome 连接，各自操作自己的标签页。Windows 单文件，567 KiB。
 
-[下载 Windows x64 版（ZIP）](https://raw.githubusercontent.com/aaa1223aaa/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) · [测试方法](bench/README.md) · [原始数据](results)
+[下载 Windows x64 版（ZIP）](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) · [测试方法](bench/README.md) · [原始数据](results)
 
 ## 比 Google 官方 Chrome DevTools MCP 省多少？
 
