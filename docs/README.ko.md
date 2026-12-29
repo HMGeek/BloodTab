@@ -9,7 +9,7 @@ BloodTab은 [Blood](https://blood.so/)와 C++로 만든 568.5 KiB 크기의 Wind
 
 [![BloodTab · 소개 영상](agents.webp)](agents.mp4?raw=1)
 
-[소개 영상 · 0:34](agents.mp4?raw=1) · [4가지 작업 실시간 비교 · 0:12](tasks.mp4?raw=1) · [8개 작업 측정 결과](../bench/README.md#browser-tasks)
+[소개 영상 · 0:26](agents.mp4?raw=1) · [4가지 작업 실시간 비교 · 0:12](tasks.mp4?raw=1) · [8개 작업 측정 결과](../bench/README.md#browser-tasks)
 
 ## Google 공식 Chrome DevTools MCP와 비교
 

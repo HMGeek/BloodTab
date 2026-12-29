@@ -9,7 +9,7 @@ BloodTab 是以 [Blood](https://blood.so/) 和 C++ 開發的 Windows MCP 伺服�
 
 [![BloodTab · 宣傳片](agents.webp)](agents.mp4?raw=1)
 
-[宣傳片 · 0:34](agents.mp4?raw=1) · [4 項原速實錄 · 0:12](tasks.mp4?raw=1) · [8 項實測數據](../bench/README.md#browser-tasks)
+[宣傳片 · 0:26](agents.mp4?raw=1) · [4 項原速實錄 · 0:12](tasks.mp4?raw=1) · [8 項實測數據](../bench/README.md#browser-tasks)
 
 ## 與 Google 官方 Chrome DevTools MCP 比較
 
