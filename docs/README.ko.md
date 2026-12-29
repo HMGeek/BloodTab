@@ -5,7 +5,9 @@
 
 **Blood Browser로 바꿀 필요 없이 Google Chrome에서 BloodTab으로 AI 작업 속도를 높이세요.**
 
-BloodTab은 [Blood](https://blood.so/)와 C++로 만든 568.5 KiB 크기의 Windows용 MCP 서버입니다. 연결을 허용하면 여러 AI가 기존 로그인 상태를 공유하며 각자의 백그라운드 탭에서 작업합니다. Node.js는 필요 없습니다.
+BloodTab은 [Blood](https://blood.so/)와 C++로 만든 macOS 및 Windows용 MCP 서버입니다. 연결을 허용하면 여러 AI가 기존 로그인 상태를 공유하며 각자의 백그라운드 탭에서 작업합니다. Node.js는 필요 없습니다.
+
+[macOS 15+ · Apple Silicon · 573.8 KiB](#macos) · [Windows x64 · 631 KiB](#windows) · [실행 결과 · v0.2.0](../results/compatibility-0.2.0.json)
 
 [![BloodTab · 소개 영상](agents.webp)](agents.mp4?raw=1)
 
@@ -53,17 +55,41 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [측정 방법](..
 
 이번 테스트에서 승인 요청은 BloodTab 1회, Google 5회였습니다. 승인 시간은 측정에서 제외했습니다. 마지막 연결이 끊긴 뒤 약 10초 후 프로세스가 종료되며 재연결 시 승인이 다시 필요할 수 있습니다.
 
+<a id="macos"></a>
+
+## 시작하기 · macOS 15+ · Apple Silicon
+
+[BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · 임시 서명을 사용하며 Apple 공증을 받지 않았습니다.
+
+Chrome에서 `chrome://inspect/#remote-debugging`을 열고 원격 디버깅을 켜세요. 터미널에서 아래 명령을 실행하고 Codex를 다시 시작한 뒤 Chrome에서 연결을 허용하세요.
+
+```bash
+(
+  set -eu
+  dir="$HOME/.local/share/bloodtab/0.2.0"
+  mkdir -p "$dir"
+  cd "$dir"
+  curl -fsSL "https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz" -o bloodtab.tar.gz
+  echo "a056a2834377bc3d1734b3f19622cc8717aebb829fc911071065d2077c988eac  bloodtab.tar.gz" | shasum -a 256 -c -
+  tar -xzf bloodtab.tar.gz
+  codesign --verify --strict ./bloodtab
+  codex mcp add bloodtab --env BLOODTAB_BROWSER=chrome -- "$dir/bloodtab" mcp
+)
+```
+
+<a id="windows"></a>
+
 ## 시작하기 · Windows x64
 
 PowerShell에서 BloodTab을 다운로드하고 검증한 뒤 압축을 풉니다. 같은 창에서 아래 연결 방법 중 하나를 선택하세요.
 
 ```powershell
-$dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
+$dir = "$env:LOCALAPPDATA\BloodTab\0.2.0"
 & {
     $ErrorActionPreference = "Stop"
-    $zip = "$env:TEMP\BloodTab-0.1.1.zip"
-    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
+    $zip = "$env:TEMP\BloodTab-0.2.0.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "01d6ee1f7ff0c4feb26bbd7874744cbe186c559aa5b7a51d93758f7463cf536a") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
 }
 ```
@@ -97,7 +123,7 @@ Codex를 다시 시작하세요. 쿠키와 로그인 상태를 공유하므로 �
 <details>
 <summary>직접 다운로드 · 다른 MCP 클라이언트 설정</summary>
 
-[Windows x64 다운로드](https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
+[Windows x64 다운로드](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -118,10 +144,12 @@ Codex를 다시 시작하세요. 쿠키와 로그인 상태를 공유하므로 �
 | MCP | 설명 |
 |---|---|
 | `new_page` · `list_pages` · `select_page` · `close_page` | 백그라운드에서 탭을 열고 내 탭을 조회, 선택, 종료합니다. `all: true`로 보이는 다른 탭은 읽기 전용입니다. |
-| `navigate_page` · `wait_for` | 이동, 뒤로 가기, 새로고침 또는 본문 텍스트 대기. |
+| `navigate_page` · `wait_for` | 페이지, 동일 출처 프레임, 열린 Shadow DOM에서 텍스트를 기다립니다. |
 | `take_snapshot` · `take_screenshot` | 텍스트와 요소 ID를 읽고 표시 영역을 WebP, JPEG, PNG로 캡처합니다. |
+| `interactiveOnly` · `contains` · `clip` | 조작 가능한 요소와 텍스트를 필터링하거나 화면 일부를 캡처합니다. |
 | `click` · `fill` · `press_key` | 최신 UID로 입력하고 클릭하거나 단축키를 보냅니다. |
 | `evaluate_script` | 인자 없는 JavaScript 함수를 실행해 JSON을 반환합니다. |
+| `hover` · `scroll` · `batch` | 마우스를 올리거나 스크롤하고 최대 32단계를 실행합니다. 실패하면 중단합니다. |
 
 `new_page`와 `navigate_page`는 기본적으로 `DOMContentLoaded`까지 기다립니다. 이미지까지 기다리려면 `waitUntil: "load"`를 사용하세요. 기본 대기 시간은 15,000ms입니다.
 
@@ -132,10 +160,13 @@ Codex를 다시 시작하세요. 쿠키와 로그인 상태를 공유하므로 �
 | `BLOODTAB_PORT` | 기본값 9222인 로컬 전용 포트입니다. |
 | `BLOODTAB_ACTIVE_PORT` | Chrome 포트 파일 경로가 포트 번호보다 우선합니다. |
 | `BLOODTAB_GROUP` | 그룹과 주소가 같으면 연결을 공유합니다. 그룹이 달라도 로그인 상태는 공유합니다. |
+| `BLOODTAB_BROWSER` | `chrome` · `edge` · `auto`. 포트 파일과 포트 번호가 없을 때 사용합니다. `auto`는 프로필이 하나일 때만 연결합니다. |
 
 ## 소스 빌드
 
-Blood 0.0.25, Visual Studio 2022 C++ Build Tools, Windows SDK가 필요합니다. 저장소 루트에서 실행하세요.
+**macOS** · [Blood 0.0.25](https://github.com/anomalyco/blood/releases/tag/v0.0.25) + Xcode Command Line Tools · `bash build-macos.sh`
+
+**Windows** · Blood 0.0.25, Visual Studio 2022 C++ Build Tools, Windows SDK가 필요합니다. 저장소 루트에서 실행하세요.
 
 ```powershell
 .\build.cmd

@@ -5,7 +5,9 @@
 
 **Avec BloodTab, accélérez les tâches de votre agent IA dans Google Chrome sans passer à Blood Browser.**
 
-BloodTab est un serveur MCP pour Windows de 568,5 Kio écrit en [Blood](https://blood.so/) et C++. Une fois la connexion autorisée, chaque agent utilise vos sessions ouvertes dans ses propres onglets en arrière-plan. Aucun besoin de Node.js.
+BloodTab est un serveur MCP pour macOS et Windows écrit en [Blood](https://blood.so/) et C++. Une fois la connexion autorisée, chaque agent utilise vos sessions ouvertes dans ses propres onglets en arrière-plan. Aucun besoin de Node.js.
+
+[macOS 15+ · Apple Silicon · 573.8 KiB](#macos) · [Windows x64 · 631 KiB](#windows) · [Essais locaux · v0.2.0](../results/compatibility-0.2.0.json)
 
 [![BloodTab · Voir la démo](agents.webp)](agents.mp4?raw=1)
 
@@ -53,17 +55,41 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [Méthode de test]
 
 Lors du test, Chrome a demandé une confirmation avec BloodTab et cinq avec Google. Le délai de réponse est exclu. Le processus s’arrête après 10 s sans client. Chrome peut alors redemander l’accès.
 
+<a id="macos"></a>
+
+## Démarrage rapide · macOS 15+ · Apple Silicon
+
+[BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · Signature ad hoc, sans notarisation Apple.
+
+Activez le débogage à distance dans `chrome://inspect/#remote-debugging`. Exécutez les commandes dans Terminal, redémarrez Codex et autorisez la connexion dans Chrome.
+
+```bash
+(
+  set -eu
+  dir="$HOME/.local/share/bloodtab/0.2.0"
+  mkdir -p "$dir"
+  cd "$dir"
+  curl -fsSL "https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz" -o bloodtab.tar.gz
+  echo "a056a2834377bc3d1734b3f19622cc8717aebb829fc911071065d2077c988eac  bloodtab.tar.gz" | shasum -a 256 -c -
+  tar -xzf bloodtab.tar.gz
+  codesign --verify --strict ./bloodtab
+  codex mcp add bloodtab --env BLOODTAB_BROWSER=chrome -- "$dir/bloodtab" mcp
+)
+```
+
+<a id="windows"></a>
+
 ## Démarrage rapide · Windows x64
 
 Téléchargez, vérifiez et décompressez BloodTab dans PowerShell. Choisissez ensuite un mode de connexion dans la même fenêtre.
 
 ```powershell
-$dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
+$dir = "$env:LOCALAPPDATA\BloodTab\0.2.0"
 & {
     $ErrorActionPreference = "Stop"
-    $zip = "$env:TEMP\BloodTab-0.1.1.zip"
-    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
+    $zip = "$env:TEMP\BloodTab-0.2.0.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "01d6ee1f7ff0c4feb26bbd7874744cbe186c559aa5b7a51d93758f7463cf536a") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
 }
 ```
@@ -97,7 +123,7 @@ Redémarrez Codex. Les clients partagent les cookies et les sessions. Connectez 
 <details>
 <summary>Téléchargement manuel · Autres clients MCP</summary>
 
-[Télécharger pour Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
+[Télécharger pour Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -118,10 +144,12 @@ Redémarrez Codex. Les clients partagent les cookies et les sessions. Connectez 
 | MCP | Description |
 |---|---|
 | `new_page` · `list_pages` · `select_page` · `close_page` | Ouvrir en arrière-plan, lister, sélectionner et fermer ses onglets par identifiant. Les autres onglets affichés avec `all: true` sont en lecture seule. |
-| `navigate_page` · `wait_for` | Naviguer, revenir en arrière, actualiser ou attendre un texte dans le document principal. |
+| `navigate_page` · `wait_for` | Attendre du texte dans la page, les cadres de même origine ou le Shadow DOM ouvert. |
 | `take_snapshot` · `take_screenshot` | Lire le texte et les identifiants. Capturer la zone visible en WebP, JPEG ou PNG. |
+| `interactiveOnly` · `contains` · `clip` | Filtrer les contrôles et le texte ou capturer une zone visible. |
 | `click` · `fill` · `press_key` | Cliquer ou remplir un champ avec l’UID du dernier instantané. Envoyer une touche ou un raccourci. |
 | `evaluate_script` | Exécuter une fonction JavaScript sans argument et récupérer le résultat JSON. |
+| `hover` · `scroll` · `batch` | Survoler, faire défiler ou enchaîner jusqu’à 32 étapes. Arrêt à la première erreur. |
 
 `new_page` et `navigate_page` attendent `DOMContentLoaded` par défaut. Pour attendre les images, utilisez `waitUntil: "load"`. Délai par défaut de 15 000 ms.
 
@@ -132,10 +160,13 @@ Redémarrez Codex. Les clients partagent les cookies et les sessions. Connectez 
 | `BLOODTAB_PORT` | Port local, 9222 par défaut. Gardez-le privé. |
 | `BLOODTAB_ACTIVE_PORT` | Chemin du fichier de port de Chrome, prioritaire sur le numéro de port. |
 | `BLOODTAB_GROUP` | Même groupe et même adresse pour partager la connexion. Les groupes partagent les données du profil. |
+| `BLOODTAB_BROWSER` | `chrome` · `edge` · `auto`. Utilisé si aucun fichier ni numéro de port n’est indiqué. `auto` exige un seul profil détecté. |
 
 ## Compilation
 
-Blood 0.0.25, Visual Studio 2022 C++ Build Tools et Windows SDK sont requis. Depuis la racine du dépôt, exécutez la commande suivante.
+**macOS** · [Blood 0.0.25](https://github.com/anomalyco/blood/releases/tag/v0.0.25) + Xcode Command Line Tools · `bash build-macos.sh`
+
+**Windows** · Blood 0.0.25, Visual Studio 2022 C++ Build Tools et Windows SDK sont requis. Depuis la racine du dépôt, exécutez la commande suivante.
 
 ```powershell
 .\build.cmd

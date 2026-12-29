@@ -5,7 +5,9 @@
 
 **不用换 Blood Browser，保留谷歌浏览器，用 BloodTab 就能提速。**
 
-BloodTab 是用 [Blood](https://blood.so/) 和 C++ 写的 Windows MCP 服务，只有 568.5 KiB，无需 Node.js。授权后，多个 AI 可以沿用你的登录状态，各自在后台标签页里工作。
+BloodTab 是用 [Blood](https://blood.so/) 和 C++ 写的 MCP 服务，支持 macOS 和 Windows，无需 Node.js。授权后，多个 AI 可以沿用你的登录状态，各自在后台标签页里工作。
+
+[macOS 15+ · Apple Silicon · 573.8 KiB](#macos) · [Windows x64 · 631 KiB](#windows) · [本地实测 · v0.2.0](../results/compatibility-0.2.0.json)
 
 [![BloodTab · 宣传片](agents.zh-CN.webp)](agents.zh-CN.mp4?raw=1)
 
@@ -53,17 +55,41 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [测试方法](../
 
 这次实测中，BloodTab 弹了 1 次，Google 官方弹了 5 次。人工点击耗时不计入速度对比。最后一个客户端断开约 10 秒后，后台进程会退出。下次连接可能再次要求授权。
 
+<a id="macos"></a>
+
+## 快速开始 · macOS 15+ · Apple Silicon
+
+[BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · 使用临时签名，未经 Apple 公证。
+
+在 Chrome 打开 `chrome://inspect/#remote-debugging`，启用远程调试。在终端运行以下命令，重启 Codex，在 Chrome 中允许连接。
+
+```bash
+(
+  set -eu
+  dir="$HOME/.local/share/bloodtab/0.2.0"
+  mkdir -p "$dir"
+  cd "$dir"
+  curl -fsSL "https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz" -o bloodtab.tar.gz
+  echo "a056a2834377bc3d1734b3f19622cc8717aebb829fc911071065d2077c988eac  bloodtab.tar.gz" | shasum -a 256 -c -
+  tar -xzf bloodtab.tar.gz
+  codesign --verify --strict ./bloodtab
+  codex mcp add bloodtab --env BLOODTAB_BROWSER=chrome -- "$dir/bloodtab" mcp
+)
+```
+
+<a id="windows"></a>
+
 ## 快速开始 · Windows x64
 
 在 PowerShell 里下载、校验并解压 BloodTab。接着在同一个窗口里，任选下方一种连接方式。
 
 ```powershell
-$dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
+$dir = "$env:LOCALAPPDATA\BloodTab\0.2.0"
 & {
     $ErrorActionPreference = "Stop"
-    $zip = "$env:TEMP\BloodTab-0.1.1.zip"
-    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
+    $zip = "$env:TEMP\BloodTab-0.2.0.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "01d6ee1f7ff0c4feb26bbd7874744cbe186c559aa5b7a51d93758f7463cf536a") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
 }
 ```
@@ -97,7 +123,7 @@ codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 <details>
 <summary>手动下载 · 其他 MCP 客户端配置</summary>
 
-[下载 Windows x64 版](https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
+[下载 Windows x64 版](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -118,10 +144,12 @@ codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 | MCP | 说明 |
 |---|---|
 | `new_page` · `list_pages` · `select_page` · `close_page` | 默认后台新建，列出和切换自己的页面，按编号关闭。用 `all: true` 看到的其他页面只读。 |
-| `navigate_page` · `wait_for` | 跳转、后退或刷新，等待主页面出现指定文字。 |
+| `navigate_page` · `wait_for` | 等待页面、同源嵌入页或开放的 Shadow DOM 出现指定文字。 |
 | `take_snapshot` · `take_screenshot` | 读取文本和控件编号，截取可视区域，支持 WebP、JPEG 和 PNG。 |
+| `interactiveOnly` · `contains` · `clip` | 只看可操作控件、按文字筛选，或截取屏幕中的指定区域。 |
 | `click` · `fill` · `press_key` | 用最新快照里的 UID 填表、点击，或发送按键和组合键。 |
 | `evaluate_script` | 执行无参 JavaScript 函数，返回 JSON 结果。 |
+| `hover` · `scroll` · `batch` | 悬停、滚动或连续执行最多 32 步。某一步失败后立即停止。 |
 
 `new_page` 和 `navigate_page` 默认等到 `DOMContentLoaded`。需要等图片加载时用 `waitUntil: "load"`，就绪等待时间 `timeout` 默认 15,000 毫秒。
 
@@ -132,10 +160,13 @@ codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
 | `BLOODTAB_PORT` | 本地调试端口，默认 9222。请勿暴露到公网。 |
 | `BLOODTAB_ACTIVE_PORT` | Chrome 端口文件路径，优先于端口号。 |
 | `BLOODTAB_GROUP` | 同组且连接地址相同的客户端共用一条连接。不同组仍共享浏览器登录状态。 |
+| `BLOODTAB_BROWSER` | `chrome` · `edge` · `auto`. 未指定端口文件或端口时生效。`auto` 仅在找到一个调试配置时连接。 |
 
 ## 从源码构建
 
-需要 Blood 0.0.25、Visual Studio 2022 C++ Build Tools 和 Windows SDK。在仓库根目录运行。
+**macOS** · [Blood 0.0.25](https://github.com/anomalyco/blood/releases/tag/v0.0.25) + Xcode Command Line Tools · `bash build-macos.sh`
+
+**Windows** · 需要 Blood 0.0.25、Visual Studio 2022 C++ Build Tools 和 Windows SDK。在仓库根目录运行。
 
 ```powershell
 .\build.cmd

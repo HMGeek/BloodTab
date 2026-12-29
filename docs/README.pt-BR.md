@@ -5,7 +5,9 @@
 
 **Com o BloodTab, sua IA trabalha mais rápido no Google Chrome sem precisar trocar para o Blood Browser.**
 
-BloodTab é um servidor MCP de 568,5 KiB para Windows, escrito em [Blood](https://blood.so/) e C++. Com sua autorização, cada agente usa as sessões já abertas em suas próprias abas em segundo plano. Não exige Node.js.
+BloodTab é um servidor MCP para macOS e Windows, escrito em [Blood](https://blood.so/) e C++. Com sua autorização, cada agente usa as sessões já abertas em suas próprias abas em segundo plano. Não exige Node.js.
+
+[macOS 15+ · Apple Silicon · 573.8 KiB](#macos) · [Windows x64 · 631 KiB](#windows) · [Testes locais · v0.2.0](../results/compatibility-0.2.0.json)
 
 [![BloodTab · Ver demonstração](agents.webp)](agents.mp4?raw=1)
 
@@ -53,17 +55,41 @@ Chrome 159 · BloodTab 0.1.1 · Chrome DevTools MCP 1.15.0 · [Metodologia](../b
 
 Neste teste, o BloodTab pediu autorização uma vez e o Google cinco. O tempo de aprovação foi excluído. O processo termina cerca de 10 segundos após a última desconexão e pode pedir autorização de novo.
 
+<a id="macos"></a>
+
+## Primeiros passos · macOS 15+ · Apple Silicon
+
+[BloodTab 0.2.0 · macOS arm64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz) · Assinatura ad hoc, sem notarização da Apple.
+
+Ative a depuração remota em `chrome://inspect/#remote-debugging`. Execute os comandos no Terminal, reinicie o Codex e autorize a conexão no Chrome.
+
+```bash
+(
+  set -eu
+  dir="$HOME/.local/share/bloodtab/0.2.0"
+  mkdir -p "$dir"
+  cd "$dir"
+  curl -fsSL "https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-macos-arm64.tar.gz" -o bloodtab.tar.gz
+  echo "a056a2834377bc3d1734b3f19622cc8717aebb829fc911071065d2077c988eac  bloodtab.tar.gz" | shasum -a 256 -c -
+  tar -xzf bloodtab.tar.gz
+  codesign --verify --strict ./bloodtab
+  codex mcp add bloodtab --env BLOODTAB_BROWSER=chrome -- "$dir/bloodtab" mcp
+)
+```
+
+<a id="windows"></a>
+
 ## Primeiros passos · Windows x64
 
 Baixe, verifique e extraia o BloodTab no PowerShell. Na mesma janela, escolha uma das conexões abaixo.
 
 ```powershell
-$dir = "$env:LOCALAPPDATA\BloodTab\0.1.1"
+$dir = "$env:LOCALAPPDATA\BloodTab\0.2.0"
 & {
     $ErrorActionPreference = "Stop"
-    $zip = "$env:TEMP\BloodTab-0.1.1.zip"
-    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip" -OutFile $zip
-    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "eae85d263aea33f86e5034b6ad32814fe74f56cfdacc550a1c65992e21bccb49") { throw "SHA-256 mismatch" }
+    $zip = "$env:TEMP\BloodTab-0.2.0.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "01d6ee1f7ff0c4feb26bbd7874744cbe186c559aa5b7a51d93758f7463cf536a") { throw "SHA-256 mismatch" }
     Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
 }
 ```
@@ -97,7 +123,7 @@ Reinicie o Codex. Os clientes compartilham cookies e sessões. Conecte apenas ag
 <details>
 <summary>Download manual · Outros clientes MCP</summary>
 
-[Baixar para Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/e7836cacd6eda32969002509cbd5f29e084cdd72/BloodTab-v0.1.1-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
+[Baixar para Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/485a5fd12a88b414d998d649528df8c3bf3a81cb/BloodTab-v0.2.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -118,10 +144,12 @@ Reinicie o Codex. Os clientes compartilham cookies e sessões. Conecte apenas ag
 | MCP | Descrição |
 |---|---|
 | `new_page` · `list_pages` · `select_page` · `close_page` | Abra em segundo plano, liste, selecione e feche suas abas. As demais ficam em modo de leitura com `all: true`. |
-| `navigate_page` · `wait_for` | Navegue, volte, recarregue ou aguarde um texto no documento principal. |
+| `navigate_page` · `wait_for` | Aguarde texto na página, em frames de mesma origem ou no Shadow DOM aberto. |
 | `take_snapshot` · `take_screenshot` | Leia textos e IDs e capture a área visível em WebP, JPEG ou PNG. |
+| `interactiveOnly` · `contains` · `clip` | Filtre controles e texto ou capture uma parte da área visível. |
 | `click` · `fill` · `press_key` | Use o UID mais recente para preencher e clicar. Envie teclas ou atalhos. |
 | `evaluate_script` | Execute uma função JavaScript sem argumentos e receba JSON. |
+| `hover` · `scroll` · `batch` | Passe o mouse, role ou execute até 32 etapas. O primeiro erro interrompe o lote. |
 
 `new_page` e `navigate_page` aguardam `DOMContentLoaded` por padrão. Para esperar as imagens, use `waitUntil: "load"`. O tempo limite padrão é de 15.000 ms.
 
@@ -132,10 +160,13 @@ Reinicie o Codex. Os clientes compartilham cookies e sessões. Conecte apenas ag
 | `BLOODTAB_PORT` | Porta local privada, padrão 9222. |
 | `BLOODTAB_ACTIVE_PORT` | O caminho do arquivo do Chrome tem prioridade sobre a porta. |
 | `BLOODTAB_GROUP` | Mesmo grupo e destino compartilham a conexão. Grupos distintos compartilham as sessões do perfil. |
+| `BLOODTAB_BROWSER` | `chrome` · `edge` · `auto`. Usado quando não há arquivo de porta nem porta definida. `auto` exige um único perfil detectado. |
 
 ## Compilar
 
-Requer Blood 0.0.25, Visual Studio 2022 C++ Build Tools e Windows SDK. Execute na raiz do repositório.
+**macOS** · [Blood 0.0.25](https://github.com/anomalyco/blood/releases/tag/v0.0.25) + Xcode Command Line Tools · `bash build-macos.sh`
+
+**Windows** · Requer Blood 0.0.25, Visual Studio 2022 C++ Build Tools e Windows SDK. Execute na raiz do repositório.
 
 ```powershell
 .\build.cmd
