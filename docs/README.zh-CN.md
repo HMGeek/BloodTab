@@ -7,11 +7,11 @@
 
 BloodTab 是用 [Blood](https://blood.so/) 和 C++ 写的 Windows MCP 服务，只有 568.5 KiB，无需 Node.js。授权后，多个 AI 可以沿用你的登录状态，各自在后台标签页里工作。
 
-![分屏实录 · Chrome DevTools MCP vs BloodTab](orders.zh-CN.webp)
+[![BloodTab 中文演示 · 与 Google 官方 Chrome DevTools MCP 对比](bloodtab.zh-CN.webp)](bloodtab.zh-CN.mp4?raw=1)
 
-同一张订单表，双方各调用 40 次 MCP，保存 10 笔订单。视频是首轮原速实录。5 轮平均耗时从 **7.95 秒降到 0.80 秒**，减少了 **89.9%**。
+[中文宣传片 · 1080p · 36 秒](bloodtab.zh-CN.mp4?raw=1) · [10 笔订单原速对比 · 18 秒](sprint.zh-CN.mp4?raw=1) · [查看 5 轮数据](../bench/README.zh-CN.md#订单实录)
 
-[分屏实录 · 0:12](orders.zh-CN.mp4?raw=1) · [查看 5 轮数据](../bench/README.zh-CN.md#订单实录) · [中文演示视频 · 1080p · MP4 · 36 秒](bloodtab.zh-CN.mp4?raw=1)
+每轮保存 10 笔订单，双方各调用 40 次 MCP。短片展示首轮实录，5 轮平均耗时从 **7.95 秒降到 0.80 秒**，减少了 **89.9%**。
 
 ## 与 Google 官方 Chrome DevTools MCP 对比
 

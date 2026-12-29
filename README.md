@@ -7,11 +7,11 @@
 
 BloodTab is a 568.5 KiB Windows MCP server built with [Blood](https://blood.so/) and C++. Once you approve the connection, agents can use your existing sign-ins and work in their own background tabs. No Node.js required.
 
-![Side-by-side recording · Chrome DevTools MCP vs BloodTab](docs/orders.webp)
+[![BloodTab vs. Google Chrome DevTools MCP](docs/bloodtab.webp)](docs/bloodtab.mp4?raw=1)
 
-10 orders, 40 MCP calls per tool. The recording shows the first run. Across five runs, the average fell from **7.95 s to 0.80 s** (89.9% less time).
+[Watch the full demo · 1080p · 0:36](docs/bloodtab.mp4?raw=1) · [10 orders side by side · 0:18](docs/sprint.mp4?raw=1) · [All 5 runs](bench/README.md#order-recording)
 
-[Side-by-side recording · 0:12](docs/orders.mp4?raw=1) · [All 5 runs](bench/README.md#order-recording) · [Video with sound · 1080p · MP4 · 0:36](docs/bloodtab.mp4?raw=1)
+10 orders, 40 MCP calls per tool. The short clip shows the first run at normal speed. Across five runs, the average fell from **7.95 s to 0.80 s** (89.9% less time).
 
 ## BloodTab vs. Google Chrome DevTools MCP
 

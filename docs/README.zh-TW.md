@@ -7,11 +7,11 @@
 
 BloodTab 是以 [Blood](https://blood.so/) 和 C++ 開發的 Windows MCP 伺服器，只有 568.5 KiB，不需要 Node.js。授權後，多個 AI 可以沿用你的登入狀態，各自在背景分頁中工作。
 
-![並排錄影 · Chrome DevTools MCP vs BloodTab](orders.webp)
+[![BloodTab · 與 Google 官方 Chrome DevTools MCP 比較](bloodtab.webp)](bloodtab.mp4?raw=1)
 
-儲存 10 筆訂單，雙方各呼叫 MCP 40 次。影片為首輪原速錄影。5 輪平均耗時從 **7.95 秒降至 0.80 秒**，減少 **89.9%**。
+[有聲影片 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1) · [10 筆訂單原速比較 · 18 秒](sprint.mp4?raw=1) · [查看 5 輪結果](../bench/README.md#order-recording)
 
-[並排錄影 · 0:12](orders.mp4?raw=1) · [查看 5 輪結果](../bench/README.md#order-recording) · [有聲影片 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+儲存 10 筆訂單，雙方各呼叫 MCP 40 次。18 秒短片為首輪原速錄影。5 輪平均耗時從 **7.95 秒降至 0.80 秒**，減少 **89.9%**。
 
 ## 與 Google 官方 Chrome DevTools MCP 比較
 
