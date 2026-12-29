@@ -14,12 +14,8 @@ permissions:
   contents: read
 
 jobs:
-  mac:
-    strategy:
-      fail-fast: false
-      matrix:
-        runner: [macos-15, macos-26]
-    runs-on: ${{ matrix.runner }}
+  build:
+    runs-on: macos-15
     timeout-minutes: 12
     steps:
       - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
@@ -38,6 +34,14 @@ jobs:
         run: |
           blood check
           bash build-macos.sh
+      - name: Package
+        run: |
+          tar -czf BloodTab-v0.2.0-macos-arm64.tar.gz LICENSE THIRD_PARTY.md -C build bloodtab
+          shasum -a 256 BloodTab-v0.2.0-macos-arm64.tar.gz
+          mkdir -p unpacked
+          tar -xzf BloodTab-v0.2.0-macos-arm64.tar.gz -C unpacked
+          codesign --verify --strict unpacked/bloodtab
+          echo "BT_EXE=$PWD/unpacked/bloodtab" >> "$GITHUB_ENV"
       - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
         with:
           python-version: '3.12'
@@ -47,15 +51,46 @@ jobs:
         run: BT_BENCH_BROWSER=chrome python -u bench/compat.py
       - name: Edge
         run: BT_BENCH_BROWSER=edge python -u bench/compat.py
-      - name: Package
-        run: |
-          tar -czf BloodTab-v0.2.0-macos-arm64.tar.gz LICENSE THIRD_PARTY.md -C build bloodtab
-          shasum -a 256 BloodTab-v0.2.0-macos-arm64.tar.gz
       - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
         with:
-          name: BloodTab-${{ matrix.runner }}-arm64
+          name: BloodTab-macos-15-arm64
           path: |
             BloodTab-v0.2.0-macos-arm64.tar.gz
             .playwright-mcp/compat-*-v02.json
+          include-hidden-files: true
+          if-no-files-found: error
+
+  verify:
+    needs: build
+    runs-on: macos-26
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - uses: actions/download-artifact@37930b1c2abaa49bbe596cd826c3c89aef350131
+        with:
+          name: BloodTab-macos-15-arm64
+          path: package
+      - name: Verify macOS 15 package
+        run: |
+          cd package
+          shasum -a 256 BloodTab-v0.2.0-macos-arm64.tar.gz
+          tar -xzf BloodTab-v0.2.0-macos-arm64.tar.gz
+          codesign --verify --strict bloodtab
+          echo "BT_EXE=$PWD/bloodtab" >> "$GITHUB_ENV"
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install benchmark dependencies
+        run: python -m pip install -r bench/requirements.txt
+      - name: Chrome
+        run: BT_BENCH_BROWSER=chrome python -u bench/compat.py
+      - name: Edge
+        run: BT_BENCH_BROWSER=edge python -u bench/compat.py
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: BloodTab-macos-26-arm64
+          path: .playwright-mcp/compat-*-v02.json
           include-hidden-files: true
           if-no-files-found: error

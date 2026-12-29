@@ -51,6 +51,17 @@ def observe(browser):
         rows["peer_pages"] = b.call("list_pages")
         rows["peer_close"] = attempt(b, "close_page", pageId=1)
         b.call("new_page", url="about:blank")
+        # 在任何点击之前直接填后台标签，记录覆盖和清空后的实际值。
+        b.call("evaluate_script", function="""()=>{
+            document.body.innerHTML='<input aria-label="Background" value="original">';
+        }""")
+        field = uid(b.call("take_snapshot"), "Background")
+        rows["background_fill"] = []
+        for value in ("中文替换", ""):
+            action = attempt(b, "fill", uid=field, value=value)
+            state = b.call("evaluate_script", function="""()=>[
+                document.visibilityState, document.querySelector('input').value]""")
+            rows["background_fill"].append(dict(action=action, state=state))
         a.call("evaluate_script", function="""()=>{
             window.events=[];
             document.body.innerHTML='<button id="go"><span>Confirm</span></button>'

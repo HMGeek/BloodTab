@@ -192,7 +192,7 @@ struct Agent {
         throw runtime_error("Text timeout");
     }
 
-    // 检查目标当前状态，允许按钮内部的文字或图标，但拒绝无关遮挡层。
+    // 校验输入焦点和可编辑性，点击时允许按钮内部元素但拒绝无关遮挡。
     void validateTarget(int backend,int hit,bool fill){
         const char* group="bloodtab-action";
         // 临时对象只在当前标签页的本次操作内有效。
@@ -206,9 +206,17 @@ struct Agent {
             if(hit!=backend) args.push_back({{"objectId",resolve(hit)}});
             const char* check=R"JS(function(fill,hit){
                 if(!this.isConnected || this.matches(':disabled') || this.closest('[inert],[aria-disabled="true"]')) return false;
-                if(fill) return this.matches(':focus') && (this.isContentEditable ||
-                    (this.matches('input,textarea') && !this.readOnly &&
-                     !/^(button|checkbox|color|file|hidden|image|radio|range|reset|submit)$/.test(this.type)));
+                // 后台标签不匹配 :focus，按文档或影子根中的活动元素核对输入目标。
+                if(fill){
+                    if(this.getRootNode().activeElement!==this) return false;
+                    // 后台标签可能收不到全选快捷键，直接选中目标内容，再交给浏览器输入。
+                    if(this.isContentEditable) this.ownerDocument.getSelection().selectAllChildren(this);
+                    else if(this.matches('input,textarea') && !this.readOnly &&
+                        !/^(button|checkbox|color|file|hidden|image|radio|range|reset|submit)$/.test(this.type))
+                        this.select();
+                    else return false;
+                    return this.getRootNode().activeElement===this;
+                }
                 if(!hit) return true;
                 for(let node=hit;node;node=node.assignedSlot||node.parentNode||node.host){
                     if(node===this) return true;
@@ -238,13 +246,7 @@ struct Agent {
             string value=a.at("value");
             send("DOM.focus",node);
             validateTarget(ids.at(uid),ids.at(uid),true);
-#ifdef __APPLE__
-            key("Meta+A");
-#else
-            key("Control+A");
-#endif
-            if(value.empty()) key("Backspace");
-            else send("Input.insertText",{{"text",value}});
+            send("Input.insertText",{{"text",value}});
         }else{
             auto q=send("DOM.getBoxModel",node).at("model").at("border");
             int x=int(round((q.at(0).get<double>()+q.at(4).get<double>())/2));
