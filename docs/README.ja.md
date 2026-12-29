@@ -9,7 +9,7 @@ BloodTab は [Blood](https://blood.so/) と C++ で開発した 568.5 KiB の Wi
 
 [![BloodTab · 紹介動画](agents.webp)](agents.mp4?raw=1)
 
-[紹介動画 · 0:36](agents.mp4?raw=1) · [4つの操作を等速で比較 · 0:12](tasks.mp4?raw=1) · [8項目の測定結果](../bench/README.md#browser-tasks)
+[紹介動画 · 0:34](agents.mp4?raw=1) · [4つの操作を等速で比較 · 0:12](tasks.mp4?raw=1) · [8項目の測定結果](../bench/README.md#browser-tasks)
 
 ## Google 公式 Chrome DevTools MCP との比較
 
