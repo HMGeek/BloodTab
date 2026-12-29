@@ -1,0 +1,74 @@
+{
+  "chrome": "Chrome/159.0.8154.59",
+  "metric": "Sum of navigation and read times for ten pages, in milliseconds. Compare medians across four runs per tool.",
+  "page_ids": [
+    242276,
+    256234,
+    248637,
+    246344,
+    247881,
+    251108,
+    257223,
+    250243,
+    268925,
+    251173
+  ],
+  "runs": [
+    {
+      "tool": "BloodTab",
+      "version": "0.1.0",
+      "round": 1,
+      "ms": 4201.53,
+      "successful_reads": 10
+    },
+    {
+      "tool": "Chrome DevTools MCP",
+      "version": "1.15.0",
+      "round": 1,
+      "ms": 7014.26,
+      "successful_reads": 10
+    },
+    {
+      "tool": "Chrome DevTools MCP",
+      "version": "1.15.0",
+      "round": 2,
+      "ms": 7340.84,
+      "successful_reads": 10
+    },
+    {
+      "tool": "BloodTab",
+      "version": "0.1.0",
+      "round": 2,
+      "ms": 4447.47,
+      "successful_reads": 10
+    },
+    {
+      "tool": "BloodTab",
+      "version": "0.1.0",
+      "round": 3,
+      "ms": 3522.88,
+      "successful_reads": 10
+    },
+    {
+      "tool": "Chrome DevTools MCP",
+      "version": "1.15.0",
+      "round": 3,
+      "ms": 7204.51,
+      "successful_reads": 10
+    },
+    {
+      "tool": "Chrome DevTools MCP",
+      "version": "1.15.0",
+      "round": 4,
+      "ms": 7419.25,
+      "successful_reads": 10
+    },
+    {
+      "tool": "BloodTab",
+      "version": "0.1.0",
+      "round": 4,
+      "ms": 3263.71,
+      "successful_reads": 10
+    }
+  ]
+}

@@ -3,9 +3,9 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · **繁體中文** · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-多個 AI 共用一條 Chrome 連線，各自操作自己的分頁。
+**多個 AI 共用一條 Chrome 連線，各自操作自己的分頁。**
 
-**[下載 Windows x64 版](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip)** · 567 KiB EXE · [測試方法](../bench/README.zh-CN.md) · [原始資料](../results/)
+讓 AI 操作 Chrome 的 Windows MCP 伺服器。以 Blood 和 C++ 編寫，執行檔僅 567 KiB，無需 Node.js。
 
 ## 與 Google 官方 Chrome DevTools MCP 比較
 
@@ -17,19 +17,59 @@
 
 在同一個含 250 筆訂單的測試頁面上，雙方各執行 30 次，全數成功。耗時取平均值，記憶體用量不含 Chrome。
 
-## 快速開始
+**[讀取 4399 的 10 個遊戲介紹頁](../results/4399.json)** · Google 7.27 s → BloodTab 3.86 s · **−3.41 s (−46.9%)**
 
-解壓縮至 `C:\Tools\BloodTab`，在 PowerShell 中使用獨立設定檔啟動 Chrome，再將 BloodTab 加入 Codex。請依安裝位置調整路徑。
+雙方交替測試各 4 輪，取每輪瀏覽 10 個固定網址並讀取標題、路徑與簡介的總耗時中位數。80 次結果均相符，不含遊戲啟動及模型推論時間。
+
+Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [測試方法](../bench/README.zh-CN.md) · [原始資料](../results/)
+
+### 5 個 AI 同時連線時要授權幾次？
+
+本次測試中，BloodTab 顯示 1 次授權提示，Google 官方顯示 5 次。速度比較不含人工授權時間。最後一個用戶端中斷連線約 10 秒後，背景程式會結束，再次連線可能需要重新授權。
+
+## 快速開始 · Windows x64
+
+在 PowerShell 執行下列命令，自動下載、驗證並解壓縮 BloodTab。接著在同一個視窗將它加入 Codex，只需一次。
+
+```powershell
+$dir = "$env:LOCALAPPDATA\BloodTab\0.1.0"
+& {
+    $ErrorActionPreference = "Stop"
+    $zip = "$env:TEMP\BloodTab-0.1.0.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "42cf081a2c3fe1f99c1af1b76db1eab9f498a6cec972e3ad9ccca6aa2ba0a081") { throw "SHA-256 mismatch" }
+    Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
+    codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
+}
+```
+
+需要啟動專用 Chrome 時執行此命令，請依安裝位置調整路徑。
 
 ```powershell
 & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 "--user-data-dir=$env:LOCALAPPDATA\BloodTab-Chrome"
-codex mcp add bloodtab -- C:\Tools\BloodTab\bloodtab.exe mcp
 ```
 
 重新啟動 Codex。各用戶端共用 Cookie 和登入狀態，請只連接受信任的 AI。
 
+**試試這句話**
+
+> 在背景開啟 example.com，讀出標題，擷取 WebP 畫面，最後只關閉剛開啟的分頁。
+
 <details>
-<summary>其他 MCP 用戶端設定</summary>
+<summary>連線至已開啟的 Chrome</summary>
+
+在 `chrome://inspect/#remote-debugging` 開啟遠端偵錯。將路徑改為實際的 DevToolsActivePort 檔案，改用下方命令註冊，首次連線時在 Chrome 中確認授權。
+
+```powershell
+codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort" -- "$dir\bloodtab.exe" mcp
+```
+
+</details>
+
+<details>
+<summary>手動下載 · 其他 MCP 用戶端設定</summary>
+
+[下載 Windows x64 版](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -44,5 +84,31 @@ codex mcp add bloodtab -- C:\Tools\BloodTab\bloodtab.exe mcp
 ```
 
 </details>
+
+## 工具用法
+
+| MCP | 說明 |
+|---|---|
+| `new_page` · `list_pages` · `select_page` · `close_page` | 在背景開啟分頁，列出及切換自己的分頁，依編號關閉。`all: true` 顯示的其他分頁僅供檢視。 |
+| `navigate_page` · `wait_for` | 前往網址、返回或重新整理，等待主頁面出現指定文字。 |
+| `take_snapshot` · `take_screenshot` | 讀取文字和控制項編號，擷取可視區域，支援 WebP、JPEG 和 PNG。 |
+| `click` · `fill` · `press_key` | 使用最新快照的 UID 填寫欄位、點擊或傳送按鍵組合。 |
+| `evaluate_script` | 執行無參數 JavaScript 函式並傳回 JSON 結果。 |
+
+## 連線設定
+
+| 連線設定 | 說明 |
+|---|---|
+| `BLOODTAB_PORT` | 本機偵錯連接埠，預設為 9222。請勿對外開放。 |
+| `BLOODTAB_ACTIVE_PORT` | Chrome 連接埠檔案路徑，優先於連接埠號碼。 |
+| `BLOODTAB_GROUP` | 相同群組與端點共用連線。不同群組仍共用瀏覽器登入狀態。 |
+
+## 從原始碼建置
+
+需要 Blood 0.0.25、Visual Studio 2022 C++ Build Tools 和 Windows SDK。在儲存庫根目錄執行。
+
+```powershell
+.\build.cmd
+```
 
 [MIT](../LICENSE) · [第三方授權](../THIRD_PARTY.md)

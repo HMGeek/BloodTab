@@ -3,9 +3,9 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · **한국어**<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · [Русский](README.ru.md)
 
-여러 AI 에이전트가 Chrome 연결 하나를 공유하고 각자 자신의 탭을 제어합니다.
+**여러 AI 에이전트가 Chrome 연결 하나를 공유하고 각자 자신의 탭을 제어합니다.**
 
-**[Windows x64 다운로드](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip)** · 567 KiB EXE · [측정 방법](../bench/README.md) · [원본 데이터](../results/)
+Blood와 C++로 만든 Windows용 Chrome MCP 서버입니다. 실행 파일은 567 KiB이며 Node.js가 필요 없습니다.
 
 ## Google 공식 Chrome DevTools MCP와 비교
 
@@ -17,19 +17,59 @@
 
 주문 250건이 있는 동일한 테스트 페이지에서 두 도구 모두 30회 전부 성공했습니다. 시간은 평균값이며 메모리 사용량에서 Chrome은 제외했습니다.
 
-## 시작하기
+**[4399 게임 소개 페이지 10개 읽기](../results/4399.json)** · Google 7.27 s → BloodTab 3.86 s · **−3.41 s (−46.9%)**
 
-`C:\Tools\BloodTab`에 압축을 풉니다. PowerShell에서 별도 프로필로 Chrome을 실행하고 BloodTab을 Codex에 등록합니다. 설치 위치에 맞게 경로를 수정하세요.
+고정 URL 10개의 제목, 경로, 설명을 읽는 총시간의 중앙값입니다. 각 도구를 번갈아 4회 실행해 80개 결과가 모두 일치했습니다. 게임 실행 및 모델 추론 시간은 제외했습니다.
+
+Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [측정 방법](../bench/README.md) · [원본 데이터](../results/)
+
+### 클라이언트 5개 동시 연결
+
+이번 테스트에서 승인 요청은 BloodTab 1회, Google 5회였습니다. 승인 시간은 측정에서 제외했습니다. 마지막 연결이 끊긴 뒤 약 10초 후 프로세스가 종료되며 재연결 시 승인이 다시 필요할 수 있습니다.
+
+## 시작하기 · Windows x64
+
+PowerShell에서 다음 명령으로 다운로드, 검증, 압축 해제를 진행하세요. 같은 창에서 Codex에 한 번만 등록하면 됩니다.
+
+```powershell
+$dir = "$env:LOCALAPPDATA\BloodTab\0.1.0"
+& {
+    $ErrorActionPreference = "Stop"
+    $zip = "$env:TEMP\BloodTab-0.1.0.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "42cf081a2c3fe1f99c1af1b76db1eab9f498a6cec972e3ad9ccca6aa2ba0a081") { throw "SHA-256 mismatch" }
+    Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
+    codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
+}
+```
+
+전용 Chrome을 시작할 때 실행하세요. 필요한 경우 경로를 변경하세요.
 
 ```powershell
 & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 "--user-data-dir=$env:LOCALAPPDATA\BloodTab-Chrome"
-codex mcp add bloodtab -- C:\Tools\BloodTab\bloodtab.exe mcp
 ```
 
 Codex를 다시 시작하세요. 쿠키와 로그인 상태를 공유하므로 신뢰하는 에이전트만 연결하세요.
 
+**사용 예시**
+
+> 백그라운드에서 example.com을 열고 제목을 읽은 뒤 WebP 스크린샷을 찍고 방금 연 탭만 닫아 줘.
+
 <details>
-<summary>다른 MCP 클라이언트 설정</summary>
+<summary>실행 중인 Chrome 연결</summary>
+
+`chrome://inspect/#remote-debugging`에서 원격 디버깅을 켜세요. 기본 등록 명령 대신 실제 DevToolsActivePort 경로를 지정한 아래 명령을 실행하고 Chrome에서 승인하세요.
+
+```powershell
+codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort" -- "$dir\bloodtab.exe" mcp
+```
+
+</details>
+
+<details>
+<summary>직접 다운로드 · 다른 MCP 클라이언트 설정</summary>
+
+[Windows x64 다운로드](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -44,5 +84,31 @@ Codex를 다시 시작하세요. 쿠키와 로그인 상태를 공유하므로 �
 ```
 
 </details>
+
+## 도구
+
+| MCP | 설명 |
+|---|---|
+| `new_page` · `list_pages` · `select_page` · `close_page` | 백그라운드에서 탭을 열고 내 탭을 조회, 선택, 종료합니다. `all: true`로 보이는 다른 탭은 읽기 전용입니다. |
+| `navigate_page` · `wait_for` | 이동, 뒤로 가기, 새로고침 또는 본문 텍스트 대기. |
+| `take_snapshot` · `take_screenshot` | 텍스트와 요소 ID를 읽고 표시 영역을 WebP, JPEG, PNG로 캡처합니다. |
+| `click` · `fill` · `press_key` | 최신 UID로 입력하고 클릭하거나 단축키를 보냅니다. |
+| `evaluate_script` | 인자 없는 JavaScript 함수를 실행해 JSON을 반환합니다. |
+
+## 연결 설정
+
+| 연결 설정 | 설명 |
+|---|---|
+| `BLOODTAB_PORT` | 기본값 9222인 로컬 전용 포트입니다. |
+| `BLOODTAB_ACTIVE_PORT` | Chrome 포트 파일 경로가 포트 번호보다 우선합니다. |
+| `BLOODTAB_GROUP` | 그룹과 주소가 같으면 연결을 공유합니다. 그룹이 달라도 로그인 상태는 공유합니다. |
+
+## 소스 빌드
+
+Blood 0.0.25, Visual Studio 2022 C++ Build Tools, Windows SDK가 필요합니다. 저장소 루트에서 실행하세요.
+
+```powershell
+.\build.cmd
+```
 
 [MIT](../LICENSE) · [타사 라이선스](../THIRD_PARTY.md)

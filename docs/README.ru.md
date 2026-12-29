@@ -3,9 +3,9 @@
 [English](../README.md) · [简体中文](README.zh-CN.md) · [繁體中文](README.zh-TW.md) · [日本語](README.ja.md) · [한국어](README.ko.md)<br>
 [Español](README.es.md) · [Português](README.pt-BR.md) · [Français](README.fr.md) · [Deutsch](README.de.md) · **Русский**
 
-Несколько ИИ-агентов используют одно подключение к Chrome. Каждый управляет своими вкладками.
+**Несколько ИИ-агентов используют одно подключение к Chrome. Каждый управляет своими вкладками.**
 
-**[Скачать для Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip)** · 567 KiB EXE · [Методика](../bench/README.md) · [Исходные данные](../results/)
+MCP-сервер для Chrome под Windows. Один файл размером 567 KiB, написанный на Blood и C++. Node.js не нужен.
 
 ## Сравнение с Chrome DevTools MCP от Google
 
@@ -17,19 +17,59 @@
 
 Оба инструмента успешно прошли все 30 запусков на одной странице с 250 заказами. Время усреднено. Память Chrome не учитывалась.
 
-## Быстрый старт
+**[Чтение 10 страниц игр на 4399](../results/4399.json)** · Google 7,27 s → BloodTab 3,86 s · **−3,41 s (−46,9%)**
 
-Распакуйте архив в `C:\Tools\BloodTab`. В PowerShell запустите Chrome с отдельным профилем и добавьте BloodTab в Codex. При необходимости измените пути.
+Медиана четырёх чередующихся запусков для каждого инструмента. На десяти фиксированных страницах читали заголовок, путь и описание. Результаты всех 80 чтений совпали. Время запуска игр и работы модели исключено.
+
+Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [Методика](../bench/README.md) · [Исходные данные](../results/)
+
+### Сколько запросов покажет Chrome для пяти агентов?
+
+В тесте Chrome запросил разрешение один раз с BloodTab и пять раз с Google. Время ответа пользователя не учитывалось. Через 10 секунд без клиентов процесс завершается. Chrome может снова запросить доступ.
+
+## Быстрый старт · Windows x64
+
+В PowerShell скачайте, проверьте и распакуйте BloodTab. В том же окне один раз зарегистрируйте его в Codex.
+
+```powershell
+$dir = "$env:LOCALAPPDATA\BloodTab\0.1.0"
+& {
+    $ErrorActionPreference = "Stop"
+    $zip = "$env:TEMP\BloodTab-0.1.0.zip"
+    Invoke-WebRequest -UseBasicParsing "https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip" -OutFile $zip
+    if ((Get-FileHash $zip -Algorithm SHA256).Hash -ne "42cf081a2c3fe1f99c1af1b76db1eab9f498a6cec972e3ad9ccca6aa2ba0a081") { throw "SHA-256 mismatch" }
+    Expand-Archive -LiteralPath $zip -DestinationPath $dir -Force
+    codex mcp add bloodtab -- "$dir\bloodtab.exe" mcp
+}
+```
+
+Запустите Chrome с отдельным профилем. При необходимости измените путь.
 
 ```powershell
 & "$env:ProgramFiles\Google\Chrome\Application\chrome.exe" --remote-debugging-port=9222 "--user-data-dir=$env:LOCALAPPDATA\BloodTab-Chrome"
-codex mcp add bloodtab -- C:\Tools\BloodTab\bloodtab.exe mcp
 ```
 
 Перезапустите Codex. Клиенты используют общие cookie и сеансы входа. Подключайте только доверенных агентов.
 
+**Попробуйте**
+
+> Открой example.com в фоновой вкладке, прочитай заголовок, сделай снимок в WebP и закрой только эту вкладку.
+
 <details>
-<summary>Другие клиенты MCP</summary>
+<summary>Подключиться к открытому Chrome</summary>
+
+Включите удалённую отладку на `chrome://inspect/#remote-debugging`. Вместо обычной команды регистрации используйте эту, указав путь к DevToolsActivePort. Подтвердите запрос Chrome.
+
+```powershell
+codex mcp add bloodtab --env "BLOODTAB_ACTIVE_PORT=$env:LOCALAPPDATA\Google\Chrome\User Data\DevToolsActivePort" -- "$dir\bloodtab.exe" mcp
+```
+
+</details>
+
+<details>
+<summary>Скачать вручную · Другие клиенты MCP</summary>
+
+[Скачать для Windows x64](https://raw.githubusercontent.com/HMGeek/BloodTab/9b53cb04a39b6272dbcc75ce5838d95f8a745b44/BloodTab-v0.1.0-windows-x64.zip) → `C:\Tools\BloodTab\bloodtab.exe`
 
 ```json
 {
@@ -44,5 +84,31 @@ codex mcp add bloodtab -- C:\Tools\BloodTab\bloodtab.exe mcp
 ```
 
 </details>
+
+## Инструменты
+
+| MCP | Описание |
+|---|---|
+| `new_page` · `list_pages` · `select_page` · `close_page` | Открыть вкладку в фоне, вывести список своих вкладок, выбрать или закрыть по ID. Чужие вкладки с `all: true` доступны только для чтения. |
+| `navigate_page` · `wait_for` | Перейти по адресу, вернуться назад, обновить страницу или дождаться текста в основном документе. |
+| `take_snapshot` · `take_screenshot` | Получить текст и ID элементов. Снять видимую область в WebP, JPEG или PNG. |
+| `click` · `fill` · `press_key` | Нажать на элемент или заполнить поле по UID из последнего снимка. Отправить клавишу или сочетание клавиш. |
+| `evaluate_script` | Выполнить функцию JavaScript без аргументов и получить результат в JSON. |
+
+## Подключение
+
+| Подключение | Описание |
+|---|---|
+| `BLOODTAB_PORT` | Локальный порт, по умолчанию 9222. Не открывайте доступ извне. |
+| `BLOODTAB_ACTIVE_PORT` | Путь к файлу порта Chrome. Имеет приоритет над номером порта. |
+| `BLOODTAB_GROUP` | Для общей связи нужны одинаковые группа и адрес. Данные профиля общие и для разных групп. |
+
+## Сборка из исходников
+
+Нужны Blood 0.0.25, Visual Studio 2022 C++ Build Tools и Windows SDK. Выполните в корне репозитория.
+
+```powershell
+.\build.cmd
+```
 
 [MIT](../LICENSE) · [Сторонние лицензии](../THIRD_PARTY.md)
