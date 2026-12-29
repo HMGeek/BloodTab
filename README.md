@@ -21,9 +21,12 @@ A Windows MCP server for Chrome. One 567 KiB executable, built with Blood and C+
 
 Both tools completed all 30 runs on the same 250-row test page. Times are averages. Memory excludes Chrome.
 
-**[Read 10 live 4399 game pages](results/4399.json)** · Google 7.27 s → BloodTab 3.86 s · **−3.41 s (−46.9%)**
+| [Read 10 live 4399 game pages](bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab |
+|---|---:|---:|
+| Successful reads | 100/100 | 98/100 |
+| Total time | 87.27 s | 95.92 s |
 
-Four alternating rounds per tool. Median time to navigate to 10 fixed URLs and extract the title, path and description. All 80 reads matched. Game startup and model inference were excluded.
+10 paired rounds with separate Chrome profiles. Total time includes failed reads and network waits. The tools completed different numbers of reads, so no speedup is claimed.
 
 Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [Benchmarks](bench/README.md) · [Raw data](results/)
 

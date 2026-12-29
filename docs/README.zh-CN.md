@@ -21,9 +21,12 @@ BloodTab 是让 AI 操作 Chrome 的 Windows MCP 服务。它用 Blood 和 C++ �
 
 同一张 250 行订单测试页，双方各跑 30 次，全部成功。耗时取平均值，内存不含 Chrome。
 
-**[读取 4399 的 10 个游戏详情页](../results/4399.json)** · Google 7.27 s → BloodTab 3.86 s · **−3.41 s (−46.9%)**
+| [读取 4399 的 10 个游戏详情页](../bench/README.zh-CN.md#4399-公开网页复测) | Chrome DevTools MCP | BloodTab |
+|---|---:|---:|
+| 成功读取 | 100/100 | 98/100 |
+| 总耗时 | 87.27 s | 95.92 s |
 
-双方各交替跑 4 轮，取每轮打开 10 个固定链接并读取标题、路径和简介的总耗时中位数。80 次读取的结果全部一致，不含游戏启动和模型思考时间。
+双方各用独立的 Chrome 配置，配对跑了 10 轮。总耗时包含网络等待和失败的尝试。两边成功次数不同，不计算提速比例。
 
 Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [测试方法](../bench/README.zh-CN.md) · [原始数据](../results/)
 

@@ -21,9 +21,12 @@ MCP-Server für Chrome unter Windows. Eine 567 KiB große Datei, geschrieben in 
 
 Beide Werkzeuge haben alle 30 Durchläufe auf derselben Testseite mit 250 Bestellungen abgeschlossen. Die Zeiten sind Mittelwerte. Der Speicherbedarf von Chrome ist ausgenommen.
 
-**[10 Spielseiten auf 4399 lesen](../results/4399.json)** · Google 7,27 s → BloodTab 3,86 s · **−3,41 s (−46,9%)**
+| [10 Spielseiten auf 4399 lesen](../bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab |
+|---|---:|---:|
+| Erfolgreiche Abrufe | 100/100 | 98/100 |
+| Gesamtzeit | 87,27 s | 95,92 s |
 
-Median aus vier abwechselnden Durchläufen je Tool. Jeweils zehn feste URLs öffnen und Titel, Pfad und Beschreibung lesen. Alle 80 Abrufe stimmten überein. Ohne Spielstart und Modelllaufzeit.
+10 Durchgänge mit getrennten Chrome-Profilen. Die Gesamtzeit umfasst Netzwerkwartezeiten und fehlgeschlagene Versuche. Wegen der unterschiedlichen Erfolgszahlen geben wir keinen prozentualen Zeitgewinn an.
 
 Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [Testverfahren](../bench/README.md) · [Rohdaten](../results/)
 

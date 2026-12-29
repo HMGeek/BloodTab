@@ -21,9 +21,12 @@ Servidor MCP para Chrome no Windows, escrito em Blood e C++. Executável de 567 
 
 As duas ferramentas concluíram as 30 execuções na mesma página de teste com 250 pedidos. Os tempos são médias. O consumo de memória exclui o Chrome.
 
-**[Ler 10 páginas de jogos do 4399](../results/4399.json)** · Google 7,27 s → BloodTab 3,86 s · **−3,41 s (−46,9%)**
+| [Ler 10 páginas de jogos do 4399](../bench/README.md#4399-live-pages) | Chrome DevTools MCP | BloodTab |
+|---|---:|---:|
+| Leituras concluídas | 100/100 | 98/100 |
+| Tempo total | 87,27 s | 95,92 s |
 
-Mediana de quatro rodadas alternadas por ferramenta para ler título, caminho e descrição de 10 URLs fixas. As 80 leituras coincidiram. Excluímos a inicialização do jogo e a inferência.
+10 rodadas pareadas com perfis separados do Chrome. O tempo total inclui a espera pela rede e as tentativas que falharam. Como o número de leituras bem-sucedidas difere, não calculamos o ganho percentual.
 
 Chrome 159 · BloodTab 0.1.0 · Chrome DevTools MCP 1.15.0 · [Metodologia](../bench/README.md) · [Dados brutos](../results/)
 
