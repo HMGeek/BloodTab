@@ -7,6 +7,10 @@
 
 Serveur MCP pour Chrome sous Windows. Un exécutable de 567 KiB écrit en Blood et C++, sans Node.js.
 
+![BloodTab · Comparaison avec Chrome DevTools MCP de Google](bloodtab.webp)
+
+[Vidéo avec son · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+
 ## Comparaison avec Chrome DevTools MCP de Google
 
 | Tâche | Google | BloodTab | Gain |

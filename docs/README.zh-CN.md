@@ -7,6 +7,10 @@
 
 BloodTab 是让 AI 操作 Chrome 的 Windows MCP 服务。它用 Blood 和 C++ 编写，只有一个 567 KiB 的可执行文件，无需 Node.js。
 
+![BloodTab · 与 Google 官方 Chrome DevTools MCP 对比](bloodtab.webp)
+
+[有声视频 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+
 ## 与 Google 官方 Chrome DevTools MCP 对比
 
 | 测试项目 | Google | BloodTab | 节省 |

@@ -7,6 +7,10 @@
 
 Blood と C++ で開発した Windows 用 Chrome MCP サーバーです。実行ファイルは 567 KiB で、Node.js は不要です。
 
+![BloodTab · Google 公式 Chrome DevTools MCP との比較](bloodtab.webp)
+
+[音声付き動画 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+
 ## Google 公式 Chrome DevTools MCP との比較
 
 | 測定項目 | Google | BloodTab | 削減量 |

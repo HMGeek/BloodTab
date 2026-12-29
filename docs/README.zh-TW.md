@@ -7,6 +7,10 @@
 
 讓 AI 操作 Chrome 的 Windows MCP 伺服器。以 Blood 和 C++ 編寫，執行檔僅 567 KiB，無需 Node.js。
 
+![BloodTab · 與 Google 官方 Chrome DevTools MCP 比較](bloodtab.webp)
+
+[有聲影片 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+
 ## 與 Google 官方 Chrome DevTools MCP 比較
 
 | 測試項目 | Google | BloodTab | 節省 |

@@ -7,6 +7,10 @@
 
 Blood와 C++로 만든 Windows용 Chrome MCP 서버입니다. 실행 파일은 567 KiB이며 Node.js가 필요 없습니다.
 
+![BloodTab · Google 공식 Chrome DevTools MCP와 비교](bloodtab.webp)
+
+[소리가 있는 영상 · 1080p · MP4 · 0:36](bloodtab.mp4?raw=1)
+
 ## Google 공식 Chrome DevTools MCP와 비교
 
 | 측정 항목 | Google | BloodTab | 절감량 |
