@@ -1,5 +1,9 @@
 Package {
  name: "bloodtab"
- version: "0.1.1"
- ffi: Ffi { symbols: ["bt_*"], windows: Link { lib_dirs: ["build"], libs: ["bridge", "winhttp", "advapi32"] } }
+ version: "0.2.0"
+ ffi: Ffi {
+  symbols: ["bt_*"]
+  windows: Link { lib_dirs: ["build"], libs: ["bridge", "winhttp", "advapi32"] }
+  macos: Link { lib_dirs: ["build"], libs: ["bridge", "c++", "objc"], frameworks: ["Foundation"] }
+ }
 }

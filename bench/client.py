@@ -8,15 +8,41 @@ import threading
 import time
 import urllib.request
 import uuid
+import sys
 
 import websocket
 
 ROOT = Path(__file__).resolve().parents[1]
-EXE = Path(os.getenv("BT_EXE", ROOT / "build/bloodtab.exe")).resolve()
+EXE = Path(os.getenv("BT_EXE", ROOT / "build" / ("bloodtab.exe" if os.name == "nt" else "bloodtab"))).resolve()
 NODE = Path(shutil.which("node"))
 MCP = ROOT / "build/baseline/node_modules/chrome-devtools-mcp"
 CLI = MCP / "out/Default/gen/src/bin/chrome-devtools-mcp.js"
-CHROME = os.environ.get("CHROME", r"C:\Program Files\Google\Chrome\Application\chrome.exe")
+
+# 查找浏览器的真实安装路径，优先使用用户显式指定的可执行文件。
+def browser_path(browser):
+    if os.environ.get("CHROME"):
+        return os.environ["CHROME"]
+    if sys.platform == "darwin":
+        app = {"chrome": "Google Chrome", "edge": "Microsoft Edge"}[browser]
+        for root in (Path("/Applications"), Path.home() / "Applications"):
+            binary = root / f"{app}.app" / "Contents" / "MacOS" / app
+            if binary.is_file():
+                return str(binary)
+        raise FileNotFoundError(f"Cannot find {app}. Set CHROME to its executable path.")
+    import winreg
+    app = {"chrome": "chrome.exe", "edge": "msedge.exe"}[browser]
+    key = rf"SOFTWARE\Microsoft\Windows\CurrentVersion\App Paths\{app}"
+    for hive in (winreg.HKEY_CURRENT_USER, winreg.HKEY_LOCAL_MACHINE):
+        try:
+            path = winreg.QueryValue(hive, key).strip('"')
+        except FileNotFoundError:
+            continue
+        if Path(path).is_file():
+            return path
+    raise FileNotFoundError(f"Cannot find {app}. Set CHROME to its executable path.")
+
+
+CHROME = browser_path(os.getenv("BT_BENCH_BROWSER", "chrome").lower())
 NOW = time.perf_counter
 
 
@@ -32,6 +58,7 @@ class Browser:
                               *(["--enable-automation"] if visible else ["--headless=new"]),
                               "--remote-debugging-port=0", "about:blank"], stderr=sp.DEVNULL)
         file = profile / "DevToolsActivePort"
+        self.file = file
         for _ in range(150):
             if file.exists() and len(file.read_text().splitlines()) >= 2:
                 break
@@ -68,7 +95,7 @@ class Browser:
 # 双方共用的逐行 JSON-RPC 客户端。
 class Client:
     # 启动进程并执行标准握手。
-    def __init__(self, app, browser, group):
+    def __init__(self, app, browser, group, *, discovery=None):
         self.app = app
         self.seq = 0
         self.inbox = queue.Queue()
@@ -77,6 +104,10 @@ class Client:
         cmd = [EXE, "mcp"] if app == "bt" else [NODE, CLI, *opts, "--no-usage-statistics", "--no-performance-crux"]
         env = dict(os.environ, BLOODTAB_PORT=browser.port, BLOODTAB_GROUP=group)
         env.pop("BLOODTAB_ACTIVE_PORT", None)
+        env.pop("BLOODTAB_BROWSER", None)
+        if discovery:
+            env.pop("BLOODTAB_PORT")
+            env["HOME" if sys.platform == "darwin" else "LOCALAPPDATA"], env["BLOODTAB_BROWSER"] = discovery
         if not browser.url:
             env["BLOODTAB_ACTIVE_PORT"] = str(browser.file)
         self.p = sp.Popen(cmd, stdin=sp.PIPE, stdout=sp.PIPE, stderr=sp.DEVNULL, env=env)

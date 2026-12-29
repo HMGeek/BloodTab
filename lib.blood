@@ -24,7 +24,7 @@ priv fn initialize(req: std.json.Cursor) -> str fails { std.json.Bad } {
         "2025-11-25" => "2025-11-25",
         _ => "2025-06-18",
     }
-    "{\"protocolVersion\":\"$protocol\",\"serverInfo\":{\"name\":\"bloodtab\",\"version\":\"0.1.1\"},\"capabilities\":{\"tools\":{}}}"
+    "{\"protocolVersion\":\"$protocol\",\"serverInfo\":{\"name\":\"bloodtab\",\"version\":\"0.2.0\"},\"capabilities\":{\"tools\":{}}}"
 }
 
 // 以请求原始 ID 返回 JSON-RPC 结果，兼容数字与字符串。

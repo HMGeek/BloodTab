@@ -1,0 +1,57 @@
+name: macOS Apple Silicon
+on:
+  push:
+    paths:
+      - '*.blood'
+      - '*.cpp'
+      - '*.hpp'
+      - 'build-macos.sh'
+      - 'bench/**'
+      - '.github/workflows/macos.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  mac:
+    runs-on: macos-15
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@fbc6f3992d24b796d5a048ff273f7fcc4a7b6c09
+        with:
+          persist-credentials: false
+      - name: Blood 0.0.25
+        run: |
+          mkdir -p "$RUNNER_TEMP/toolchain"
+          cd "$RUNNER_TEMP/toolchain"
+          curl -fsSL --retry 2 --max-time 100 https://github.com/anomalyco/blood/releases/download/v0.0.25/blood-0.0.25-macos-arm64.tar.gz -o blood.tar.gz
+          echo 'd480f13c805a11a829297fd5dcc9cb0cef71fbcbbacae87725dd3edaabdbe566  blood.tar.gz' | shasum -a 256 -c -
+          tar -xzf blood.tar.gz
+          ./blood --version
+          echo "$PWD" >> "$GITHUB_PATH"
+      - name: Build
+        run: |
+          blood check
+          bash build-macos.sh
+      - uses: actions/setup-python@ece7cb06caefa5fff74198d8649806c4678c61a1
+        with:
+          python-version: '3.12'
+      - name: Install benchmark dependencies
+        run: python -m pip install -r bench/requirements.txt
+      - name: Chrome
+        run: BT_BENCH_BROWSER=chrome python -u bench/compat.py
+      - name: Edge
+        run: BT_BENCH_BROWSER=edge python -u bench/compat.py
+      - name: Package
+        run: |
+          tar -czf BloodTab-v0.2.0-macos-arm64.tar.gz LICENSE THIRD_PARTY.md -C build bloodtab
+          shasum -a 256 BloodTab-v0.2.0-macos-arm64.tar.gz
+      - uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02
+        with:
+          name: BloodTab-macos-arm64
+          path: |
+            BloodTab-v0.2.0-macos-arm64.tar.gz
+            .playwright-mcp/compat-*-v02.json
+          include-hidden-files: true
+          if-no-files-found: error

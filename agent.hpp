@@ -76,7 +76,7 @@ struct Agent {
         do{
             if(!committed) committed=send("Page.getFrameTree").at("frameTree").at("frame").at("loaderId")!=loader;
             if(committed && eval(probe)==true) return;
-            Sleep(delay);
+            this_thread::sleep_for(chrono::milliseconds(delay));
             delay=min(delay*2,32);
         }while(Clock::now()<stop);
         throw runtime_error("Navigation timeout waiting for "+(committed?until:string("document commit"))+
@@ -108,7 +108,7 @@ struct Agent {
     }
 
     // 保留辅助功能树中的名称、值和操作状态，跳过纯布局节点。
-    string snapshot(){
+    string snapshot(const J& a){
         auto& t=tabs.at(selected);
         auto tree=send("Page.getFrameTree");
         vector<J> frames{tree.at("frameTree")};
@@ -120,8 +120,111 @@ struct Agent {
             auto data=c.exchangeMessage("Accessibility.getFullAXTree",{{"frameId",frame.at("frame").at("id")}},t.sid);
             appendTree(data,selected,ids,out);
         }
+        if(a.value("interactiveOnly",false) || a.contains("contains")){
+            bool controls=a.value("interactiveOnly",false);
+            auto match=a.value("contains",string());
+            string filtered;
+            map<string,int> visible;
+            for(size_t i=0;i<out.size();){
+                size_t end=out.find('\n',i);
+                string line=out.substr(i,end-i);
+                auto id=ids.find(line.substr(0,line.find(' ')));
+                if((!controls || id!=ids.end()) && line.find(match)!=string::npos){
+                    filtered+=line+"\n";
+                    if(id!=ids.end()) visible.insert(*id);
+                }
+                if(end==string::npos) break;
+                i=end+1;
+            }
+            ids.swap(visible);
+            out.swap(filtered);
+        }
         t.ids.swap(ids);
         return out;
+    }
+
+    // 仅在浏览器中匹配文本，依次检查主文档、可访问的子页面及开放的影子树。
+    J waitText(const J& a){
+        int timeout=a.value("timeout",5000);
+        auto words=a.at("text").get<vector<string>>();
+        if(timeout<1 || timeout>60000 || words.empty() ||
+           any_of(words.begin(),words.end(),[](const string& s){return s.empty();}))
+            throw runtime_error("Expected non-empty text and timeout in 1..60000 ms");
+        string expr=R"JS((words=>{
+            const roots=[document];
+            for(const root of roots){
+                const body=root.body||root;
+                if(body.nodeType===1 && !body.checkVisibility({visibilityProperty:true})) continue;
+                const text=body.innerText;
+                if(text){
+                    const match=words.find(w=>text.includes(w));
+                    if(match) return match;
+                }
+                for(const el of body.querySelectorAll('*')){
+                    if(el.shadowRoot && el.checkVisibility({visibilityProperty:true})){
+                        roots.push(el.shadowRoot);
+                    }
+                    if((el.localName==='iframe'||el.localName==='frame') &&
+                       el.contentDocument && el.checkVisibility({visibilityProperty:true})){
+                        roots.push(el.contentDocument);
+                    }
+                }
+                if(root.host){
+                    for(const el of root.children){
+                        if(!el.checkVisibility({visibilityProperty:true})) continue;
+                        const match=words.find(w=>el.innerText?.includes(w));
+                        if(match) return match;
+                    }
+                }
+            }
+            return null;
+        })()JS"+J(words).dump()+")";
+        auto stop=Clock::now()+chrono::milliseconds(timeout);
+        int delay=8;
+        do{
+            auto match=eval(expr);
+            if(match.is_string()) return answer(match.get<string>());
+            auto left=chrono::duration_cast<chrono::milliseconds>(stop-Clock::now()).count();
+            if(left<=0) break;
+            this_thread::sleep_for(chrono::milliseconds(min(delay,int(left))));
+            delay=min(50,delay*2);
+        }while(Clock::now()<stop);
+        throw runtime_error("Text timeout");
+    }
+
+    // 检查目标当前状态，允许按钮内部的文字或图标，但拒绝无关遮挡层。
+    void validateTarget(int backend,int hit,bool fill){
+        const char* group="bloodtab-action";
+        // 临时对象只在当前标签页的本次操作内有效。
+        auto resolve=[&](int id){
+            return send("DOM.resolveNode",{{"backendNodeId",id},{"objectGroup",group}}).at("object").at("objectId").get<string>();
+        };
+        string id=resolve(backend);
+        J result;
+        try{
+            J args=J::array({{{"value",fill}}});
+            if(hit!=backend) args.push_back({{"objectId",resolve(hit)}});
+            const char* check=R"JS(function(fill,hit){
+                if(!this.isConnected || this.matches(':disabled') || this.closest('[inert],[aria-disabled="true"]')) return false;
+                if(fill) return this.matches(':focus') && (this.isContentEditable ||
+                    (this.matches('input,textarea') && !this.readOnly &&
+                     !/^(button|checkbox|color|file|hidden|image|radio|range|reset|submit)$/.test(this.type)));
+                if(!hit) return true;
+                for(let node=hit;node;node=node.assignedSlot||node.parentNode||node.host){
+                    if(node===this) return true;
+                    if(node.matches?.('a[href],button,input,textarea,select,[role=button],[role=link]')) return false;
+                }
+                return false;
+            })JS";
+            result=send("Runtime.callFunctionOn",{{"objectId",id},{"functionDeclaration",check},
+                        {"arguments",args},{"returnByValue",true}});
+        }catch(...){
+            send("Runtime.releaseObjectGroup",{{"objectGroup",group}});
+            throw;
+        }
+        send("Runtime.releaseObjectGroup",{{"objectGroup",group}});
+        if(result.contains("exceptionDetails") || result.at("result").value("value",false)!=true)
+            throw runtime_error(fill?"Target is not focused and editable":"Target is disabled or covered");
     }
 
     // 通过真实焦点与输入事件操作最近快照中的节点。
@@ -132,14 +235,34 @@ struct Agent {
         J node={{"backendNodeId",ids.at(uid)}};
         send("DOM.scrollIntoViewIfNeeded",node);
         if(tool=="fill"){
+            string value=a.at("value");
             send("DOM.focus",node);
+            validateTarget(ids.at(uid),ids.at(uid),true);
+#ifdef __APPLE__
+            key("Meta+A");
+#else
             key("Control+A");
-            if(a.at("value")=="") key("Backspace");
-            else send("Input.insertText",{{"text",a.at("value")}});
+#endif
+            if(value.empty()) key("Backspace");
+            else send("Input.insertText",{{"text",value}});
         }else{
-            auto q=send("DOM.getBoxModel",node).at("model").at("content");
-            double x=(q.at(0).get<double>()+q.at(4).get<double>())/2;
-            double y=(q.at(1).get<double>()+q.at(5).get<double>())/2;
+            auto q=send("DOM.getBoxModel",node).at("model").at("border");
+            int x=int(round((q.at(0).get<double>()+q.at(4).get<double>())/2));
+            int y=int(round((q.at(1).get<double>()+q.at(5).get<double>())/2));
+            // 命中测试使用文档坐标，鼠标派发使用视口坐标，滚动后两者不同。
+            auto viewport=send("Page.getLayoutMetrics").at("cssVisualViewport");
+            if(x<0 || y<0 || x>=viewport.at("clientWidth").get<double>() || y>=viewport.at("clientHeight").get<double>())
+                throw runtime_error("Target outside viewport");
+            J point={{"x",int(round(x+viewport.at("pageX").get<double>()))},
+                     {"y",int(round(y+viewport.at("pageY").get<double>()))}};
+            int hit=send("DOM.getNodeForLocation",point).at("backendNodeId");
+            validateTarget(ids.at(uid),hit,false);
+            if(send("DOM.getNodeForLocation",point).at("backendNodeId")!=hit)
+                throw runtime_error("Target moved before interaction");
+            if(tool=="hover"){
+                send("Input.dispatchMouseEvent",{{"type","mouseMoved"},{"x",x},{"y",y}});
+                return;
+            }
             for(auto type:{"mousePressed","mouseReleased"})
                 send("Input.dispatchMouseEvent",{{"type",type},{"x",x},{"y",y},{"button","left"},{"clickCount",1}});
         }
@@ -156,22 +279,74 @@ struct Agent {
             {"ArrowLeft",37},{"ArrowUp",38},{"ArrowRight",39},{"ArrowDown",40},{"Space",32}};
         int code=s.size()==1?toupper((unsigned char)s[0]):vk.at(s);
         J e={{"type","keyDown"},{"key",s},{"modifiers",mods},{"windowsVirtualKeyCode",code}};
+#ifdef __APPLE__
+        if(mods==4 && code=='A') e["commands"]=J::array({"selectAll"});
+#endif
         if(!mods && (s.size()==1||s=="Enter"||s=="Space")) e["text"]=s=="Enter"?"\r":s=="Space"?" ":s;
         send("Input.dispatchKeyEvent",e);
         e.erase("text");e["type"]="keyUp";send("Input.dispatchKeyEvent",e);
     }
 
-    // 以视口宽度为上限生成压缩截图。
+    // 以视口左上角为原点裁剪截图，拒绝越界区域。
     J screenshot(const J& a){
         string fmt=a.value("format","webp");
         if(fmt!="webp" && fmt!="jpeg" && fmt!="png") throw runtime_error("Invalid image format");
         auto vp=send("Page.getLayoutMetrics").at("cssVisualViewport");
         double w=vp.at("clientWidth"),h=vp.at("clientHeight");
+        double x=vp.at("pageX"),y=vp.at("pageY");
+        if(a.contains("clip")){
+            const auto& r=a.at("clip");
+            int dx=r.at("x").get<int>(),dy=r.at("y").get<int>();
+            int width=r.at("width").get<int>(),height=r.at("height").get<int>();
+            if(dx<0||dy<0||width<=0||height<=0||width>w-dx||height>h-dy)
+                throw runtime_error("Clip must fit the viewport");
+            x+=dx; y+=dy; w=width; h=height;
+        }
         double scale=min(1.0,max(1,a.value("maxWidth",1280))/w);
-        J args={{"format",fmt},{"clip",{{"x",vp.at("pageX")},{"y",vp.at("pageY")},{"width",w},{"height",h},{"scale",scale}}}};
+        J args={{"format",fmt},{"clip",{{"x",x},{"y",y},{"width",w},{"height",h},{"scale",scale}}}};
         if(fmt!="png") args["quality"]=clamp(a.value("quality",75),0,100);
-        auto r=send("Page.captureScreenshot",args);
+        // 后台标签页可能暂停合成，用临时小尺寸帧订阅唤醒渲染，不切换用户前台窗口。
+        bool hidden=eval("document.hidden")==true;
+        if(hidden) send("Page.startScreencast",{{"format","png"},{"maxWidth",10},{"maxHeight",10}});
+        J r;
+        try{r=send("Page.captureScreenshot",args);}
+        catch(...){
+            if(hidden) try{send("Page.stopScreencast");}catch(const exception& e){cerr<<e.what()<<endl;}
+            throw;
+        }
+        if(hidden) send("Page.stopScreencast");
         return {{"content",J::array({{{"type","image"},{"mimeType","image/"+fmt},{"data",r.at("data")}}})}};
+    }
+
+    // 一次调用顺序执行同一页面的操作，失败时返回中断位置，绝不重放已执行的步骤。
+    J batch(const J& a){
+        auto& steps=a.at("steps");
+        if(!steps.is_array() || steps.empty() || steps.size()>32)
+            throw runtime_error("Expected 1..32 steps");
+        static const set<string> allowed{"click","hover","fill","press_key","wait_for","scroll"};
+        for(auto& step:steps){
+            auto action=step.at("action").get<string>();
+            if(!allowed.count(action) || step.contains("pageId"))
+                throw runtime_error("Invalid batch action or page override");
+            if(action=="click"||action=="hover"||action=="fill"){
+                if(!tabs.at(selected).ids.count(step.at("uid").get<string>()))
+                    throw runtime_error("Unknown uid; take a fresh snapshot");
+                if(action=="fill" && !step.at("value").is_string()) throw runtime_error("Expected value");
+            }else if(action=="press_key"){
+                if(!step.at("key").is_string()) throw runtime_error("Expected key");
+            }else if(action=="scroll"){
+                if(!step.at("dy").is_number_integer()) throw runtime_error("Expected dy");
+            }else if(step.at("text").get<vector<string>>().empty()) throw runtime_error("Expected text");
+        }
+        size_t done=0;
+        for(auto& step:steps){
+            try{run({{"name",step.at("action")},{"arguments",step}});}
+            catch(const exception& e){
+                return answer("Stopped at step "+to_string(done+1)+" after "+to_string(done)+" completed: "+e.what(),true);
+            }
+            ++done;
+        }
+        return answer("OK: "+to_string(done)+" steps");
     }
 
     // 只为新建的页面建立租约，外部页面不能被选中或关闭。
@@ -204,21 +379,18 @@ struct Agent {
             tabs.erase(id);
             if(selected==id) selected=tabs.empty()?0:tabs.begin()->first;
         }else if(tool=="navigate_page") navigate(a);
-        else if(tool=="take_snapshot") return answer(snapshot());
+        else if(tool=="take_snapshot") return answer(snapshot(a));
         else if(tool=="take_screenshot") return screenshot(a);
-        else if(tool=="click"||tool=="fill") interact(tool,a);
+        else if(tool=="batch") return batch(a);
+        else if(tool=="scroll"){
+            int dx=a.value("dx",0),dy=a.at("dy").get<int>();
+            eval("window.scrollBy({behavior:'instant',left:"+to_string(dx)+",top:"+to_string(dy)+"})");
+        }
+        else if(tool=="click"||tool=="fill"||tool=="hover") interact(tool,a);
         else if(tool=="press_key") key(a.at("key"));
         else if(tool=="evaluate_script") return answer(eval("("+a.at("function").get<string>()+")()").dump());
-        else if(tool=="wait_for"){
-            auto stop=Clock::now()+chrono::milliseconds(clamp(a.value("timeout",5000),1,60000));
-            auto words=a.at("text").get<vector<string>>();
-            do{
-                string text=eval("document.body?.innerText || ''");
-                for(auto& word:words) if(text.find(word)!=string::npos) return answer(word);
-                Sleep(50);
-            }while(Clock::now()<stop);
-            throw runtime_error("Text timeout");
-        }else throw runtime_error("Unknown tool");
+        else if(tool=="wait_for") return waitText(a);
+        else throw runtime_error("Unknown tool");
         return answer("OK");
     }
 };

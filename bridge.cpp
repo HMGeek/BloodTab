@@ -1,14 +1,17 @@
 #include "chrome.hpp"
+#ifdef _WIN32
 #include <sddl.h>
+#endif
 
 #include "agent.hpp"
 
 static string buffer;
+static Chrome chrome;
+#ifdef _WIN32
 static wstring endpoint;
 static HANDLE client=INVALID_HANDLE_VALUE;
 static atomic<int> active{0};
 static atomic<ULONGLONG> lastUse{0};
-static Chrome chrome;
 
 // 读取进程令牌中的用户 SID，用于管道权限与对端校验。
 static wstring userSid(HANDLE process){
@@ -130,14 +133,22 @@ static HANDLE openPipe(){
 extern "C" int bt_init(){
     try {
         auto sid=userSid(GetCurrentProcess());
-        wstring key=_wgetenv(L"BLOODTAB_ACTIVE_PORT")?_wgetenv(L"BLOODTAB_ACTIVE_PORT"):L"";
-        if(auto p=_wgetenv(L"BLOODTAB_PORT")) key+=wstring(L":")+p;
-        if(auto p=_wgetenv(L"BLOODTAB_GROUP")) key+=wstring(L"#")+p;
-        endpoint=L"\\\\.\\pipe\\BloodTab-v1-"+sid+L"-"+to_wstring(hash<wstring>{}(key));
+        wstring key;
+        for(auto name:{L"BLOODTAB_ACTIVE_PORT",L"BLOODTAB_PORT",L"BLOODTAB_BROWSER",L"BLOODTAB_GROUP",L"LOCALAPPDATA"}){
+            auto p=_wgetenv(name);
+            key+=p?to_wstring(wcslen(p))+L":"+p:L"-";
+        }
+        endpoint=L"\\\\.\\pipe\\BloodTab-v0.2-"+sid+L"-"+to_wstring(hash<wstring>{}(key));
         if(__argc>1 && string(__argv[1])=="daemon"){daemonMain(sid); return 1;}
         return 0;
     }catch(const exception& e){cerr<<e.what()<<endl;return 1;}
 }
+
+// 清除已中断的客户端句柄。
+static void closeClient(){CloseHandle(client);client=INVALID_HANDLE_VALUE;}
+#else
+#include "mac_pipe.hpp"
+#endif
 
 // 按行读取 MCP 请求。
 extern "C" size_t bt_read(){
@@ -156,7 +167,7 @@ extern "C" size_t bt_call(const char* data,size_t n){
         if(client==INVALID_HANDLE_VALUE) client=openPipe();
         buffer.assign(data,n);
         if(!frame(client,buffer,true)||!frame(client,buffer,false)){
-            CloseHandle(client);client=INVALID_HANDLE_VALUE;
+            closeClient();
             throw runtime_error("Daemon disconnected");
         }
     }catch(const exception& e){buffer=answer(e.what(),true).dump();}
